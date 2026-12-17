@@ -10,12 +10,12 @@ const CARDS = {
   statline: {
     title: "Statline",
     line: "Calibrated fantasy football projections inside Claude, with 6.9% lower error than the best simple baseline.",
-    meta: "CASE STUDY · PYTHON · LIGHTGBM · MCP · 2026",
+    meta: "PROJECT BREAKDOWN · PYTHON · LIGHTGBM · MCP · 2026",
   },
   lora: {
     title: "LoRA, reimplemented",
     line: "A from-scratch PyTorch reimplementation that trains 0.24% of RoBERTa-base’s parameters.",
-    meta: "CASE STUDY · PYTORCH · HUGGING FACE · 2026",
+    meta: "PROJECT BREAKDOWN · PYTORCH · HUGGING FACE · 2026",
   },
 };
 
@@ -54,7 +54,7 @@ const page = ({ title, line, meta }) => `<!doctype html>
   <div class="meta">${meta}</div>
   <h1>${title}</h1>
   <p>${line}</p>
-  <footer>Kyle Chu<span>kyle-chu.vercel.app</span></footer>
+  <footer>Kyle Chu<span>kylechu.dev</span></footer>
 </body></html>`;
 
 // Every case study links /og/<slug>.png, so every one needs a card here.

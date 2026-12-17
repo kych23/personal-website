@@ -24,7 +24,9 @@ const {
   image,
 } = Astro.props;
 
-const siteUrl = Astro.site?.origin ?? "https://kyle-chu.vercel.app";
+if (!Astro.site)
+  throw new Error("Set site in astro.config.mjs for absolute SEO URLs");
+const siteUrl = Astro.site.origin;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const imageUrl = image && new URL(image, siteUrl).href;
 

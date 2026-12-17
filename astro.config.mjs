@@ -8,7 +8,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://kyle-chu.vercel.app",
+  site: "https://kylechu.dev",
 
   vite: {
     plugins: [tailwindcss()],

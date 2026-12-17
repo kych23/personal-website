@@ -14,7 +14,7 @@ const ASSETS = fileURLToPath(new URL("../../src/assets", import.meta.url));
 const PUBLIC = fileURLToPath(new URL("../../public", import.meta.url));
 
 // The production origin from astro.config.mjs.
-const SITE = "https://kyle-chu.vercel.app";
+const SITE = "https://kylechu.dev";
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -111,3 +111,38 @@ for (const path of PAGES) {
     }
   });
 }
+
+test("robots, sitemaps and page metadata agree on the public domain", async ({
+  page,
+  request,
+}) => {
+  const robots = await request.get("/robots.txt");
+  expect(await robots.text()).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
+  const index = await request.get("/sitemap-index.xml");
+  expect(await index.text()).toContain(`<loc>${SITE}/sitemap-0.xml</loc>`);
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  for (const path of PAGES) {
+    const url = new URL(path === "/" ? path : path + "/", SITE).href;
+    expect(sitemap).toContain(`<loc>${url}</loc>`);
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      url,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      url,
+    );
+    const person = await page
+      .locator('script[type="application/ld+json"]')
+      .innerText();
+    expect(JSON.parse(person).url).toBe(SITE);
+    for (const image of await page
+      .locator('meta[property="og:image"], meta[name="twitter:image"]')
+      .all()) {
+      expect(await image.getAttribute("content")).toMatch(
+        /^https:\/\/kylechu\.dev\//,
+      );
+    }
+  }
+});

@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-Kyle Chu's personal portfolio (v2 rebuild of kyle-chu.vercel.app), supporting his search for 2027 new-grad software engineering roles in backend engineering and applied AI. It tells a recruiter who Kyle is and what role he wants, and it reaches the résumé, contact or one piece of proof in two clicks or fewer.
+Kyle Chu's personal portfolio (v2 rebuild of kylechu.dev), supporting his search for 2027 new-grad software engineering roles in backend engineering and applied AI. It tells a recruiter who Kyle is and what role he wants, and it reaches the résumé, contact or one piece of proof in two clicks or fewer.
 
 Success is the seven recruiter tasks in `docs/v2-redesign-PRD.md` (Audience and success criteria). None of the tasks uses a menu word or says where to click.
 

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /Kyle_Chu_Resume.pdf
 Disallow: /archived_resumes/
 
-Sitemap: https://kyle-chu.vercel.app/sitemap-index.xml
+Sitemap: https://kylechu.dev/sitemap-index.xml
