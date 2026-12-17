@@ -1,0 +1,31 @@
+---
+import ExternalLink from "./ExternalLink.astro";
+import { CONTACT_LINKS } from "@/lib/site";
+---
+
+<footer class="border-line mt-24 border-t">
+  <div class="page-column py-12">
+    <ul
+      class="flex flex-col items-center gap-3 md:flex-row md:justify-center md:gap-8"
+    >
+      {
+        CONTACT_LINKS.map(({ label, display, href, external }) => (
+          <li>
+            {external ? (
+              <ExternalLink href={href} class="link">
+                <span class="sr-only">{label}: </span>
+                {display}
+              </ExternalLink>
+            ) : (
+              <a href={href} class="link">
+                <span class="sr-only">{label}: </span>
+                {display}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-meta text-muted mt-8 text-right">© 2026 Kyle Chu</p>
+  </div>
+</footer>

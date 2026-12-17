@@ -1,1 +1,118 @@
 @import "tailwindcss";
+
+/* Design tokens: docs/v2-redesign-PRD.md "Visual system" and DESIGN.md.
+   Colors are CSS variables so the dark theme can swap them in one place. */
+:root {
+  --page: #f9f8f6;
+  --surface: #eae7e1;
+  --line: #ddd9d1;
+  --ink: #18181b;
+  --muted: #66625b;
+  --accent: #2c5c38;
+  --accent-hover: #234b2e;
+  --accent-wash: #dce2db;
+  --on-accent: #ffffff;
+
+  --header-height: 56px;
+  --page-gutter: clamp(20px, 6vw, 96px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+}
+
+@theme {
+  /* Drop Tailwind's defaults so only the Forest palette, the three fonts,
+     the scale below and no shadows are available. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  --font-serif: "Noto Serif Display", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Major third (1.25) from a 16px body; eases to about 1.2 on a 390px phone.
+     Serif sizes never drop below 24px. */
+  --text-tag: 0.75rem; /* 12px, JetBrains Mono tags */
+  --text-meta: 0.8rem; /* step -1, 12.8px */
+  --text-nav: 0.875rem; /* 14px nav and buttons */
+  --text-body: 1rem; /* step 0 */
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.2rem, 1.18rem + 0.082vw, 1.25rem); /* step 1 */
+  --text-title: clamp(1.5rem, 1.475rem + 0.1025vw, 1.5625rem); /* step 2 */
+  --text-section: clamp(1.728rem, 1.638rem + 0.3691vw, 1.9531rem); /* step 3 */
+  --text-headline: clamp(
+    2.0736rem,
+    1.9266rem + 0.603vw,
+    2.4414rem
+  ); /* step 4 */
+  --text-display: clamp(
+    2.4883rem,
+    2.2632rem + 0.9237vw,
+    3.0518rem
+  ); /* step 5 */
+
+  --radius-tag: 4px;
+  --radius-button: 6px;
+  --radius-card: 8px;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-wash: var(--accent-wash);
+  --color-on-accent: var(--on-accent);
+}
+
+@layer base {
+  html {
+    /* Anchor jumps land below the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + 16px);
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* One focus ring for every interactive element, keyboard focus only. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Centered 960px content column with whitespace on both sides. */
+@utility page-column {
+  width: 100%;
+  max-width: calc(960px + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Forest link, underlined 1px with a 3px offset; 2px on hover. */
+@utility link {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
