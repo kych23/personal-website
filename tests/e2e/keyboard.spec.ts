@@ -6,6 +6,8 @@ const ACCENT = "rgb(44, 92, 56)";
 
 interface Stop {
   name: string;
+  /** Map pins are scattered, not lines of text; map.spec checks their order. */
+  onMap: boolean;
   rect: { top: number; bottom: number; left: number };
   outline: { style: string; width: string; color: string; offset: string };
 }
@@ -22,6 +24,7 @@ async function walkFocus(page: Page): Promise<Stop[]> {
       const s = getComputedStyle(el);
       return {
         name: `${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 30) || el.getAttribute("aria-label")}"`,
+        onMap: el.closest("[data-map]") !== null,
         rect: {
           top: r.top + scrollY,
           bottom: r.bottom + scrollY,
@@ -65,8 +68,9 @@ for (const [device, viewport] of DEVICES) {
         }
 
         // Each stop sits on the same line and further right, or further down.
-        for (let i = 1; i < stops.length; i++) {
-          const [a, b] = [stops[i - 1], stops[i]];
+        const flow = stops.filter((stop) => !stop.onMap);
+        for (let i = 1; i < flow.length; i++) {
+          const [a, b] = [flow[i - 1], flow[i]];
           const sameLine =
             b.rect.top < a.rect.bottom && b.rect.bottom > a.rect.top;
           const inOrder = sameLine

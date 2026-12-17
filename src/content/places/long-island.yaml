@@ -1,3 +1,5 @@
 name: Long Island, NY
 line: Where I’m from.
+# Longitude, latitude, at city level. Rerun `npm run map` after a change.
+coordinates: [-73.0, 40.8]
 order: 5

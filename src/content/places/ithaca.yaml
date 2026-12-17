@@ -1,5 +1,7 @@
 name: Ithaca, NY
 line: Home for four years at Cornell.
+# Longitude, latitude, at city level. Rerun `npm run map` after a change.
+coordinates: [-76.48, 42.45]
 order: 4
 media:
   - kind: photo

@@ -1,5 +1,7 @@
 name: Toronto, Canada
 line: A trip with my college roommates.
+# Longitude, latitude, at city level. Rerun `npm run map` after a change.
+coordinates: [-79.38, 43.65]
 order: 3
 media:
   - kind: photo

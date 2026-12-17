@@ -1,5 +1,7 @@
 name: Seattle, WA
 line: Where I spent summer 2026 interning at AWS.
+# Longitude, latitude, at city level. Rerun `npm run map` after a change.
+coordinates: [-122.33, 47.61]
 order: 1
 media:
   - kind: photo

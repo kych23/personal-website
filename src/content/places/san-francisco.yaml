@@ -1,5 +1,7 @@
 name: San Francisco, CA
 line: Exploring the city.
+# Longitude, latitude, at city level. Rerun `npm run map` after a change.
+coordinates: [-122.42, 37.77]
 order: 2
 media:
   - kind: photo

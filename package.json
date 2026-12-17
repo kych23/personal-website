@@ -20,12 +20,14 @@
     "media": "node scripts/import-media.mjs",
     "lighthouse": "lhci autorun",
     "og": "node scripts/og-image.mjs",
-    "test:unit": "vitest run"
+    "test:unit": "vitest run",
+    "map": "node scripts/draw-map.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
     "@astrojs/react": "^4.2.1",
     "@astrojs/sitemap": "^3.7.3",
+    "@floating-ui/react": "^0.27.20",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/noto-serif-display": "^5.3.1",
@@ -44,7 +46,10 @@
     "@axe-core/playwright": "^4.13.0",
     "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.66.0",
+    "@types/d3-geo": "^3.1.1",
     "bootstrap-icons": "^1.13.2",
+    "d3-geo": "^3.1.2",
+    "js-yaml": "^4.3.3",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.1",

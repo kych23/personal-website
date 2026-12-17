@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { getImage } from "astro:assets";
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { GalleryItem } from "@/components/about/Gallery";
+import type { MapPlace } from "@/components/about/PlacesMap";
+import map from "@/data/map.json";
 
 export type Place = CollectionEntry<"places">;
 
@@ -53,5 +55,36 @@ export async function getGalleryItems(places: Place[]): Promise<GalleryItem[]> {
         };
       }),
     ),
+  );
+}
+
+/** Every pin for the map island, placed as fractions of the drawn map. */
+export async function getMapPlaces(places: Place[]): Promise<MapPlace[]> {
+  const pins: Record<string, number[]> = map.pins;
+  const targets: Record<string, number[]> = map.phoneTargets;
+  const drawn: Record<string, number[]> = map.coordinates;
+  const fraction = ([x, y]: number[]): [number, number] => [
+    x / map.width,
+    y / map.height,
+  ];
+  return Promise.all(
+    places.map(async (place) => {
+      const pin = pins[place.id];
+      const target = targets[place.id];
+      const drawnFrom = drawn[place.id]?.join();
+      if (!pin || !target || drawnFrom !== place.data.coordinates.join()) {
+        throw new Error(
+          `src/data/map.json is out of date for "${place.id}"; run npm run map`,
+        );
+      }
+      return {
+        id: place.id,
+        name: place.data.name,
+        line: place.data.line,
+        items: await getGalleryItems([place]),
+        pin: fraction(pin),
+        phoneTarget: fraction(target),
+      };
+    }),
   );
 }

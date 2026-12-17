@@ -62,8 +62,14 @@ test.describe("on a desktop", () => {
     await expect(tab(page, "Map")).toHaveAttribute("aria-selected", "true");
   });
 
-  test("the gallery island waits until it is visible", async ({ page }) => {
-    await expect(page.locator('astro-island[client="visible"]')).toHaveCount(1);
+  test("the map and gallery islands wait until they are visible", async ({
+    page,
+  }) => {
+    const islands = await page.locator("astro-island").count();
+    expect(islands).toBeGreaterThanOrEqual(2);
+    await expect(page.locator('astro-island[client="visible"]')).toHaveCount(
+      islands,
+    );
   });
 
   test("arrow buttons step through every item with a counter", async ({

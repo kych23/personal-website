@@ -1,0 +1,27 @@
+---
+// The drawn outline under the About map: Natural Earth land, borders and
+// lakes, projected once by scripts/draw-map.mjs and recolored here from the
+// palette. Static HTML; the map island lays its pins over it.
+import map from "@/data/map.json";
+---
+
+<svg
+  data-outline
+  viewBox={`0 0 ${map.width} ${map.height}`}
+  role="img"
+  aria-label="Map of the United States and southern Canada"
+  class="block h-auto w-full"
+>
+  {
+    map.countries.map(({ id, d }) => (
+      <path
+        d={d}
+        class:list={[
+          "stroke-line stroke-[0.75]",
+          id === "USA" ? "fill-surface" : "fill-page",
+        ]}
+      />
+    ))
+  }
+  <path d={map.lakes} class="fill-page stroke-line stroke-[0.5]"></path>
+</svg>

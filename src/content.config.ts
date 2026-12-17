@@ -115,6 +115,11 @@ const places = defineCollection({
       /** The one line under the place name. */
       line: z.string().min(1),
       order: z.number().int().positive(),
+      /** [longitude, latitude] of the pin, at city level. */
+      coordinates: z.tuple([
+        z.number().min(-180).max(180),
+        z.number().min(-90).max(90),
+      ]),
       media: z
         .array(
           z.discriminatedUnion("kind", [
