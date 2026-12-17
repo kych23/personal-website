@@ -269,9 +269,15 @@ Plex Sans 16 px, muted. Hover: text color. The current page is in the text color
 
 A 1 px border, 8 px corners and no shadow, on the page background. Featured artifact-preview cards place their figure on the Surface color. Hover or focus: the card lifts 2 px and its border turns forest.
 
+### Home hero
+
+The noninteractive 192 px square portrait keeps its original color and 8 px corners in every state. Below 768 px it stacks above the statement at 128 px, with 32 px above it. The heading and Now card fill the same column. Balance the heading at 1.35 line height. Set Kyle’s name in Noto Serif Display Bold 700 without a background. The two specialties are plain text in accent-colored Noto Serif Display Medium Italic.
+
+Reveal all 18 words, including both specialties, at 50 ms intervals with a 600 ms blur and rise. Reduced motion shows the complete heading immediately.
+
 ### Now card
 
-A JetBrains Mono "NOW" label above one line of Plex Sans, with a 1 px border, 8 px corners and no fill. Static and updated by hand.
+An 8 px accent dot precedes the JetBrains Mono "NOW" label and date. The status below uses Plex Sans and wraps naturally across the full inner width. The card has an accent fill at 5%, a 1 px accent border at 20% and 8 px corners. The dot is decorative. The status is static and updated by hand.
 
 ### Reflection toggle
 

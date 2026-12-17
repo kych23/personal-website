@@ -5,9 +5,10 @@ import { caseStudyPath, type FeaturedProject } from "@/lib/projects";
 
 interface Props {
   project: FeaturedProject;
+  detailLabel?: string;
 }
 
-const { project } = Astro.props;
+const { project, detailLabel = "Case study" } = Astro.props;
 const { title, outcome, stack, year, source, artifact } = project.data;
 ---
 
@@ -31,7 +32,7 @@ const { title, outcome, stack, year, source, artifact } = project.data;
     <p class="text-muted">{outcome}</p>
     <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
       <a href={caseStudyPath(project)} class="link"
-        >Case study<span class="sr-only">: {title}</span></a
+        >{detailLabel}<span class="sr-only">: {title}</span></a
       >
       <ExternalLink href={source} class="link"
         >Source on GitHub<span class="sr-only">: {title}</span></ExternalLink

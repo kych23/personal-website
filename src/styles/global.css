@@ -213,47 +213,10 @@
 @utility blur-word {
   display: inline-block;
   animation: blur-in 0.6s ease-out both;
-  animation-delay: calc(var(--i) * 70ms);
+  animation-delay: calc(var(--i) * 50ms);
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
-  }
-}
-
-/* Forest duotone photo that turns full color on hover or keyboard focus of
-   the surrounding link. */
-@utility duotone {
-  position: relative;
-  display: block;
-  overflow: hidden;
-
-  & img {
-    filter: grayscale(1) contrast(1.05);
-    transition: filter 300ms ease;
-  }
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: var(--color-accent);
-    mix-blend-mode: color;
-    pointer-events: none;
-    transition: opacity 300ms ease;
-  }
-  &:hover img,
-  &:focus-visible img {
-    filter: none;
-  }
-  &:hover::after,
-  &:focus-visible::after {
-    opacity: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    & img,
-    &::after {
-      transition: none;
-    }
   }
 }
 

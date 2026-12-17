@@ -148,12 +148,11 @@ test.describe("on a phone", () => {
 });
 
 for (const [device, viewport] of DEVICES) {
-  test(`Home's "backend services" link lands on the AWS role (${device})`, async ({
+  test(`The AWS deep link lands on the AWS role (${device})`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto("/");
-    await page.getByRole("link", { name: "backend services" }).click();
+    await page.goto("/experience#aws");
     await expect(page).toHaveURL(/\/experience#aws$/);
 
     const heading = role(page, "aws").getByRole("heading", { level: 2 });

@@ -7,47 +7,24 @@ import { RESUME_PATH } from "@/lib/site";
 import { getFeaturedProjects } from "@/lib/projects";
 import { formatDates, getExperience } from "@/lib/experience";
 import headshot from "@/assets/photos/headshots/headshot.jpg";
-import { escapeHtml } from "@/lib/html";
+import "@fontsource/noto-serif-display/latin-700.css";
+import "@fontsource/noto-serif-display/latin-500-italic.css";
 
-// The hero statement, split into words for the Blur Text reveal. Two phrases
-// link out; they keep their own accessible names.
-type Segment = { text: string; href?: string };
-const STATEMENT: Segment[] = [
-  { text: "I’m Kyle Chu, a computer science student at Cornell building" },
-  { text: "backend services", href: "/experience#aws" },
+const statement = [
+  { text: "I’m" },
+  { text: "Kyle Chu,", style: "whitespace-nowrap font-bold" },
+  {
+    text: "a computer science student at Cornell interested in building reliable",
+  },
+  { text: "backend systems", style: "text-accent italic" },
   { text: "and" },
-  { text: "applied AI", href: "/projects/statline" },
+  { text: "AI products/platforms.", style: "text-accent italic" },
 ];
-const sentence = `${STATEMENT.map(({ text }) => text).join(" ")}.`;
-
-// Plain words blur in one after another; the two links stay sharp from the
-// first frame, so the role reads at once. Built as an HTML string so the
-// spacing is exact: one space between words and none before the period.
-// Plain words are hidden from screen readers (the heading's aria-label speaks
-// the sentence); the links are read as themselves.
-function renderStatement(segments: Segment[]): string {
-  let position = 0; // the next plain word's place in the reveal
-  const parts = segments.map(({ text, href }) => {
-    if (href) {
-      return `<a href="${escapeHtml(href)}" class="link">${escapeHtml(text)}</a>`;
-    }
-    return text
-      .split(" ")
-      .map(
-        (word) =>
-          `<span data-word aria-hidden="true" class="blur-word" style="--i: ${position++}">${escapeHtml(word)}</span>`,
-      )
-      .join(" ");
-  });
-  return `${parts.join(" ")}.`;
-}
-const statementHtml = renderStatement(STATEMENT);
+const sentence = statement.map(({ text }) => text).join(" ");
+let position = 0;
 
 // Updated by hand each semester; the date shows when it goes stale.
-const NOW = {
-  stamp: "DEC 2026",
-  text: "Graduating from Cornell in May 2027 and looking for new-grad roles in backend engineering and applied AI.",
-};
+const nowStamp = "DEC 2026";
 
 // A short preview of the newest roles; the Experience page carries the rest.
 const experiencePreview = (await getExperience()).slice(0, 3);
@@ -57,20 +34,16 @@ const featured = await getFeaturedProjects();
 <Layout>
   <section
     data-hero
-    class="flex flex-col gap-6 md:flex-row md:items-start md:gap-10"
+    class="-mt-8 flex flex-col gap-6 md:mt-0 md:flex-row md:items-start md:gap-10"
   >
-    <a
-      href="/about"
-      class="duotone rounded-card size-24 shrink-0 md:size-35"
-      aria-label="About Kyle"
-    >
+    <div class="rounded-card size-32 shrink-0 overflow-hidden md:size-48">
       <Picture
         src={headshot}
         alt="Kyle Chu, smiling, in a navy blazer and white shirt"
-        width={140}
-        height={140}
+        width={192}
+        height={192}
         layout="fixed"
-        sizes="(min-width: 768px) 140px, 96px"
+        sizes="(min-width: 768px) 192px, 128px"
         fit="cover"
         position="top"
         formats={["avif", "webp"]}
@@ -78,21 +51,45 @@ const featured = await getFeaturedProjects();
         fetchpriority="high"
         class="size-full object-cover"
       />
-    </a>
+    </div>
 
-    <div class="flex flex-col gap-8">
+    <div class="flex min-w-0 flex-col gap-6 md:flex-1 md:gap-8">
       <h1
         aria-label={sentence}
-        class="text-section max-w-[24ch] font-serif"
-        set:html={statementHtml}
-      />
+        class="text-section font-serif leading-[1.35] text-balance"
+      >
+        {
+          statement.map(({ text, style }) => (
+            <span aria-hidden="true" class={style}>
+              {text.split(" ").map((word) => (
+                <>
+                  <span
+                    data-word
+                    class="blur-word"
+                    style={{ "--i": position++ }}
+                  >
+                    {word}
+                  </span>{" "}
+                </>
+              ))}
+            </span>
+          ))
+        }
+      </h1>
 
       <div
         data-now
-        class="rounded-card border-line flex max-w-xl flex-col gap-1 border px-5 py-4"
+        class="rounded-card border-accent/20 bg-accent/5 flex flex-col gap-1 border px-5 py-4"
       >
-        <p class="text-tag text-muted font-mono">NOW · {NOW.stamp}</p>
-        <p>{NOW.text}</p>
+        <p class="text-tag text-accent flex items-center gap-2 font-mono">
+          <span aria-hidden="true" class="bg-accent size-2 rounded-full"></span>
+          NOW · {nowStamp}
+        </p>
+        <p>
+          Graduating from Cornell in May 2027 and looking for <span
+            class="whitespace-nowrap">new-grad</span
+          > roles in backend engineering and applied AI.
+        </p>
       </div>
 
       <div class="flex flex-wrap gap-3">
@@ -107,7 +104,11 @@ const featured = await getFeaturedProjects();
   <section aria-labelledby="selected-work" class="mt-24">
     <h2 id="selected-work" class="text-section font-serif">Selected work</h2>
     <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-      {featured.map((project) => <ProjectCard project={project} />)}
+      {
+        featured.map((project) => (
+          <ProjectCard project={project} detailLabel="Project Breakdown" />
+        ))
+      }
     </div>
   </section>
 
