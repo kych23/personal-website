@@ -105,6 +105,16 @@ const experience = defineCollection({
     }),
 });
 
+// Videos are compressed into public/videos/ by npm run media.
+const VIDEO_SRC = /^\/videos\/[\w-]+\.mp4$/;
+const VIDEO_POSTER = /^\/videos\/[\w-]+-poster\.jpg$/;
+const video = {
+  src: z.string().regex(VIDEO_SRC),
+  poster: z.string().regex(VIDEO_POSTER),
+  /** Read by screen readers in place of the video. */
+  description: z.string().min(1),
+};
+
 // One YAML file per map pin, in pin order. Photos are files in src/assets
 // (a wrong path fails the build); videos are compressed files in public/.
 const places = defineCollection({
@@ -133,10 +143,7 @@ const places = defineCollection({
             }),
             z.object({
               kind: z.literal("video"),
-              src: z.string().regex(/^\/videos\/[\w-]+\.mp4$/),
-              poster: z.string().regex(/^\/videos\/[\w-]+-poster\.jpg$/),
-              /** Read by screen readers in place of the video. */
-              description: z.string().min(1),
+              ...video,
               caption: z.string().min(1),
               date: z.string().min(1).optional(),
             }),
@@ -146,4 +153,33 @@ const places = defineCollection({
     }),
 });
 
-export const collections = { projects, experience, places };
+// One YAML file per hobby card on About, in grid order (exactly six: the
+// bento layout fills three rows only with six cards).
+const hobbies = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./src/content/hobbies" }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string().min(1),
+      /** The one line under the name, about 8–12 words. */
+      line: z.string().min(1),
+      /** A bootstrap-icons name for the forest icon tile. */
+      icon: z.enum([
+        "pc-display",
+        "controller",
+        "flag-fill",
+        "dribbble",
+        "egg-fried",
+        "fork-knife",
+      ]),
+      order: z.number().int().positive(),
+      /** The short paragraph shown when the card is open. */
+      paragraph: z.string().min(1),
+      photos: z
+        .array(z.object({ src: image(), alt: z.string().min(1) }))
+        .max(3)
+        .default([]),
+      video: z.object(video).optional(),
+    }),
+});
+
+export const collections = { projects, experience, places, hobbies };

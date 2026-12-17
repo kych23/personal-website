@@ -2,8 +2,10 @@
 import { Picture } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import Gallery from "@/components/about/Gallery";
+import HobbyGrid from "@/components/about/HobbyGrid";
 import MapOutline from "@/components/about/MapOutline.astro";
 import PlacesMap from "@/components/about/PlacesMap";
+import { getHobbyCards } from "@/lib/hobbies";
 import { getGalleryItems, getMapPlaces, getPlaces } from "@/lib/places";
 import { EMAIL } from "@/lib/site";
 import casual from "@/assets/photos/headshots/casual.jpg";
@@ -12,6 +14,7 @@ const places = await getPlaces();
 
 const items = await getGalleryItems(places);
 const mapPlaces = await getMapPlaces(places);
+const hobbies = await getHobbyCards();
 ---
 
 <Layout title="About · Kyle Chu" description="Kyle Chu’s life outside of work.">
@@ -98,6 +101,13 @@ const mapPlaces = await getMapPlaces(places);
       class="mt-6"
     >
       <Gallery client:visible items={items} />
+    </div>
+  </section>
+
+  <section aria-labelledby="hobbies-heading" class="mt-24">
+    <h2 id="hobbies-heading" class="text-title font-serif">Outside of work</h2>
+    <div class="mt-8">
+      <HobbyGrid client:visible cards={hobbies} />
     </div>
   </section>
 </Layout>

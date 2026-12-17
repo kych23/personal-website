@@ -1,31 +1,24 @@
-import { existsSync } from "node:fs";
 import { getImage } from "astro:assets";
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { GalleryItem } from "@/components/about/Gallery";
 import type { MapPlace } from "@/components/about/PlacesMap";
 import map from "@/data/map.json";
+import { inOrder } from "@/lib/order";
+import { assertInPublic } from "@/lib/public-files";
 
 export type Place = CollectionEntry<"places">;
 
 /** Every map pin, in pin order. */
 export async function getPlaces(): Promise<Place[]> {
-  const places = await getCollection("places");
-  const orders = places.map(({ data }) => data.order);
-  if (new Set(orders).size !== orders.length) {
-    throw new Error(`Two places share an order: ${orders.join(", ")}`);
-  }
-  // Photos are checked by image(); videos live in public/, so check them here.
+  const places = inOrder(await getCollection("places"), "places");
   for (const { id, data } of places) {
     for (const media of data.media) {
-      if (media.kind !== "video") continue;
-      for (const path of [media.src, media.poster]) {
-        if (!existsSync(`public${path}`)) {
-          throw new Error(`Place "${id}" points at a missing file: ${path}`);
-        }
+      if (media.kind === "video") {
+        assertInPublic(`Place "${id}"`, [media.src, media.poster]);
       }
     }
   }
-  return places.sort((a, b) => a.data.order - b.data.order);
+  return places;
 }
 
 /** Every photo and video from the map, in pin order, ready for the gallery. */

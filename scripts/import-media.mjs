@@ -81,6 +81,7 @@ const PHOTOS = [
   { from: "about/hobbies/gaming_pc.jpeg", to: "hobbies/gaming-pc.jpg" },
   { from: "about/hobbies/keyboard_1.jpeg", to: "hobbies/keyboard.jpg" },
   { from: "about/hobbies/snowboarding.jpg", to: "hobbies/snowboarding.jpg" },
+  { from: "about/hobbies/golf_bag.jpeg", to: "hobbies/golf-bag.jpg" },
   {
     from: "about/food/gochujang_pasta.jpeg",
     to: "hobbies/food/gochujang-pasta.jpg",
@@ -88,6 +89,10 @@ const PHOTOS = [
   { from: "about/food/gnocchi_pasta.jpeg", to: "hobbies/food/gnocchi.jpg" },
   { from: "about/food/homemade_pizza.jpeg", to: "hobbies/food/pizza.jpg" },
   { from: "about/food/sashimi_plate.jpeg", to: "hobbies/food/sashimi.jpg" },
+  {
+    from: "about/food/daeho_kalbijjim.jpeg",
+    to: "hobbies/food/daeho-kalbijjim.jpg",
+  },
 
   // LoRA case study poster
   {
