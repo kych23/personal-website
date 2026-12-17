@@ -6,6 +6,7 @@ import "@fontsource/jetbrains-mono/latin-400.css";
 import "../styles/global.css";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 
@@ -42,6 +43,22 @@ const personSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Runs before first paint, so a dark device or a stored override never
+      shows a light frame. Mirrors initTheme() in src/lib/theme.ts.
+    -->
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+      let stored = null;
+      try {
+        stored = localStorage.getItem(key);
+      } catch {}
+      document.documentElement.dataset.theme =
+        stored === "light" || stored === "dark"
+          ? stored
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <meta

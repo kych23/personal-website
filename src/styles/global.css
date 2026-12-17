@@ -3,6 +3,7 @@
 /* Design tokens: docs/v2-redesign-PRD.md "Visual system" and DESIGN.md.
    Colors are CSS variables so the dark theme can swap them in one place. */
 :root {
+  color-scheme: light;
   --page: #f9f8f6;
   --surface: #eae7e1;
   --line: #ddd9d1;
@@ -22,6 +23,24 @@
     --header-height: 64px;
   }
 }
+
+/* Warm charcoal, its own palette rather than an inverted light mode.
+   The inline script in Layout.astro sets data-theme before first paint. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #1a1917;
+  --surface: #25231f;
+  --line: #3a3732;
+  --ink: #ededeb;
+  --muted: #a8a49c;
+  --accent: #8dc096;
+  --accent-hover: #a6d0ae;
+  --accent-wash: #2a3029;
+  --on-accent: #1a1917;
+}
+
+/* `dark:` utilities follow the site's theme, not only the device setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
   /* Drop Tailwind's defaults so only the Forest palette, the three fonts,

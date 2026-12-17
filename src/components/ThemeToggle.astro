@@ -1,0 +1,26 @@
+---
+import moon from "bootstrap-icons/icons/moon.svg?raw";
+import sun from "bootstrap-icons/icons/sun.svg?raw";
+---
+
+<!--
+  A toggle button: the name stays "Dark theme" and aria-pressed reports whether
+  it is on, so a screen reader says "Dark theme, toggle button, pressed".
+  The icon shows the theme the click switches to.
+-->
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Dark theme"
+  aria-pressed="false"
+  class="rounded-button border-line text-ink hover:border-ink flex size-8 shrink-0 cursor-pointer items-center justify-center border [&_svg]:size-4"
+>
+  <span aria-hidden="true" class="block dark:hidden" set:html={moon} />
+  <span aria-hidden="true" class="hidden dark:block" set:html={sun} />
+</button>
+
+<script>
+  import { initTheme } from "@/lib/theme";
+
+  initTheme();
+</script>
