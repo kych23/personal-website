@@ -112,14 +112,16 @@ import { coursework } from "@/data/coursework";
     if (!(dialog instanceof HTMLDialogElement)) continue;
     const align = () => position(button, dialog);
     button.addEventListener("click", () => {
+      // Native dialog restoration is synchronous. A later close event can
+      // arrive after the visitor has already moved to another course.
+      button.focus({ preventScroll: true });
       dialog.showModal();
       dialog.scrollTop = 0;
       align();
       window.addEventListener("resize", align);
     });
     dialog.addEventListener("close", () => {
-      window.removeEventListener("resize", align);
-      button.focus({ preventScroll: true });
+      if (!dialog.open) window.removeEventListener("resize", align);
     });
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
