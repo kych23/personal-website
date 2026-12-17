@@ -260,10 +260,20 @@ Forest, underlined 1 px with a 3 px offset. External links end with an arrow and
 
 Plex Sans 16 px, muted. Hover: text color. The current page is in the text color with a 2 px forest underline. Résumé is always forest, Medium weight.
 
+### Favicon
+
+A Forest Ink K from Noto Serif Display Bold sits on a rounded white square. The SVG outlines the glyph with slightly thicker hairlines for small tabs. The media script renders the 64 px PNG fallback from that SVG.
+
 ### Tags
 
 - **Accent:** JetBrains Mono 12 px, forest on #DCE2DB (light) or #2A3029 (dark), 4 px corners. Static.
 - **Neutral:** JetBrains Mono 12 px, muted on Surface, 4 px corners. Static.
+
+### Experience
+
+Role headings and Education pair each organization name with a 64 px square logo and a 16 px gap. Below 768 px, use 52 px logos and a 12 px gap. Use the Bowers mark for the teaching role and the Cornell seal for Education. The logos are decorative because the organization names appear alongside them.
+
+Skills reuse static neutral stack tags. Course buttons use the accent wash, a plus sign and a minimum height of 32 px (40 px below 640 px). Each opens a native dialog with a mono course number, a serif title and a Plex Sans description. Place it 8 px from its button when space permits. Keep 16 px clear at the viewport edges and cap the width at 480 px. Long descriptions scroll inside the dialog.
 
 ### Cards
 

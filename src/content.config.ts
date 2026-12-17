@@ -73,36 +73,38 @@ const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Use YYYY-MM");
 // One YAML file per role; the file name is the role's anchor on the page.
 const experience = defineCollection({
   loader: glob({ pattern: "**/*.yaml", base: "./src/content/experience" }),
-  schema: z
-    .object({
-      company: z.string().min(1),
-      title: z.string().min(1),
-      start: month,
-      /** Omit while the role is ongoing. */
-      end: month.optional(),
-      location: z.string().min(1),
-      problem: z.string().min(1),
-      built: z.string().min(1),
-      /** Large RESULT figures. Only rows marked Verified in the PRD's fact
-       *  ledger set `verified: true`; the rest stay unpublished. */
-      figures: z
-        .array(
-          z.object({
-            value: z.string().min(1),
-            label: z.string().min(1),
-            verified: z.boolean(),
-          }),
-        )
-        .max(3)
-        .default([]),
-      /** Shown in the RESULT row when no figure is verified. */
-      outcome: z.string().min(1),
-      stack: z.array(z.string().min(1)).min(1),
-    })
-    .refine(({ start, end }) => end === undefined || end >= start, {
-      message: "end is before start",
-      path: ["end"],
-    }),
+  schema: ({ image }) =>
+    z
+      .object({
+        logo: image(),
+        company: z.string().min(1),
+        title: z.string().min(1),
+        start: month,
+        /** Omit while the role is ongoing. */
+        end: month.optional(),
+        location: z.string().min(1),
+        problem: z.string().min(1),
+        built: z.string().min(1),
+        /** Large RESULT figures. Only rows marked Verified in the PRD's fact
+         *  ledger set `verified: true`; the rest stay unpublished. */
+        figures: z
+          .array(
+            z.object({
+              value: z.string().min(1),
+              label: z.string().min(1),
+              verified: z.boolean(),
+            }),
+          )
+          .max(3)
+          .default([]),
+        /** Shown in the RESULT row when no figure is verified. */
+        outcome: z.string().min(1),
+        stack: z.array(z.string().min(1)).min(1),
+      })
+      .refine(({ start, end }) => end === undefined || end >= start, {
+        message: "end is before start",
+        path: ["end"],
+      }),
 });
 
 // Videos are compressed into public/videos/ by npm run media.

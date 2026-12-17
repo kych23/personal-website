@@ -1,6 +1,7 @@
 # Cleared 2026-12-17: team, role, stack, general description, 70% and 88%.
 # Not public: session counts, latency, store counts.
 company: Amazon Web Services
+logo: ../../assets/logos/aws.webp
 title: SDE Intern, Just Walk Out
 start: "2026-06"
 end: "2026-08"

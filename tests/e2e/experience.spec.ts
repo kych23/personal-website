@@ -188,3 +188,93 @@ for (const path of PAGES) {
     for (const figure of NOT_PUBLIC) expect(text).not.toContain(figure);
   });
 }
+
+for (const [device, viewport] of DEVICES) {
+  test.describe(`Experience details on ${device}`, () => {
+    test.use({ viewport });
+    test.beforeEach(async ({ page }) => {
+      await page.goto("/experience");
+    });
+
+    test("organization logos load and skills remain static tags", async ({
+      page,
+    }) => {
+      const logos = page.locator(
+        '[data-role] img, [aria-labelledby="education"] img',
+      );
+      await expect(logos).toHaveCount(6);
+      for (const logo of await logos.all()) {
+        await expect(logo).toHaveAttribute("alt", "");
+        const size = device === "desktop" ? "64px" : "52px";
+        await expect(logo).toHaveCSS("width", size);
+        await expect(logo).toHaveCSS("height", size);
+        await expect
+          .poll(() =>
+            logo.evaluate((img: HTMLImageElement) => img.naturalWidth),
+          )
+          .toBeGreaterThan(0);
+      }
+      const skills = page.getByRole("region", { name: "Skills" });
+      await expect(skills.getByRole("listitem")).toHaveCount(19);
+      await expect(
+        skills
+          .getByRole("listitem")
+          .filter({ hasText: "AWS (SQS, SNS, S3, Textract)" }),
+      ).toHaveCount(1);
+      await expect(skills.getByRole("button")).toHaveCount(0);
+    });
+
+    test("each course opens its own dialog and restores keyboard focus", async ({
+      page,
+    }) => {
+      const triggers = page.locator("[data-course]");
+      await expect(triggers).toHaveCount(16);
+      for (const button of await triggers.all()) {
+        await button.press("Enter");
+        const dialog = page.getByRole("dialog");
+        await expect(dialog).toHaveAttribute(
+          "id",
+          (await button.getAttribute("aria-controls"))!,
+        );
+        await expect(dialog).toHaveAccessibleName(/^(CS|ECE|INFO) \d{4} .+/);
+        await expect(dialog).toBeInViewport({ ratio: 0.99 });
+        await expect(
+          dialog.getByRole("button", { name: "Close course details" }),
+        ).toBeFocused();
+        await page.keyboard.press("Escape");
+        await expect(button).toBeFocused();
+      }
+    });
+
+    test("course details close by button and backdrop", async ({ page }) => {
+      const button = page.getByRole("button", {
+        name: "Distributed Computing Principles",
+      });
+      await button.click();
+      const dialog = page.getByRole("dialog", {
+        name: "CS 5414 Distributed Computing Principles",
+      });
+      await expect(dialog).toContainText("CS 4999 or CS 5999.");
+      await dialog.getByRole("button").click();
+      await expect(dialog).toBeHidden();
+      await button.click();
+      await page.mouse.click(5, 5);
+      await expect(dialog).toBeHidden();
+    });
+  });
+}
+
+test("a long description scrolls inside a small screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await page.goto("/experience");
+  await page.getByRole("button", { name: "Data Science" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeInViewport({ ratio: 0.99 });
+  await dialog.hover();
+  await page.mouse.wheel(0, 700);
+  await expect
+    .poll(() => dialog.evaluate((el) => el.scrollTop))
+    .toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});

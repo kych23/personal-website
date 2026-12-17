@@ -9,7 +9,7 @@
  * - Videos: H.264 MP4 of 10 MB or less, at most 1,280 px on the long edge,
  *   that streams before it finishes downloading, plus a poster frame, in
  *   public/videos/. Needs ffmpeg (`brew install ffmpeg`).
- * - Favicon: a 64 px square PNG in public/.
+ * - Favicon: a 64 px PNG fallback rendered from public/favicon.svg.
  *
  * Only files listed below are published, which keeps unchosen personal photos
  * out of the public repo. The script owns src/assets/photos/ and
@@ -107,12 +107,6 @@ const VIDEOS = [
   { from: "about/hobbies/golf.mov", name: "golf", posterAt: 1 },
 ];
 
-const FAVICON = {
-  from: "miscellaneous/favicon.png",
-  to: "favicon.png",
-  size: 64,
-};
-
 // Fit within a square of `edge` px without enlarging; -2 keeps H.264's even sizes.
 const fitVideo = (edge) =>
   `scale='if(gte(iw,ih),min(${edge},iw),-2)':'if(gte(iw,ih),-2,min(${edge},ih))'`;
@@ -203,17 +197,10 @@ function importVideo({ from, name, posterAt }) {
   return [mp4, poster];
 }
 
-async function importFavicon({ from, to, size }) {
-  const out = join(PUBLIC, to);
-  await sharp(original(from))
-    .rotate()
-    .resize(size, size, {
-      fit: "contain",
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .png()
-    .toFile(out);
-  return [out];
+async function renderFavicon() {
+  const out = join(PUBLIC, "favicon.png");
+  await sharp(join(PUBLIC, "favicon.svg")).resize(64, 64).png().toFile(out);
+  return out;
 }
 
 requireFfmpeg();
@@ -225,6 +212,6 @@ for (const dir of [PHOTOS_OUT, VIDEOS_OUT]) {
 const written = [
   ...(await Promise.all(PHOTOS.map(importPhoto))).flat(),
   ...VIDEOS.flatMap(importVideo),
-  ...(await importFavicon(FAVICON)),
+  await renderFavicon(),
 ];
 for (const file of written) console.log(relative(ROOT, file));
