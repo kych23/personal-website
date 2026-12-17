@@ -6,18 +6,43 @@ import { glob } from "astro/loaders";
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string().min(1),
-      /** The card's one-line outcome. */
-      outcome: z.string().min(1).max(200),
-      stack: z.array(z.string().min(1)).min(1),
-      year: z.number().int().min(2018),
-      source: z.string().url(),
-      /** Position among the featured case studies; omit for other projects. */
-      featured: z.number().int().positive().optional(),
-      /** The case study's figure, shown small on the card once it exists. */
-      artifact: z.object({ src: image(), alt: z.string().min(1) }).optional(),
-    }),
+    z
+      .object({
+        title: z.string().min(1),
+        /** The card's one-line outcome. */
+        outcome: z.string().min(1).max(200),
+        stack: z.array(z.string().min(1)).min(1),
+        /** Shown on featured cards; other projects leave it out. */
+        year: z.number().int().min(2018).optional(),
+        source: z.string().url(),
+        /** Position among the featured case studies. */
+        featured: z.number().int().positive().optional(),
+        /** Position in the Other projects list. */
+        listed: z.number().int().positive().optional(),
+        /** The team line: its size and, where known, Kyle's part, e.g.
+         *  "Team of 3". Omit for solo work. */
+        team: z.string().min(1).optional(),
+        /** Tagged "Prototype": built and working, but not proven in use. */
+        prototype: z.boolean().default(false),
+        /** The case study's figure, shown small on the card once it exists. */
+        artifact: z.object({ src: image(), alt: z.string().min(1) }).optional(),
+      })
+      .refine(
+        ({ featured, listed }) =>
+          (featured === undefined) !== (listed === undefined),
+        {
+          message:
+            "Set exactly one of featured (case study) or listed (other project)",
+          path: ["featured"],
+        },
+      )
+      .refine(
+        ({ featured, year }) => featured === undefined || year !== undefined,
+        {
+          message: "Featured projects need a year for the card's meta line",
+          path: ["year"],
+        },
+      ),
 });
 
 // Months as "YYYY-MM": the page shows them as "JUN 2026".

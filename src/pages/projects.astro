@@ -1,5 +1,11 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { getFeaturedProjects, getOtherProjects } from "@/lib/projects";
+
+const featured = await getFeaturedProjects();
+const others = await getOtherProjects();
 ---
 
 <Layout
@@ -7,5 +13,55 @@ import Layout from "@/layouts/Layout.astro";
   description="Kyle Chu’s academic and personal projects."
 >
   <h1 class="text-headline font-serif">Projects</h1>
-  <p class="text-muted mt-6">This page is being built.</p>
+
+  <section aria-labelledby="case-studies" class="mt-12">
+    <h2 id="case-studies" class="text-section font-serif">Case studies</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="other-projects" class="mt-20">
+    <h2 id="other-projects" class="text-section font-serif">Other projects</h2>
+    <ul role="list" class="divide-line border-line mt-8 divide-y border-y">
+      {
+        others.map(({ data }) => {
+          // Only prototypes are tagged; the team line covers team work.
+          const tag = data.prototype
+            ? data.team
+              ? "Prototype · Team"
+              : "Prototype"
+            : undefined;
+          return (
+            <li data-project class="py-5">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 class="font-medium">{data.title}</h3>
+                {tag && (
+                  <span data-tag class="tag-accent">
+                    {tag}
+                  </span>
+                )}
+              </div>
+              <p data-outcome class="text-muted mt-1">
+                {data.outcome}
+              </p>
+              <div class="text-meta mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span data-stack class="text-muted font-mono uppercase">
+                  {data.stack.join(" · ")}
+                </span>
+                {data.team && (
+                  <span data-team class="text-muted">
+                    {data.team}
+                  </span>
+                )}
+                <ExternalLink href={data.source} class="link">
+                  Source on GitHub<span class="sr-only">: {data.title}</span>
+                </ExternalLink>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
 </Layout>

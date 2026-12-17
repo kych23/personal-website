@@ -283,3 +283,15 @@
     color: var(--color-on-accent);
   }
 }
+
+/* Accent tag: JetBrains Mono 12px, forest on the accent wash. Static. */
+@utility tag-accent {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background-color: var(--color-accent-wash);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-tag);
+  line-height: 1.5;
+}

@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import ExternalLink from "./ExternalLink.astro";
-import { caseStudyPath, type Project } from "@/lib/projects";
+import { caseStudyPath, type FeaturedProject } from "@/lib/projects";
 
 interface Props {
-  project: Project;
+  project: FeaturedProject;
 }
 
 const { project } = Astro.props;
