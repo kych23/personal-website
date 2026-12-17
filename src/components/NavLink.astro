@@ -1,0 +1,25 @@
+---
+import { isCurrentPage } from "@/lib/site";
+
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+const current = isCurrentPage(Astro.url.pathname, href);
+---
+
+<!-- Nav item: muted, text color on hover; the current page is text color with
+     a 2px forest underline. -->
+<a
+  href={href}
+  aria-current={current ? "page" : undefined}
+  class:list={[
+    "hover:text-ink underline-offset-[6px]",
+    current
+      ? "text-ink decoration-accent underline decoration-2"
+      : "text-muted no-underline",
+    className,
+  ]}><slot /></a
+>
