@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 import react from "@astrojs/react";
@@ -10,8 +10,8 @@ export default defineConfig({
   site: "https://kyle-chu.vercel.app",
 
   vite: {
-      plugins: [tailwindcss()],
+    plugins: [tailwindcss()],
   },
 
-  integrations: [react(), sitemap()]
+  integrations: [react(), sitemap()],
 });

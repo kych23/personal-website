@@ -1,22 +1,17 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import GlassHeader from "@/components/GlassHeader";
-import HeroSection from "@/components/HeroSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import SkillsSection from "@/components/SkillsSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import EducationSection from "@/components/EducationSection";
-import Footer from "@/components/Footer";
 ---
 
 <Layout>
-  <GlassHeader client:load />
-  <main class="min-h-screen pt-16">
-    <HeroSection client:load />
-    <EducationSection client:visible />
-    <ExperienceSection client:visible />
-    <SkillsSection client:visible />
-    <ProjectsSection client:visible />
+  <main class="mx-auto max-w-240 px-6 py-24">
+    <h1 class="text-3xl">Kyle Chu</h1>
+    <p class="mt-4">
+      Software engineer, backend and applied AI. The new site is on its way.
+    </p>
+    <p class="mt-4">
+      <a class="underline" href="mailto:kyleghchu@gmail.com"
+        >kyleghchu@gmail.com</a
+      >
+    </p>
   </main>
-  <Footer client:load />
 </Layout>
