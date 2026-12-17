@@ -33,6 +33,15 @@ const projects = defineCollection({
             when: z.string().min(1),
             stack: z.array(z.string().min(1)).min(1),
             poster: image().optional(),
+            /** More links for the facts row, after Source and Poster. */
+            links: z
+              .array(
+                z.object({
+                  label: z.string().min(1),
+                  href: z.string().url(),
+                }),
+              )
+              .default([]),
             /** The page's meta description. */
             description: z.string().min(1).max(160),
           })

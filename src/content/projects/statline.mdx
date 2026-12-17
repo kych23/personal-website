@@ -1,0 +1,95 @@
+---
+title: Statline
+outcome: Fantasy football projections inside Claude, with 6.9% lower error than the best simple baseline across four held-out seasons.
+stack: [Python, LightGBM, MCP]
+year: 2026
+source: https://github.com/kych23/statline
+featured: 1
+caseStudy:
+  outcome: Calibrated fantasy football projections, served to Claude as a connector, that beat simple baselines by 6.9% on four held-out seasons.
+  role: Solo. I designed the architecture, data-leakage rules and walk-forward evaluation, and directed AI coding agents on the implementation
+  when: "2026"
+  stack:
+    [
+      Python,
+      LightGBM,
+      nflverse,
+      MCP,
+      Google Cloud Run,
+      Firestore,
+      GitHub Actions,
+    ]
+  links:
+    - label: Try it in Claude (setup steps on GitHub; requires a Claude account)
+      href: https://github.com/kych23/statline#try-it
+  description: Fantasy football projection models made available to Claude over MCP, with 6.9% lower error than simple baselines.
+---
+
+import PointPlot from "@/components/case-study/PointPlot.astro";
+import Stat from "@/components/case-study/Stat.astro";
+
+{/* Numbers: the walk-forward backtest in the kych23/statline README, rerun 2026-12-17. */}
+
+## Problem
+
+Most fantasy projections give one number per player, which hides how uncertain that number is. A start-or-sit call between a steady receiver and a boom-or-bust one needs the range, not just the middle. I wanted projections that show a floor and a ceiling, and I wanted them where I already ask questions: in Claude.
+
+## What I built
+
+- A Model Context Protocol (MCP) server that adds fantasy tools to Claude: player projections and comparisons, rankings by position, and full mock drafts from any draft seat.
+- An optional Yahoo league connection: Statline signs users in with Yahoo (read-only), keeps their tokens encrypted on the server, and adds tools for their roster, standings and free agents.
+- The projection model: for every QB, RB, WR and TE, a 10th, 50th and 90th percentile of rest-of-season PPR points per game, from one LightGBM model per percentile, trained on NFL weekly data since 2016. Each range is widened per position on held-out seasons so that about 80% of outcomes land inside it.
+- A weekly pipeline that rebuilds projections after Monday Night Football, checks them, deploys to Cloud Run and rolls back automatically if the health check fails.
+- How I worked: I led the design and the rules (every feature uses only games played before the prediction; every backtest walks forward) and directed AI coding agents to write the implementation. Every change passes the test suite, linting and type checks in CI.
+
+## Decision and tradeoff
+
+The league tools need a Yahoo sign-in, and the simplest design would hand Yahoo’s tokens to Claude. Instead, Statline is an OAuth proxy between them: Claude signs in through Statline and receives Statline’s own token, while the Yahoo tokens never leave the server. They are stored encrypted in Firestore and refreshed there, requests are checked against them, and one `delete_my_data` call revokes Statline’s whole token chain at once.
+
+The tradeoff is that Statline takes on token storage, refresh and key management: rotating the encryption key signs everyone out, and because Statline’s own refresh tokens are single-use, a client that replays an old one has to sign in again. In exchange, the trust boundary is clean: Claude never holds a user’s Yahoo credentials.
+
+## Result
+
+Each test season from 2022 to 2025 was predicted by a model trained only on earlier seasons, at every week from preseason to week 14.
+
+<PointPlot
+  number={1}
+  caption="Average rest-of-season error by method, 2022–2025 seasons, weeks 0–14. Lower is better."
+  axisLabel="Average error, PPR points per game"
+  domain={[2.4, 3.3]}
+  ticks={[2.4, 2.6, 2.8, 3.0, 3.2]}
+  rows={[
+    { label: "Season-to-date average", value: 3.01 },
+    { label: "Prior-season average", value: 3.17 },
+    { label: "Blend (best baseline)", value: 2.75 },
+    { label: "Statline", value: 2.56, result: true },
+  ]}
+/>
+
+Average error in PPR points per game (lower is better):
+
+<div id="fig-1-data" class="table-scroll">
+
+| Method                 | Average error |
+| ---------------------- | ------------- |
+| Season-to-date average | 3.01          |
+| Prior-season average   | 3.17          |
+| Blend (best baseline)  | 2.75          |
+| Statline               | 2.56          |
+
+</div>
+
+<Stat
+  value="80%"
+  label="of outcomes landed between Statline’s 10th and 90th percentile, the target it was calibrated for"
+  note="Across the same four test seasons, weeks 0–14."
+/>
+
+Statline’s error is 6.9% lower than the best baseline. A test scrambles every future game and checks that no input changes, which guards against leaking the future into the model.
+
+### Limitations
+
+- No preseason projections for rookies, who have no prior season to learn from.
+- Ranges are less reliable for quarterbacks (76% coverage) and varied by season (74% in 2024).
+- The backtest only scores players with at least two games left, so live misses below the floor will be more common than the backtest shows.
+- Live accuracy for the 2026 season is being archived weekly but has not been scored yet.

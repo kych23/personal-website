@@ -207,3 +207,28 @@ test.describe("on a phone", () => {
     }
   });
 });
+
+test("no figure label spills out of its drawing on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize(PHONE);
+  for (const url of ["/projects/statline", "/projects/lora"]) {
+    await page.goto(url);
+    const spilled = await page
+      .locator("figure svg:visible")
+      .evaluateAll((svgs) =>
+        svgs.flatMap((svg) => {
+          const frame = svg.getBoundingClientRect();
+          return [...svg.querySelectorAll("text")]
+            .filter((text) => {
+              const box = text.getBoundingClientRect();
+              return (
+                box.left < frame.left - 0.5 || box.right > frame.right + 0.5
+              );
+            })
+            .map((text) => text.textContent);
+        }),
+      );
+    expect(spilled, url).toEqual([]);
+  }
+});

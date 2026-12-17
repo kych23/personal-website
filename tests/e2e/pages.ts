@@ -5,6 +5,7 @@ export const PAGES = [
   "/",
   "/experience",
   "/projects",
+  "/projects/statline",
   "/projects/lora",
   "/about",
   "/contact",

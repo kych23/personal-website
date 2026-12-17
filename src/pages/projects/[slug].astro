@@ -90,6 +90,13 @@ const termClass =
               </ExternalLink>
             )
           }
+          {
+            caseStudy.links.map(({ label, href }) => (
+              <ExternalLink href={href} class="link">
+                {label}
+              </ExternalLink>
+            ))
+          }
         </dd>
       </dl>
 

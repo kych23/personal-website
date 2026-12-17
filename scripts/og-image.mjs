@@ -7,6 +7,11 @@ import { chromium } from "@playwright/test";
 
 /** One card per case study: slug → what the card says. */
 const CARDS = {
+  statline: {
+    title: "Statline",
+    line: "Calibrated fantasy football projections inside Claude, with 6.9% lower error than the best simple baseline.",
+    meta: "CASE STUDY · PYTHON · LIGHTGBM · MCP · 2026",
+  },
   lora: {
     title: "LoRA, reimplemented",
     line: "A from-scratch PyTorch reimplementation that trains 0.24% of RoBERTa-base’s parameters.",
