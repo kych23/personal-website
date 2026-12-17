@@ -1,0 +1,17 @@
+company: Cornell University
+title: TA, CS 4670 Computer Vision
+start: "2026-01"
+end: "2026-05"
+location: Ithaca, NY
+problem: Students needed hands-on help with a course spanning convolutional networks to vision-language models.
+built: Office hours, assignments and grading guides, built with the course staff in PyTorch and NumPy.
+# Fact ledger: To check (course roster and staff list).
+figures:
+  - value: 170+
+    label: students
+    verified: false
+  - value: "20"
+    label: person course staff
+    verified: false
+outcome: Helped a full semester of students through the course, from their first convolution to vision-language models.
+stack: [PyTorch, NumPy]

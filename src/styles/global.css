@@ -253,3 +253,15 @@
     }
   }
 }
+
+/* Neutral tag: JetBrains Mono 12px, muted on Surface, 4px corners. Static. */
+@utility tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-tag);
+  line-height: 1.5;
+}

@@ -1,0 +1,20 @@
+company: Pi Delta Psi, Cornell
+title: Frontend Developer
+start: "2024-03"
+# Fact ledger: dates To check (the archived résumé ends Aug 2025).
+location: Ithaca, NY
+problem: The chapter had no central place to share news with members and alumni.
+built: A React and TypeScript site on Vercel, then SEO and performance work.
+# Fact ledger: To check (baselines for the percentages; amount raised).
+figures:
+  - value: 200%
+    label: more views
+    verified: false
+  - value: $4,000
+    label: raised
+    verified: false
+  - value: 85%
+    label: more traffic
+    verified: false
+outcome: Gave the chapter one place to share news with members and alumni.
+stack: [React, TypeScript, Next.js, Vercel]

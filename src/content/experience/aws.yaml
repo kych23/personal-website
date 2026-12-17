@@ -1,0 +1,18 @@
+# Cleared 2026-12-17: team, role, stack, general description, 70% and 88%.
+# Not public: session counts, latency, store counts.
+company: Amazon Web Services
+title: SDE Intern, Just Walk Out
+start: "2026-06"
+end: "2026-08"
+location: Seattle, WA
+problem: Shoppers the stores could not identify went to people for manual review, and many were the store’s own employees.
+built: A Kotlin layer joining three services, and a Python pipeline that matches those sessions against known employees.
+figures:
+  - value: 70%
+    label: less manual review
+    verified: true
+  - value: 88%
+    label: of employee sessions caught with zero false matches
+    verified: true
+outcome: Fewer unidentified sessions reach manual review, because the store’s own employees are matched automatically.
+stack: [Kotlin, Python, SQS, SNS, S3, DynamoDB]

@@ -5,6 +5,7 @@ import ExternalLink from "@/components/ExternalLink.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import { RESUME_PATH } from "@/lib/site";
 import { getFeaturedProjects } from "@/lib/projects";
+import { formatDates, getExperience } from "@/lib/experience";
 import headshot from "@/assets/photos/headshots/headshot.jpg";
 import { escapeHtml } from "@/lib/html";
 
@@ -48,26 +49,8 @@ const NOW = {
   text: "Graduating from Cornell in May 2027 and looking for new-grad roles in backend engineering and applied AI.",
 };
 
-// A short preview; the Experience page carries the full entries. When #11
-// adds the experience collection, read these rows from it instead.
-const EXPERIENCE_PREVIEW = [
-  {
-    company: "Amazon Web Services",
-    role: "SDE Intern, Just Walk Out",
-    when: "JUN–AUG 2026",
-  },
-  {
-    company: "Cornell University",
-    role: "TA, CS 4670 Computer Vision",
-    when: "JAN–MAY 2026",
-  },
-  {
-    company: "Nonlinear",
-    role: "Software Engineering Intern",
-    when: "JUN–AUG 2025",
-  },
-];
-
+// A short preview of the newest roles; the Experience page carries the rest.
+const experiencePreview = (await getExperience()).slice(0, 3);
 const featured = await getFeaturedProjects();
 ---
 
@@ -132,13 +115,15 @@ const featured = await getFeaturedProjects();
     <h2 id="experience-preview" class="text-section font-serif">Experience</h2>
     <ul class="divide-line border-line mt-8 divide-y border-y">
       {
-        EXPERIENCE_PREVIEW.map(({ company, role, when }) => (
+        experiencePreview.map(({ data }) => (
           <li class="flex flex-col gap-1 py-4 md:flex-row md:items-baseline md:justify-between md:gap-6">
             <p>
-              <span class="font-medium">{company}</span>
-              <span class="text-muted"> · {role}</span>
+              <span class="font-medium">{data.company}</span>
+              <span class="text-muted"> · {data.title}</span>
             </p>
-            <p class="text-meta text-muted shrink-0 font-mono">{when}</p>
+            <p class="text-meta text-muted shrink-0 font-mono">
+              {formatDates(data)}
+            </p>
           </li>
         ))
       }
