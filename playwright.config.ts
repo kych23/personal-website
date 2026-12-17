@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4321;
+// Not 4321, so a running `astro dev` is never mistaken for the build.
+const PORT = 4322;
 
 // Tests run against the production build (`astro preview`), so build first:
 // `npm run test:e2e` does both.
