@@ -38,9 +38,14 @@ export default function Gallery({ items }: Props) {
     const el = track.current;
     if (!el) return;
     const next = Math.min(Math.max(target, 0), last);
+    heading.current = next;
     setIndex(next);
     el.scrollTo({ left: next * el.clientWidth });
   }
+
+  // Where a button or key last sent the track. Until it gets there, a pause
+  // mid-scroll (a slow device) must not pull the counter back.
+  const heading = useRef<number | null>(null);
 
   // The slide the track should show, readable from the listeners below.
   const shown = useRef(0);
@@ -56,9 +61,11 @@ export default function Gallery({ items }: Props) {
     const onScroll = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (el.clientWidth > 0) {
-          setIndex(Math.round(el.scrollLeft / el.clientWidth));
-        }
+        if (el.clientWidth === 0) return;
+        const at = Math.round(el.scrollLeft / el.clientWidth);
+        if (heading.current !== null && at !== heading.current) return;
+        heading.current = null;
+        setIndex(at);
       }, SETTLE_MS);
     };
 
@@ -72,11 +79,21 @@ export default function Gallery({ items }: Props) {
       });
     });
 
+    // A swipe or wheel takes over from any button-driven scroll.
+    const takeOver = () => {
+      heading.current = null;
+    };
+    const manual = ["pointerdown", "wheel", "touchstart"] as const;
+
     el.addEventListener("scroll", onScroll, { passive: true });
+    for (const type of manual) {
+      el.addEventListener(type, takeOver, { passive: true });
+    }
     realign.observe(el);
     return () => {
       clearTimeout(timer);
       el.removeEventListener("scroll", onScroll);
+      for (const type of manual) el.removeEventListener(type, takeOver);
       realign.disconnect();
     };
   }, []);

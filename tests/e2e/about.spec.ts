@@ -97,6 +97,23 @@ test.describe("on a desktop", () => {
     await expect(next).toBeDisabled();
   });
 
+  test("a stalled scroll doesn't pull the counter back", async ({ page }) => {
+    await openGallery(page);
+    await gallery(page).getByRole("button", { name: "Next slide" }).click();
+    // A slow device pauses the smooth scroll partway, long enough for the
+    // settle timer to fire between slides.
+    await gallery(page)
+      .locator("[data-track]")
+      .evaluate((el) => {
+        el.style.scrollBehavior = "auto";
+        el.style.scrollSnapType = "none";
+        el.scrollLeft = el.clientWidth * 0.4;
+        el.dispatchEvent(new Event("scroll"));
+      });
+    await page.waitForTimeout(400);
+    await expect(counter(page)).toHaveText(`2 / ${GALLERY_ITEMS}`);
+  });
+
   test("arrow, Home and End keys on the carousel move it", async ({ page }) => {
     await openGallery(page);
     await gallery(page).locator("[data-track]").focus();
