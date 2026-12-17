@@ -1,6 +1,9 @@
 ---
 import ExternalLink from "./ExternalLink.astro";
-import { CONTACT_LINKS } from "@/lib/site";
+import { CONTACT_LINKS, formatLastUpdated } from "@/lib/site";
+
+// Read when the site is built, so every deploy moves it forward on its own.
+const lastUpdated = formatLastUpdated(new Date());
 ---
 
 <footer class="border-line mt-24 border-t">
@@ -9,23 +12,28 @@ import { CONTACT_LINKS } from "@/lib/site";
       class="flex flex-col items-center gap-3 md:flex-row md:justify-center md:gap-8"
     >
       {
-        CONTACT_LINKS.map(({ label, display, href, external }) => (
+        CONTACT_LINKS.map(({ label, href, external }) => (
           <li>
             {external ? (
               <ExternalLink href={href} class="link">
-                <span class="sr-only">{label}: </span>
-                {display}
+                {label}
               </ExternalLink>
             ) : (
               <a href={href} class="link">
-                <span class="sr-only">{label}: </span>
-                {display}
+                {label}
               </a>
             )}
           </li>
         ))
       }
     </ul>
-    <p class="text-meta text-muted mt-8 text-right">© 2026 Kyle Chu</p>
+    <div class="text-meta text-muted mt-8 flex justify-between gap-4">
+      <p data-last-updated>
+        Last updated: <time datetime={lastUpdated.datetime}
+          >{lastUpdated.label}</time
+        >
+      </p>
+      <p>© 2026 Kyle Chu</p>
+    </div>
   </div>
 </footer>

@@ -53,3 +53,31 @@ export function isCurrentPage(pathname: string, href: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
   return path === href || path.startsWith(`${href}/`);
 }
+
+/** The footer's "Last updated" month, e.g. "December 2026", read in New York
+ *  time so a late-night build doesn't jump to the next month in UTC. */
+export function formatLastUpdated(date: Date): {
+  label: string;
+  datetime: string;
+} {
+  if (Number.isNaN(date.getTime())) {
+    throw new Error("Last updated needs a valid date");
+  }
+  const inNewYork = (month: "long" | "2-digit") =>
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month,
+    })
+      .formatToParts(date)
+      .reduce<Record<string, string>>((all, { type, value }) => {
+        all[type] = value;
+        return all;
+      }, {});
+  const named = inNewYork("long");
+  const numeric = inNewYork("2-digit");
+  return {
+    label: `${named.month} ${named.year}`,
+    datetime: `${numeric.year}-${numeric.month}`,
+  };
+}

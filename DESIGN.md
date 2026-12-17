@@ -23,39 +23,39 @@ typography:
   display:
     fontFamily: "'Noto Serif Display', Georgia, serif"
     fontSize: "3.052rem"
-    fontWeight: 400
+    fontWeight: 500
   headline:
     fontFamily: "'Noto Serif Display', Georgia, serif"
     fontSize: "2.441rem"
-    fontWeight: 400
+    fontWeight: 500
   section:
     fontFamily: "'Noto Serif Display', Georgia, serif"
     fontSize: "1.953rem"
-    fontWeight: 400
+    fontWeight: 500
   title:
     fontFamily: "'Noto Serif Display', Georgia, serif"
     fontSize: "1.563rem"
-    fontWeight: 400
+    fontWeight: 500
   lead:
-    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
+    fontFamily: "'IBM Plex Sans Variable', system-ui, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 400
+    fontWeight: 450
   body:
-    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
+    fontFamily: "'IBM Plex Sans Variable', system-ui, sans-serif"
     fontSize: "1rem"
-    fontWeight: 400
+    fontWeight: 450
   button:
-    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
+    fontFamily: "'IBM Plex Sans Variable', system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
   nav:
-    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
+    fontFamily: "'IBM Plex Sans Variable', system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 450
   caption:
-    fontFamily: "'IBM Plex Sans', system-ui, sans-serif"
+    fontFamily: "'IBM Plex Sans Variable', system-ui, sans-serif"
     fontSize: "0.8rem"
-    fontWeight: 400
+    fontWeight: 450
   meta:
     fontFamily: "'JetBrains Mono', ui-monospace, monospace"
     fontSize: "0.8rem"
@@ -191,23 +191,23 @@ Warm, low-chroma neutrals with a single forest green. Every text pair passes WCA
 
 ## Typography
 
-**Display font:** Noto Serif Display (fallback Georgia), Regular 400, normal width (100%). It carries the name, page titles, section headings and the hero sentence.
-**Body font:** IBM Plex Sans (fallback system-ui), Regular 400 and Medium 500. It carries body text, nav, buttons and captions.
+**Display font:** Noto Serif Display (fallback Georgia), Medium 500, normal width (100%). Medium replaced Regular 400, which read a little too thin. It carries the name, page titles, section headings and the hero sentence.
+**Body font:** IBM Plex Sans, loaded as the variable font (fallback system-ui), at 450 and Medium 500. Body text sits at 450, a touch heavier than Regular 400, which read thin on warm paper; the variable file costs the same as the static 400 and 500 it replaced. It carries body text, nav, buttons and captions.
 **Mono font:** JetBrains Mono (fallback ui-monospace), Regular 400. It carries code, dates, tags and other small labels.
 
 All three fonts are free on Google Fonts. Sizes follow a major third (1.25×) from a 16 px body. On phones the ratio eases to about 1.2 through `clamp()`, so the largest titles fit a 390 px screen. Headlines scale with the viewport but stop at a maximum near Akul's size, well below Maggie Appleton's.
 
 ### Hierarchy
 
-- **Display** (Noto Serif Display 400, 3.052rem / 48.8 px, step 5): the largest display size.
-- **Headline** (Noto Serif Display 400, 2.441rem / 39 px, step 4): page titles.
-- **Section** (Noto Serif Display 400, 1.953rem / 31.3 px, step 3): section headings and the hero sentence.
-- **Title** (Noto Serif Display 400, 1.563rem / 25 px, step 2): card titles, the header name, and the smallest serif heading.
-- **Lead** (Plex Sans 400, 1.25rem / 20 px, step 1): lead paragraphs.
-- **Body** (Plex Sans 400, 1rem / 16 px, step 0): body text at 16–18 px in short paragraphs, with long prose held to about 65 characters (about 640 px).
-- **Button** (Plex Sans 500, 0.875rem / 14 px): button labels.
-- **Nav** (Plex Sans 400, 0.875rem / 14 px): nav items. Résumé uses Medium 500.
-- **Caption** (Plex Sans 400, 0.8rem / 12.8 px, step −1): captions.
+- **Display** (Noto Serif Display 500, 3.052rem / 48.8 px, step 5): the largest display size.
+- **Headline** (Noto Serif Display 500, 2.441rem / 39 px, step 4): page titles.
+- **Section** (Noto Serif Display 500, 1.953rem / 31.3 px, step 3): section headings and the hero sentence.
+- **Title** (Noto Serif Display 500, 1.563rem / 25 px, step 2): card titles, the header name, and the smallest serif heading.
+- **Lead** (Plex Sans 450, 1.25rem / 20 px, step 1): lead paragraphs.
+- **Body** (Plex Sans 450, 1rem / 16 px, step 0): body text at 16–18 px in short paragraphs, with long prose held to about 65 characters (about 640 px).
+- **Button** (Plex Sans 500, 0.875rem / 14 px): button labels and small controls (the Menu button, view switches, the case-study contents list).
+- **Nav** (Plex Sans 450, 1rem / 16 px): header nav items, level with body text so they don't look small beside it. Résumé uses Medium 500.
+- **Caption** (Plex Sans 450, 0.8rem / 12.8 px, step −1): captions.
 - **Meta** (JetBrains Mono 400, 0.8rem / 12.8 px, step −1): dates and other small metadata.
 - **Tag** (JetBrains Mono 400, 0.75rem / 12 px): tags.
 
@@ -224,7 +224,7 @@ All three fonts are free on Google Fonts. Sizes follow a major third (1.25×) fr
 - **Images:** inside the content column at medium size; nothing full-bleed.
 - **Header:** sticky on desktop and phones (about 64 px tall on desktop, 56 px on phones), with the page background and a 1 px bottom border. Anchor jumps are offset so headings are not hidden under it. The name sits left in Noto Serif Display. On the right: nav (Experience, Projects, About, Contact), Résumé (opens the PDF, marked with an arrow) and a labeled theme button. The current page is underlined 2 px in forest.
 - **Phone header:** a text "Menu" button opens a full-width panel with every page, Résumé and the theme switch. It closes with Escape.
-- **Footer:** on every page, with email, LinkedIn and GitHub links written out in full and centered (kyleghchu@gmail.com, linkedin.com/in/kych2204, github.com/kych23), and © 2026 Kyle Chu at bottom right.
+- **Footer:** on every page, with LinkedIn, Email and GitHub links labeled by name and centered (the full addresses live on Contact). Below them, in muted meta text, “Last updated: Month Year” at bottom left (the build date, New York time) and © 2026 Kyle Chu at bottom right.
 
 ## Elevation & Depth
 
@@ -244,6 +244,8 @@ Corners are 8 px on cards and photos, 6 px on buttons and 4 px on tags. Borders 
 
 Every interactive element shares one focus ring: a 2 px forest outline with a 2 px gap, shown only for keyboard focus (`:focus-visible`). All state colors pass WCAG AA in both themes.
 
+Controls are not text. Buttons, header links, featured cards and closed hobby cards cannot be selected and draw no text caret, so a click never leaves Chrome's blinking caret in their words. Prose stays selectable and keeps its caret.
+
 ### Buttons
 
 - **Primary:** forest fill, Plex Sans Medium 14 px, 9 × 16 px padding, 6 px corners; one per view. Hover: fill #234B2E (light) or #A6D0AE (dark). Pressed: moves down 1 px. There are no disabled buttons.
@@ -256,7 +258,7 @@ Forest, underlined 1 px with a 3 px offset. External links end with an arrow and
 
 ### Navigation
 
-Plex Sans 14 px, muted. Hover: text color. The current page is in the text color with a 2 px forest underline. Résumé is always forest, Medium weight.
+Plex Sans 16 px, muted. Hover: text color. The current page is in the text color with a 2 px forest underline. Résumé is always forest, Medium weight.
 
 ### Tags
 
@@ -289,7 +291,7 @@ An open forest ring with a 28 px click area. Selected: filled and larger. Focus:
 
 - **Do** use Forest Ink (#2C5C38) and Moss (#8DC096) as the only accent, with tag backgrounds at 14% accent over the page (#DCE2DB, #2A3029).
 - **Do** cap content at 960 px with `clamp(20px, 6vw, 96px)` side padding, and hold long prose to about 640 px.
-- **Do** set Noto Serif Display at Regular 400, normal width, 24 px and up only.
+- **Do** set Noto Serif Display at Medium 500, normal width, 24 px and up only.
 - **Do** keep body text at 16–18 px in short paragraphs.
 - **Do** use JetBrains Mono for code, dates, tags and other small labels.
 - **Do** separate with 1 px borders; cards lift 2 px with a forest border on hover and focus.

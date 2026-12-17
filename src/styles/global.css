@@ -54,14 +54,16 @@
   --drop-shadow-*: initial;
 
   --font-serif: "Noto Serif Display", Georgia, serif;
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Major third (1.25) from a 16px body; eases to about 1.2 on a 390px phone.
      Serif sizes never drop below 24px. */
   --text-tag: 0.75rem; /* 12px, JetBrains Mono tags */
   --text-meta: 0.8rem; /* step -1, 12.8px */
-  --text-nav: 0.875rem; /* 14px nav and buttons */
+  --text-button: 0.875rem; /* 14px buttons and small controls */
+  --text-button--font-weight: 500;
+  --text-nav: 1rem; /* 16px header nav, level with body text */
   --text-body: 1rem; /* step 0 */
   --text-body--line-height: 1.6;
   --text-lead: clamp(1.2rem, 1.18rem + 0.082vw, 1.25rem); /* step 1 */
@@ -105,8 +107,30 @@
     background-color: var(--color-page);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    /* A touch heavier than Regular: 400 read thin on warm paper. Mono only
+       ships 400, which is what 450 resolves to for it. */
+    font-weight: 450;
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+  }
+
+  /* Headings: Noto Serif Display Medium, the only serif weight loaded. */
+  .font-serif {
+    font-weight: 500;
+  }
+
+  /* Controls are not text. A click on one must not drop Chrome's blinking
+     caret (caret browsing, F7) into its words or start a selection. Prose
+     stays selectable, and keeps its caret for people who browse with it. */
+  button,
+  .btn,
+  [role="button"],
+  header a,
+  .card-lift,
+  [data-card]:not([data-open]) {
+    -webkit-user-select: none;
+    user-select: none;
+    caret-color: transparent;
   }
 
   /* One focus ring for every interactive element, keyboard focus only. */
@@ -144,7 +168,7 @@
   padding: 9px 16px;
   border: 1px solid;
   border-radius: var(--radius-button);
-  font-size: var(--text-nav);
+  font-size: var(--text-button);
   font-weight: 500;
   line-height: 1.4;
   text-decoration: none;
@@ -272,7 +296,7 @@
   padding: 4px 14px;
   border-radius: 4px;
   color: var(--color-muted);
-  font-size: var(--text-nav);
+  font-size: var(--text-button);
   font-weight: 500;
 
   &:hover {
@@ -303,12 +327,14 @@
     & h2 {
       margin-top: 3rem;
       font-family: var(--font-serif);
+      font-weight: 500;
       font-size: var(--text-section);
       line-height: 1.2;
     }
     & h3 {
       margin-top: 2rem;
       font-family: var(--font-serif);
+      font-weight: 500;
       font-size: var(--text-title);
     }
     & > p,
