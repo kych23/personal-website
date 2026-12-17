@@ -36,9 +36,7 @@ test.describe("on a desktop", () => {
       "font-family",
       /JetBrains Mono/,
     );
-    await expect(
-      facts.getByRole("link", { name: /^Source on GitHub/ }),
-    ).toHaveAttribute(
+    await expect(facts.getByRole("link", { name: /^GitHub/ })).toHaveAttribute(
       "href",
       "https://github.com/kych23/LoRA_Re-implementation",
     );
@@ -66,6 +64,38 @@ test.describe("on a desktop", () => {
     // The list itself stays on screen; its grid cell spans the whole article.
     await expect(contents(page).getByRole("list")).toBeInViewport();
   });
+
+  for (const motion of ["no-preference", "reduce"] as const) {
+    test(`contents links respect motion preference (${motion})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      const link = contents(page).getByRole("link", {
+        name: "Decision and tradeoff",
+      });
+      await link.click();
+      await expect(page).toHaveURL(/#decision-and-tradeoff$/);
+      await expect(page.locator("html")).toHaveCSS(
+        "scroll-behavior",
+        motion === "reduce" ? "auto" : "smooth",
+      );
+      await expect(link).toHaveAttribute("aria-current", "location");
+      const target = page.locator("h2:target");
+      await expect(target).toBeInViewport();
+      await expect
+        .poll(() =>
+          target.evaluate((el) =>
+            Math.abs(
+              el.getBoundingClientRect().top -
+                parseFloat(
+                  getComputedStyle(document.documentElement).scrollPaddingTop,
+                ),
+            ),
+          ),
+        )
+        .toBeLessThan(1);
+    });
+  }
 
   test("the section in view is marked in forest", async ({ page }) => {
     await page
@@ -137,7 +167,7 @@ test.describe("on a desktop", () => {
     // The case studies that exist, in the order the Projects page lists them.
     await page.goto("/projects");
     const hrefs = await page
-      .getByRole("link", { name: /^Case study/ })
+      .getByRole("link", { name: /^Project Breakdown/ })
       .evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
     const studies: string[] = [];
     for (const href of hrefs) {
@@ -147,7 +177,9 @@ test.describe("on a desktop", () => {
 
     for (const [i, href] of studies.entries()) {
       await page.goto(href);
-      const more = page.getByRole("navigation", { name: "More case studies" });
+      const more = page.getByRole("navigation", {
+        name: "More project breakdowns",
+      });
       const previous = more.getByRole("link", {
         name: /^← Previous|^Previous/,
       });

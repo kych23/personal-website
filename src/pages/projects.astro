@@ -15,7 +15,9 @@ const others = await getOtherProjects();
   <h1 class="text-headline font-serif">Projects</h1>
 
   <section aria-labelledby="case-studies" class="mt-12">
-    <h2 id="case-studies" class="text-section font-serif">Case studies</h2>
+    <h2 id="case-studies" class="text-section font-serif">
+      Project breakdowns
+    </h2>
     <div class="mt-8 grid gap-6 md:grid-cols-2">
       {featured.map((project) => <ProjectCard project={project} />)}
     </div>
@@ -55,7 +57,7 @@ const others = await getOtherProjects();
                   </span>
                 )}
                 <ExternalLink href={data.source} class="link">
-                  Source on GitHub<span class="sr-only">: {data.title}</span>
+                  GitHub<span class="sr-only">: {data.title}</span>
                 </ExternalLink>
               </div>
             </li>

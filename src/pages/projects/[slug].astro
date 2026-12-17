@@ -80,9 +80,7 @@ const termClass =
         </dd>
         <dt class={termClass}>Links</dt>
         <dd class="flex flex-wrap gap-x-5 gap-y-1">
-          <ExternalLink href={source} class="link"
-            >Source on GitHub</ExternalLink
-          >
+          <ExternalLink href={source} class="link">GitHub</ExternalLink>
           {
             poster && (
               <ExternalLink href={poster.src} class="link">
@@ -107,7 +105,7 @@ const termClass =
       {
         (previous || next) && (
           <nav
-            aria-label="More case studies"
+            aria-label="More project breakdowns"
             class="border-line mt-16 grid gap-6 border-t pt-8 sm:grid-cols-2"
           >
             {previous && (
@@ -147,6 +145,15 @@ const termClass =
     </article>
   </div>
 </Layout>
+
+<style>
+  /* Keep native fragment navigation, including history and header clearance. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has([data-reading] h2:target)) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
 
 <script>
   // Mark the section being read: the last heading that has reached the top

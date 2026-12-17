@@ -9,7 +9,7 @@ const OTHER = [
 ];
 
 const featured = (page: Page) =>
-  page.getByRole("region", { name: "Case studies" });
+  page.getByRole("region", { name: "Project breakdowns" });
 const others = (page: Page) =>
   page
     .getByRole("region", { name: "Other projects" })
@@ -32,7 +32,9 @@ test("featured cards come first: Statline, then LoRA", async ({ page }) => {
   // The same card as Home: lift on hover, and named links.
   await expect(cards.first()).toHaveClass(/card-lift/);
   await expect(
-    cards.first().getByRole("link", { name: /^Case study ?: Statline$/ }),
+    cards
+      .first()
+      .getByRole("link", { name: /^Project Breakdown ?: Statline$/ }),
   ).toHaveAttribute("href", "/projects/statline");
 
   const otherBox = (await page
@@ -83,7 +85,7 @@ test("team projects say so; the solo one doesn't", async ({ page }) => {
 test("each source link names its destination and project", async ({ page }) => {
   for (const title of OTHER) {
     const link = other(page, title).getByRole("link", {
-      name: new RegExp(`^Source on GitHub ?: ${title}`),
+      name: new RegExp(`^GitHub ?: ${title}`),
     });
     await expect(link).toHaveAttribute("href", /^https:\/\/github\.com\//);
   }

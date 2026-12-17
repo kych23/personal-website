@@ -269,6 +269,12 @@ Plex Sans 16 px, muted. Hover: text color. The current page is in the text color
 
 A 1 px border, 8 px corners and no shadow, on the page background. Featured artifact-preview cards place their figure on the Surface color. Hover or focus: the card lifts 2 px and its border turns forest.
 
+### Project navigation
+
+Home and Projects share the same featured cards. Their links read “Project Breakdown” and “GitHub”, with the project title included for screen readers. Repository links in Other projects and on individual breakdowns also read “GitHub”.
+
+Desktop contents links use native smooth scrolling. Section headings clear the sticky header by 16 px where space allows. Reduced motion keeps jumps instant.
+
 ### Home hero
 
 The noninteractive 192 px square portrait keeps its original color and 8 px corners in every state. Below 768 px it stacks above the statement at 128 px, with 32 px above it. The heading and Now card fill the same column. Balance the heading at 1.35 line height. Set Kyle’s name in Noto Serif Display Bold 700 without a background. The two specialties are plain text in accent-colored Noto Serif Display Medium Italic.

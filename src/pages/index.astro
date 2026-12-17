@@ -104,11 +104,7 @@ const featured = await getFeaturedProjects();
   <section aria-labelledby="selected-work" class="mt-24">
     <h2 id="selected-work" class="text-section font-serif">Selected work</h2>
     <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-      {
-        featured.map((project) => (
-          <ProjectCard project={project} detailLabel="Project Breakdown" />
-        ))
-      }
+      {featured.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
 

@@ -91,16 +91,19 @@ test.describe("on a desktop", () => {
   test("facts link the source and the connector setup", async ({ page }) => {
     const facts = page.locator("[data-facts]");
     await expect(facts).toContainText("Solo");
-    await expect(
-      facts.getByRole("link", { name: /^Source on GitHub/ }),
-    ).toHaveAttribute("href", "https://github.com/kych23/statline");
+    await expect(facts.getByRole("link", { name: /^GitHub/ })).toHaveAttribute(
+      "href",
+      "https://github.com/kych23/statline",
+    );
     await expect(
       facts.getByRole("link", { name: /^Try it in Claude/ }),
     ).toHaveAttribute("href", "https://github.com/kych23/statline#try-it");
   });
 
   test("Statline leads to LoRA", async ({ page }) => {
-    const more = page.getByRole("navigation", { name: "More case studies" });
+    const more = page.getByRole("navigation", {
+      name: "More project breakdowns",
+    });
     await expect(more.getByRole("link", { name: /Previous/ })).toHaveCount(0);
     await expect(
       more.getByRole("link", { name: /Next: LoRA, reimplemented/ }),

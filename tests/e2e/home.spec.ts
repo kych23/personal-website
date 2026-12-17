@@ -130,7 +130,7 @@ test.describe("on desktop", () => {
       cards.nth(0).getByRole("link", { name: /Project Breakdown/ }),
     ).toHaveAttribute("href", "/projects/statline");
     await expect(
-      cards.nth(0).getByRole("link", { name: /source on github/i }),
+      cards.nth(0).getByRole("link", { name: /^GitHub ?: Statline/ }),
     ).toHaveAttribute("href", "https://github.com/kych23/statline");
   });
 
