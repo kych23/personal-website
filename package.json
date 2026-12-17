@@ -16,7 +16,8 @@
     "astro": "astro",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:e2e": "astro build && playwright test"
+    "test:e2e": "astro build && playwright test",
+    "media": "node scripts/import-media.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
@@ -42,6 +43,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.34.5",
     "typescript": "^5.9.3"
   },
   "overrides": {

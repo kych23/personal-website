@@ -61,7 +61,7 @@ The Playwright tests run at 1366 px and 390 px widths and with the keyboard only
 - Statline backtest (kych23/statline, rerun 2026-12-17): 2.56 vs 2.75 average error (6.9% lower than the best baseline), 80% interval coverage, 2022–2025 held-out seasons.
 - LoRA reimplementation (kych23/LoRA_Re-implementation): SST-2, QNLI and RTE vs the paper's Table 2; 294,912 adapter parameters (0.24%).
 - AWS Just Walk Out internship (summer 2026): 70% less manual review; 88% figure cleared, wording being finalized.
-- Photos and video: `public/headshots/`, `public/about/` (Seattle, San Francisco, Toronto, Ithaca, food, hobbies), `public/miscellaneous/lora_presentation.jpg`, `chainsmokers.mov`, `golf.mov`.
+- Photos and video: web copies in `src/assets/photos/` (headshots, places, hobbies, LoRA poster) and `public/videos/` (Slope Day and golf clips with posters), made by `npm run media` from the gitignored `media-originals/` folder.
 - Do not fabricate: usage numbers, testimonials, Syllaparse accuracy, or any figure not in the PRD's fact ledger.
 
 ## Product Principles

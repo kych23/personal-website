@@ -1,0 +1,113 @@
+import { expect, test } from "@playwright/test";
+import { readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+import {
+  MAX_PUBLIC_BYTES,
+  MAX_VIDEO_BYTES,
+  PHOTO_LONG_EDGE,
+} from "../../scripts/media-limits.mjs";
+import { PAGES } from "./pages";
+
+const ASSETS = fileURLToPath(new URL("../../src/assets", import.meta.url));
+const PUBLIC = fileURLToPath(new URL("../../public", import.meta.url));
+
+// The production origin from astro.config.mjs.
+const SITE = "https://kyle-chu.vercel.app";
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+
+const isImage = (path: string) => /\.(jpe?g|png|webp|avif)$/i.test(path);
+
+test.describe("committed media", () => {
+  test("images are web-sized and carry no EXIF or location data", async () => {
+    // Photos, video posters and the favicon.
+    const photos = [...walk(ASSETS), ...walk(PUBLIC)].filter(isImage);
+    expect(photos.length).toBeGreaterThan(0);
+    for (const photo of photos) {
+      const {
+        width = 0,
+        height = 0,
+        exif,
+        xmp,
+        iptc,
+      } = await sharp(photo).metadata();
+      expect(Math.max(width, height), photo).toBeLessThanOrEqual(
+        PHOTO_LONG_EDGE,
+      );
+      expect({ exif, xmp, iptc }, photo).toEqual({
+        exif: undefined,
+        xmp: undefined,
+        iptc: undefined,
+      });
+    }
+  });
+
+  test("public/ holds no raw video and stays small", () => {
+    const files = walk(PUBLIC);
+    expect(files.filter((f) => /\.mov$/i.test(f))).toEqual([]);
+
+    const total = files.reduce((sum, f) => sum + statSync(f).size, 0);
+    expect(total).toBeLessThan(MAX_PUBLIC_BYTES);
+  });
+
+  test("each video is an MP4 of 10 MB or less with a poster", () => {
+    const videos = walk(PUBLIC).filter((f) => f.endsWith(".mp4"));
+    expect(videos.length).toBeGreaterThan(0);
+    for (const video of videos) {
+      expect(statSync(video).size, video).toBeLessThanOrEqual(MAX_VIDEO_BYTES);
+      const poster = video.replace(/\.mp4$/, "-poster.jpg");
+      expect(() => statSync(poster), `${poster} is missing`).not.toThrow();
+    }
+  });
+});
+
+for (const path of PAGES) {
+  test(`${path} references no missing image or video`, async ({
+    page,
+    request,
+    baseURL,
+  }) => {
+    await page.goto(path);
+    const urls = await page.evaluate(() => {
+      const fromSrcset = (value: string | null) =>
+        (value ?? "")
+          .split(",")
+          .map((part) => part.trim().split(/\s+/)[0])
+          .filter(Boolean);
+      const attr = (selector: string, name: string) =>
+        [...document.querySelectorAll(selector)].map((el) =>
+          el.getAttribute(name),
+        );
+      return [
+        ...attr("img[src]", "src"),
+        ...attr("video[src]", "src"),
+        ...attr("video[poster]", "poster"),
+        ...attr("video source[src]", "src"),
+        ...attr('link[rel~="icon"], link[rel="apple-touch-icon"]', "href"),
+        ...attr('meta[property="og:image"]', "content"),
+        ...attr('meta[name="twitter:image"]', "content"),
+        ...[
+          ...document.querySelectorAll("img[srcset], source[srcset]"),
+        ].flatMap((el) => fromSrcset(el.getAttribute("srcset"))),
+      ].filter((url): url is string => Boolean(url));
+    });
+
+    // The site's own files only. URLs on the production domain (absolute
+    // Open Graph images) are checked by path against this build, so a
+    // missing file is caught before it ships.
+    const own = new Set([new URL(baseURL!).host, new URL(SITE).host]);
+    for (const url of new Set(urls)) {
+      const { host, pathname, search } = new URL(url, baseURL);
+      if (!own.has(host)) continue;
+      const response = await request.get(pathname + search);
+      expect(response.status(), url).toBe(200);
+    }
+  });
+}

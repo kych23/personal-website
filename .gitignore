@@ -39,3 +39,6 @@ docs/v2-redesign-PRD.md
 test-results/
 playwright-report/
 .lighthouseci/
+
+# Full-size photo and video originals; scripts/import-media.mjs writes the web copies
+media-originals/
