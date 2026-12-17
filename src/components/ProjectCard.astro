@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import ExternalLink from "./ExternalLink.astro";
+import { caseStudyPath, type Project } from "@/lib/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, outcome, stack, year, source, artifact } = project.data;
+---
+
+<!-- Artifact-preview card: figure, meta line, title, outcome, two named
+     links. Without a finished artifact the figure area is left out. -->
+<article
+  class="card-lift rounded-card border-line bg-page flex flex-col border"
+>
+  {
+    artifact && (
+      <div class="bg-surface rounded-t-card border-line border-b p-6">
+        <Image src={artifact.src} alt={artifact.alt} width={432} />
+      </div>
+    )
+  }
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <p class="text-tag text-muted font-mono uppercase">
+      {[...stack, year].join(" · ")}
+    </p>
+    <h3 class="text-title font-serif">{title}</h3>
+    <p class="text-muted">{outcome}</p>
+    <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+      <a href={caseStudyPath(project)} class="link"
+        >Case study<span class="sr-only">: {title}</span></a
+      >
+      <ExternalLink href={source} class="link"
+        >Source on GitHub<span class="sr-only">: {title}</span></ExternalLink
+      >
+    </div>
+  </div>
+</article>

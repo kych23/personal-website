@@ -19,6 +19,14 @@ for (const colorScheme of ["light", "dark"] as const) {
         colorScheme,
       );
 
+      // Scan the settled page: mid-animation text (the Home blur-in) is
+      // partly transparent and would fail contrast for the wrong reason.
+      await page.waitForFunction(() =>
+        document
+          .getAnimations()
+          .every((animation) => animation.playState === "finished"),
+      );
+
       const { violations } = await new AxeBuilder({ page })
         .withTags(WCAG_AA)
         .analyze();

@@ -135,3 +135,121 @@
     text-decoration-thickness: 2px;
   }
 }
+
+/* Buttons: Plex Sans Medium 14px, 9 x 16px padding, 6px corners. Pressed
+   moves down 1px. Use with btn-primary or btn-secondary. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid;
+  border-radius: var(--radius-button);
+  font-size: var(--text-nav);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Forest fill; one per view. */
+@utility btn-primary {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+
+  &:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+  }
+}
+
+/* 1px border with text-colored label; the border turns text color on hover. */
+@utility btn-secondary {
+  border-color: var(--color-line);
+  color: var(--color-ink);
+
+  &:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+/* Blur Text: words go from blurred to sharp in sequence, CSS only. Each word
+   sets --i, its position in the sentence. */
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(8px);
+  }
+}
+
+@utility blur-word {
+  display: inline-block;
+  animation: blur-in 0.6s ease-out both;
+  animation-delay: calc(var(--i) * 70ms);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Forest duotone photo that turns full color on hover or keyboard focus of
+   the surrounding link. */
+@utility duotone {
+  position: relative;
+  display: block;
+  overflow: hidden;
+
+  & img {
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 300ms ease;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-accent);
+    mix-blend-mode: color;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+  &:hover img,
+  &:focus-visible img {
+    filter: none;
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & img,
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+/* Cards lift 2px and their border turns forest on hover or focus inside. */
+@utility card-lift {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
