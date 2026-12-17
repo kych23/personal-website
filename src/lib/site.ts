@@ -1,5 +1,7 @@
 export const RESUME_PATH = "/Kyle_Chu_Resume.pdf";
 
+export const EMAIL = "kyleghchu@gmail.com";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -32,8 +34,8 @@ export const CONTACT_LINKS: ContactLink[] = [
   },
   {
     label: "Email",
-    display: "kyleghchu@gmail.com",
-    href: "mailto:kyleghchu@gmail.com",
+    display: EMAIL,
+    href: `mailto:${EMAIL}`,
     external: false,
     icon: "envelope",
   },

@@ -58,4 +58,40 @@ const experience = defineCollection({
     }),
 });
 
-export const collections = { projects, experience };
+// One YAML file per map pin, in pin order. Photos are files in src/assets
+// (a wrong path fails the build); videos are compressed files in public/.
+const places = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./src/content/places" }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string().min(1),
+      /** The one line under the place name. */
+      line: z.string().min(1),
+      order: z.number().int().positive(),
+      media: z
+        .array(
+          z.discriminatedUnion("kind", [
+            z.object({
+              kind: z.literal("photo"),
+              src: image(),
+              alt: z.string().min(1),
+              caption: z.string().min(1),
+              /** A mono date stamp, only where the date is known. */
+              date: z.string().min(1).optional(),
+            }),
+            z.object({
+              kind: z.literal("video"),
+              src: z.string().regex(/^\/videos\/[\w-]+\.mp4$/),
+              poster: z.string().regex(/^\/videos\/[\w-]+-poster\.jpg$/),
+              /** Read by screen readers in place of the video. */
+              description: z.string().min(1),
+              caption: z.string().min(1),
+              date: z.string().min(1).optional(),
+            }),
+          ]),
+        )
+        .default([]),
+    }),
+});
+
+export const collections = { projects, experience, places };

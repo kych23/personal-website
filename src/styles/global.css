@@ -265,3 +265,21 @@
   font-size: var(--text-tag);
   line-height: 1.5;
 }
+
+/* Map / Gallery switch, styled like DESIGN.md's Text / Video switch: two
+   segments in a 1px bordered group, the selected one filled forest. */
+@utility view-tab {
+  padding: 4px 14px;
+  border-radius: 4px;
+  color: var(--color-muted);
+  font-size: var(--text-nav);
+  font-weight: 500;
+
+  &:hover {
+    color: var(--color-ink);
+  }
+  &[aria-selected="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}

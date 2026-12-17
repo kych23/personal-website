@@ -1,0 +1,19 @@
+name: Ithaca, NY
+line: Home for four years at Cornell.
+order: 4
+media:
+  - kind: photo
+    src: ../../assets/photos/places/ithaca/northern-lights.jpg
+    alt: Green and red northern lights glowing above dark trees and campus lights.
+    caption: A rare northern lights appearance over Ithaca
+    date: OCT 2024
+  - kind: photo
+    src: ../../assets/photos/places/ithaca/libe-slope.jpg
+    alt: An orange sunset over the hills, seen from a grassy slope with people walking below.
+    caption: Sunset on Libe Slope
+  - kind: video
+    src: /videos/chainsmokers.mp4
+    poster: /videos/chainsmokers-poster.jpg
+    description: A crowd on Libe Slope facing a lit outdoor stage where The Chainsmokers perform.
+    caption: The Chainsmokers performing on Libe Slope
+    date: SLOPE DAY 2026

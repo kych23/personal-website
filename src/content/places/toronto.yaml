@@ -1,0 +1,16 @@
+name: Toronto, Canada
+line: A trip with my college roommates.
+order: 3
+media:
+  - kind: photo
+    src: ../../assets/photos/places/toronto/skyline.jpg
+    alt: Toronto's towers silhouetted against an orange sunset over the lake.
+    caption: Sunset over the Toronto skyline
+  - kind: photo
+    src: ../../assets/photos/places/toronto/piers.jpg
+    alt: Three friends in sweaters standing by the water's edge.
+    caption: My college roommates enjoying the Toronto piers
+  - kind: photo
+    src: ../../assets/photos/places/toronto/niagara-falls.jpg
+    alt: Niagara Falls pouring into white spray below a tree-lined cliff.
+    caption: The Canadian side of Niagara Falls

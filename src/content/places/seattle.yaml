@@ -1,0 +1,21 @@
+name: Seattle, WA
+line: Where I spent summer 2026 interning at AWS.
+order: 1
+media:
+  - kind: photo
+    src: ../../assets/photos/places/seattle/shower-cabin.jpg
+    alt: A group sitting in front of a small blue-green wooden cabin on a dry, wooded hillside.
+    caption: Building a shower cabin from the ground up on a coworker’s land in Eastern Washington
+  - kind: photo
+    src: ../../assets/photos/places/seattle/mount-si.jpg
+    alt: Four friends standing arm in arm on a rocky summit above a wide valley.
+    caption: Hiking Mount Si with my AWS roommates
+    date: SUMMER 2026
+  - kind: photo
+    src: ../../assets/photos/places/seattle/team-bbq.jpg
+    alt: About twenty people gathered around a long table on a covered patio.
+    caption: A team BBQ with AWS coworkers, friends and family
+  - kind: photo
+    src: ../../assets/photos/places/seattle/mount-rainier.jpg
+    alt: Kyle standing on a rocky trail with jagged mountain peaks behind him.
+    caption: On Mount Rainier’s Skyline Loop Trail
