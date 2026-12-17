@@ -1,0 +1,184 @@
+---
+import { getImage } from "astro:assets";
+import { render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import {
+  caseStudyPath,
+  getCaseStudies,
+  ogImagePath,
+  type CaseStudy,
+} from "@/lib/projects";
+import { neighbors } from "@/lib/neighbors";
+
+export async function getStaticPaths() {
+  const studies = await getCaseStudies();
+  return studies.map((project) => {
+    const { previous, next } = neighbors(studies, project, ({ id }) => id);
+    return { params: { slug: project.id }, props: { project, previous, next } };
+  });
+}
+
+interface Props {
+  project: CaseStudy;
+  previous?: CaseStudy;
+  next?: CaseStudy;
+}
+
+const { project, previous, next } = Astro.props;
+const { title, source, caseStudy } = project.data;
+const { Content, headings } = await render(project);
+const sections = headings.filter(({ depth }) => depth === 2);
+const poster = caseStudy.poster
+  ? await getImage({ src: caseStudy.poster, format: "jpg" })
+  : undefined;
+
+const termClass =
+  "text-tag text-muted font-mono uppercase tracking-wide sm:pt-1";
+---
+
+<Layout
+  title={`${title} · Kyle Chu`}
+  description={caseStudy.description}
+  image={ogImagePath(project)}
+>
+  <div class="lg:grid lg:grid-cols-[200px_minmax(0,640px)] lg:gap-12">
+    <!-- Sticky contents beside the reading column; desktop only. -->
+    <nav aria-label="Contents" class="hidden lg:block">
+      <ol class="sticky top-[calc(var(--header-height)+32px)] grid gap-2 pt-2">
+        {
+          sections.map(({ slug, text }) => (
+            <li>
+              <a
+                href={`#${slug}`}
+                data-section-link={slug}
+                class="text-nav text-muted hover:text-ink aria-[current]:text-accent"
+              >
+                {text}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <article data-reading class="min-w-0">
+      <h1 class="text-headline font-serif">{title}</h1>
+      <p data-outcome class="text-lead text-muted mt-4">{caseStudy.outcome}</p>
+
+      <dl
+        data-facts
+        class="border-line mt-8 grid gap-y-3 border-y py-5 sm:grid-cols-[6rem_1fr] sm:gap-x-4"
+      >
+        <dt class={termClass}>Role</dt>
+        <dd>{caseStudy.role}</dd>
+        <dt class={termClass}>When</dt>
+        <dd>{caseStudy.when}</dd>
+        <dt class={termClass}>Stack</dt>
+        <dd class="text-meta font-mono uppercase">
+          {caseStudy.stack.join(" · ")}
+        </dd>
+        <dt class={termClass}>Links</dt>
+        <dd class="flex flex-wrap gap-x-5 gap-y-1">
+          <ExternalLink href={source} class="link"
+            >Source on GitHub</ExternalLink
+          >
+          {
+            poster && (
+              <ExternalLink href={poster.src} class="link">
+                Poster
+              </ExternalLink>
+            )
+          }
+        </dd>
+      </dl>
+
+      <div class="case-study mt-10">
+        <Content />
+      </div>
+
+      {
+        (previous || next) && (
+          <nav
+            aria-label="More case studies"
+            class="border-line mt-16 grid gap-6 border-t pt-8 sm:grid-cols-2"
+          >
+            {previous && (
+              <a href={caseStudyPath(previous)} class="group block">
+                <span
+                  aria-hidden="true"
+                  class="text-tag text-muted block font-mono uppercase"
+                >
+                  Previous
+                </span>
+                <span class="link mt-1 inline-block">
+                  <span aria-hidden="true">← </span>Previous:{" "}
+                  {previous.data.title}
+                </span>
+              </a>
+            )}
+            {next && (
+              <a
+                href={caseStudyPath(next)}
+                class="group block sm:col-start-2 sm:text-right"
+              >
+                <span
+                  aria-hidden="true"
+                  class="text-tag text-muted block font-mono uppercase"
+                >
+                  Next
+                </span>
+                <span class="link mt-1 inline-block">
+                  Next: {next.data.title}
+                  <span aria-hidden="true"> →</span>
+                </span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </article>
+  </div>
+</Layout>
+
+<script>
+  // Mark the section being read: the last heading that has reached the top
+  // band of the viewport, just under the sticky header.
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>("[data-section-link]"),
+  ];
+  const headings = links
+    .map((link) => document.getElementById(link.dataset.sectionLink!))
+    .filter((heading): heading is HTMLElement => heading !== null);
+
+  let frame = 0;
+  function markCurrent() {
+    frame = 0;
+    const band = window.innerHeight * 0.25;
+    let current: HTMLElement | undefined;
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top <= band) current = heading;
+    }
+    // At the very bottom, a short last section never reaches the band.
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+    if (atBottom) current = headings.at(-1);
+    for (const link of links) {
+      if (link.dataset.sectionLink === current?.id) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  }
+
+  if (links.length > 0) {
+    const schedule = () => {
+      frame ||= requestAnimationFrame(markCurrent);
+    };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    markCurrent();
+  }
+</script>

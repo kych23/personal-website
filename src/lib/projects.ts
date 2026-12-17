@@ -37,4 +37,21 @@ export async function getOtherProjects(): Promise<ListedProject[]> {
   return listed.sort((a, b) => a.data.listed - b.data.listed);
 }
 
+export type CaseStudy = Project & {
+  data: { caseStudy: NonNullable<Project["data"]["caseStudy"]> };
+};
+
+const hasCaseStudy = (
+  project: FeaturedProject,
+): project is FeaturedProject & CaseStudy =>
+  project.data.caseStudy !== undefined;
+
+/** Featured projects with a written case study, in Projects order. */
+export async function getCaseStudies(): Promise<CaseStudy[]> {
+  return (await getFeaturedProjects()).filter(hasCaseStudy);
+}
+
+/** Made by `npm run og` into public/og/. */
+export const ogImagePath = (project: Project) => `/og/${project.id}.png`;
+
 export const caseStudyPath = (project: Project) => `/projects/${project.id}`;

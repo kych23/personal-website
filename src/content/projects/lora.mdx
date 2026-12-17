@@ -1,0 +1,80 @@
+---
+title: LoRA, reimplemented
+outcome: Rebuilt low-rank adaptation from the paper; matched it within a point on two of three tasks while training 0.24% of the parameters.
+stack: [PyTorch, Hugging Face]
+year: 2026
+source: https://github.com/kych23/LoRA_Re-implementation
+featured: 2
+caseStudy:
+  outcome: A from-scratch PyTorch reimplementation of LoRA that trains 0.24% of RoBERTa-base’s parameters and lands within a point of the paper on SST-2 and QNLI.
+  # Placeholder until Kyle lists his part and his teammates' (issue #9).
+  role: Team project (Cornell CS 4782); I presented the results
+  when: Spring 2026
+  stack: [PyTorch, Hugging Face Transformers, RoBERTa-base, GLUE]
+  poster: ../../assets/photos/projects/lora-poster.jpg
+  description: A from-scratch PyTorch reimplementation of LoRA.
+---
+
+import DotPlot from "@/components/case-study/DotPlot.astro";
+import Stat from "@/components/case-study/Stat.astro";
+
+{/* Numbers: the repo's results files (one seed, 42) and Table 2 of Hu et al. (2021), RoBERTa-base rows. */}
+
+## Problem
+
+Fine-tuning every weight of a large language model is expensive: each task needs its own full copy of the model and a lot of GPU memory. LoRA (Hu et al., 2021) claims you can freeze the model and train only small low-rank matrices added to the attention layers, with no loss in accuracy. Our goal was to rebuild the method from the paper alone and test that claim on three GLUE tasks.
+
+## What I built
+
+- A LoRA layer from scratch: it wraps each frozen attention projection and adds a trainable rank-8 update, scaled by alpha over rank, so the base model is untouched.
+- Injection into the query and value projections of all 12 RoBERTa-base attention blocks, with every base weight frozen and only the adapters and classifier head trained.
+- A matching full fine-tuning baseline, and an experiment runner that logs validation accuracy, trainable parameters, time per epoch and peak GPU memory for every run, with fixed seeds.
+- Sanity checks that confirm the adapters start as a no-op and that only the intended weights receive gradients.
+- Plots for accuracy, parameter counts, memory and training curves; I presented the results.
+
+## Decision and tradeoff
+
+The paper initializes one adapter matrix with a random Gaussian. Taken literally (standard deviation 1), that blew up the gradients: the first update to the other matrix came out about 14 times too large and the model stopped learning. I switched to Kaiming-uniform initialization, PyTorch’s default for linear layers, which kept training stable. The tradeoff is a deliberate departure from the paper’s wording, which I documented in the code, in exchange for runs that actually converge.
+
+## Result
+
+<DotPlot
+  number={1}
+  caption="Validation accuracy by task, paper LoRA vs my reimplementation, RoBERTa-base, rank 8."
+  axisLabel="Validation accuracy (%)"
+  domain={[78, 96]}
+  ticks={[80, 85, 90, 95]}
+  baselineName="Paper"
+  resultName="Mine"
+  rows={[
+    { label: "SST-2", baseline: 95.1, result: 94.4 },
+    { label: "QNLI", baseline: 93.3, result: 92.8 },
+    { label: "RTE", baseline: 86.6, result: 80.1 },
+  ]}
+/>
+
+Validation accuracy (%), LoRA at rank 8 vs the paper’s LoRA:
+
+<div id="fig-1-data" class="table-scroll">
+
+| Task  | Paper LoRA | My LoRA | Gap  | My full fine-tune |
+| ----- | ---------- | ------- | ---- | ----------------- |
+| SST-2 | 95.1       | 94.4    | −0.7 | 93.7              |
+| QNLI  | 93.3       | 92.8    | −0.5 | 92.9              |
+| RTE   | 86.6       | 80.1    | −6.5 | 79.4              |
+
+</div>
+
+<Stat
+  value="294,912"
+  label="adapter parameters trained with LoRA, 0.24% of the 124,647,170 a full fine-tune trains"
+  note="Adapters only: the classifier head trains in both runs and is left out of both counts, as in the paper."
+/>
+
+LoRA also used about a third less peak GPU memory (4.2 GB vs 6.6 GB on SST-2). On all three tasks my LoRA came within 0.1 point of or beat my own full fine-tune, which supports the paper’s core claim even where the absolute numbers fall short.
+
+### Limitations
+
+- One seed per run; the paper reports means over several seeds, so small gaps may be noise.
+- RTE is 6.5 points below the paper. RTE is a small dataset that is sensitive to training budget and hyperparameters, and we did not run the paper’s full setup; the gap is unexplained.
+- Only rank 8 was tested; the paper’s rank sweep was not reproduced.

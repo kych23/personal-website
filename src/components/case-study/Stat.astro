@@ -1,0 +1,17 @@
+---
+// One large forest figure with its label, set apart from the charts.
+interface Props {
+  value: string;
+  label: string;
+  /** A qualifier on what the figure counts. */
+  note?: string;
+}
+
+const { value, label, note } = Astro.props;
+---
+
+<div data-stat class="border-line rounded-card my-8 border p-6">
+  <p class="text-section text-accent font-serif leading-tight">{value}</p>
+  <p class="mt-1">{label}</p>
+  {note && <p class="text-meta text-muted mt-2">{note}</p>}
+</div>

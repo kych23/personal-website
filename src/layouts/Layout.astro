@@ -13,15 +13,19 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 interface Props {
   title?: string;
   description?: string;
+  /** A site path to this page's Open Graph image, e.g. /og/lora.png. */
+  image?: string;
 }
 
 const {
   title = "Kyle Chu · Backend and Applied AI",
   description = "Kyle Chu is a Cornell computer science student looking for new-grad backend and applied AI roles. Projects, experience and résumé.",
+  image,
 } = Astro.props;
 
 const siteUrl = Astro.site?.origin ?? "https://kyle-chu.vercel.app";
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const imageUrl = image && new URL(image, siteUrl).href;
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -70,10 +74,23 @@ const personSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <!-- The v1 banner is gone; #15 adds the 1200×630 Forest OG image. -->
+    <!-- Case studies bring their own image; #15 adds the site-wide one. -->
     <meta property="og:url" content={canonicalUrl} />
+    {
+      imageUrl && (
+        <>
+          <meta property="og:image" content={imageUrl} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )
+    }
 
-    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:card"
+      content={imageUrl ? "summary_large_image" : "summary"}
+    />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <link rel="canonical" href={canonicalUrl} />

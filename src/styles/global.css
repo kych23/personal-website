@@ -295,3 +295,59 @@
   font-size: var(--text-tag);
   line-height: 1.5;
 }
+
+/* Case study body: the Markdown sections inside the 640px reading column.
+   In the components layer so utilities on elements inside still win. */
+@layer components {
+  .case-study {
+    & h2 {
+      margin-top: 3rem;
+      font-family: var(--font-serif);
+      font-size: var(--text-section);
+      line-height: 1.2;
+    }
+    & h3 {
+      margin-top: 2rem;
+      font-family: var(--font-serif);
+      font-size: var(--text-title);
+    }
+    & > p,
+    & > ul {
+      margin-top: 1rem;
+    }
+    & ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    & li + li {
+      margin-top: 0.5rem;
+    }
+    & .table-scroll {
+      margin-top: 1.5rem;
+      overflow-x: auto;
+    }
+    & table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-meta);
+    }
+    & th,
+    & td {
+      padding: 8px 12px 8px 0;
+      border-bottom: 1px solid var(--color-line);
+      text-align: left;
+      vertical-align: top;
+    }
+    & th {
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+      font-weight: 400;
+    }
+    /* Plain Markdown links get the site's link style. */
+    & a:not([class]) {
+      color: var(--color-accent);
+      text-decoration-line: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}

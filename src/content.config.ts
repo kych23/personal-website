@@ -4,7 +4,7 @@ import { glob } from "astro/loaders";
 // One Markdown file per project. The front matter drives the project cards;
 // the body becomes the case study.
 const projects = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
   schema: ({ image }) =>
     z
       .object({
@@ -24,6 +24,19 @@ const projects = defineCollection({
         team: z.string().min(1).optional(),
         /** Tagged "Prototype": built and working, but not proven in use. */
         prototype: z.boolean().default(false),
+        /** The case study page; its body holds the sections. */
+        caseStudy: z
+          .object({
+            /** The outcome line under the title. */
+            outcome: z.string().min(1),
+            role: z.string().min(1),
+            when: z.string().min(1),
+            stack: z.array(z.string().min(1)).min(1),
+            poster: image().optional(),
+            /** The page's meta description. */
+            description: z.string().min(1).max(160),
+          })
+          .optional(),
         /** The case study's figure, shown small on the card once it exists. */
         artifact: z.object({ src: image(), alt: z.string().min(1) }).optional(),
       })
