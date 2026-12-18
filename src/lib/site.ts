@@ -1,4 +1,5 @@
-export const RESUME_PATH = "/Kyle_Chu_Resume.pdf";
+export const RESUME_PATH = "/resume";
+export const RESUME_PDF = "/Kyle_Chu_Resume.pdf";
 
 export const EMAIL = "kyleghchu@gmail.com";
 

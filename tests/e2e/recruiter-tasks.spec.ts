@@ -14,27 +14,71 @@ const linkedinLink = (page: Page) =>
     .locator('a[href="https://www.linkedin.com/in/kych2204/"]')
     .filter({ visible: true });
 
-// Headless Chromium downloads PDFs instead of rendering them, so check the two
-// halves separately: activating the link opens a new tab, and the link target
-// is served as a PDF.
 async function expectResumeOpens(page: Page, activate: () => Promise<void>) {
-  // Fails with a timeout if no new tab opens.
-  await Promise.all([page.waitForEvent("popup"), activate()]);
+  await activate();
+  await expect(page).toHaveURL(/\/resume\/?$/);
+  await expect(page.locator('object[type="application/pdf"]')).toHaveAttribute(
+    "data",
+    /^\/Kyle_Chu_Resume\.pdf/,
+  );
+}
 
-  const href = await resumeLink(page).getAttribute("href");
-  expect(href).toMatch(/\/Kyle_Chu_Resume\.pdf$/);
-  const response = await page.request.get(href!);
+test("the embedded résumé can be opened separately or downloaded", async ({
+  page,
+}) => {
+  await page.goto("/resume");
+  const pdf = "/Kyle_Chu_Resume.pdf";
+  const open = page.getByRole("link", { name: /Open PDF/ });
+  await expect(open).toHaveAttribute("href", pdf);
+  await expect(open).toHaveAttribute("target", "_blank");
+  const response = await page.request.get(pdf);
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("application/pdf");
-}
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "Download PDF" }).click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("Kyle_Chu_Resume.pdf");
+  expect(await file.failure()).toBeNull();
+});
+
+test("contact invitation and course tools match the approved copy", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  await expect(page.locator("main h1 + p")).toHaveText(
+    "Feel free to reach out and connect with me on any platform!",
+  );
+  await page.goto("/experience");
+  const role = page.locator("#cs-4670-ta");
+  await expect(
+    role.getByRole("list", { name: "Stack" }).locator("li"),
+  ).toHaveText(["Python", "NumPy", "OpenCV", "SciPy"]);
+  await expect(role).not.toContainText("PyTorch");
+});
 
 for (const [device, viewport] of DEVICES) {
   test.describe(`on ${device}`, () => {
     test.use({ viewport });
 
+    test("download the résumé from Home using only the keyboard", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      await tabTo(page, resumeLink(page));
+      await expectResumeOpens(page, () => page.keyboard.press("Enter"));
+      await tabTo(page, page.getByRole("link", { name: "Download PDF" }));
+      const [file] = await Promise.all([
+        page.waitForEvent("download"),
+        page.keyboard.press("Enter"),
+      ]);
+      expect(file.suggestedFilename()).toBe("Kyle_Chu_Resume.pdf");
+      expect(await file.failure()).toBeNull();
+    });
+
     for (const path of PAGES) {
       test.describe(`from ${path}`, () => {
-        test("Task 2: one click on Résumé opens the PDF in a new tab", async ({
+        test("Task 2: one click on Résumé opens the embedded PDF in this tab", async ({
           page,
         }) => {
           await page.goto(path);

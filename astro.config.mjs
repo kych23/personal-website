@@ -11,7 +11,22 @@ export default defineConfig({
   site: "https://kylechu.dev",
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        name: "isolate-astro-sync-cache",
+        // Astro check and build start a temporary Vite server without
+        // dependency discovery. Keep it from replacing astro dev's bundles.
+        config(config) {
+          if (
+            config.server?.middlewareMode &&
+            config.optimizeDeps?.noDiscovery
+          ) {
+            return { cacheDir: "node_modules/.vite-astro-sync" };
+          }
+        },
+      },
+    ],
   },
 
   integrations: [react(), mdx(), sitemap()],

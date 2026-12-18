@@ -1,0 +1,86 @@
+.depth-gallery {
+  container-type: inline-size;
+}
+
+.depth-carousel {
+  --height: min(56svh, 500px, 104cqw);
+  --step: 10cqw;
+  /* Reserve only the space needed by the preview stack. */
+  --width: min(
+    calc(var(--height) * var(--ratio)),
+    99cqw - var(--previews) * var(--step)
+  );
+  position: relative;
+  width: 100%;
+  height: var(--height);
+  overflow: clip;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --center: calc((100% - var(--previews) * var(--step)) / 2);
+  touch-action: pan-y pinch-zoom;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.depth-carousel:active {
+  cursor: grabbing;
+}
+
+.depth-carousel:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.depth-carousel__stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: calc(var(--center) + var(--width) / 2) 50%;
+}
+
+.depth-carousel__card {
+  position: absolute;
+  top: 50%;
+  left: var(--center);
+  width: var(--width);
+  height: calc(var(--width) / var(--ratio));
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transform-origin: right center;
+  overflow: hidden;
+}
+
+.depth-carousel__card[aria-hidden="false"] {
+  opacity: 1;
+}
+
+.depth-carousel__card img,
+.depth-carousel__card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.depth-carousel__card[aria-hidden="true"]:not([data-preview]) {
+  pointer-events: none;
+}
+
+.depth-carousel__card[data-preview] {
+  cursor: pointer;
+}
+
+.depth-carousel__card video[controls] {
+  touch-action: auto;
+  cursor: auto;
+}
+
+@container (width < 600px) {
+  .depth-carousel {
+    --step: 7cqw;
+  }
+}

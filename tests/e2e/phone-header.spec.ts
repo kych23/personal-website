@@ -38,6 +38,17 @@ test.describe("on a phone", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 
+  test("the phone menu links to the résumé and contact pages", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    for (const label of ["Résumé", "Contact"]) {
+      await menuButton(page).click();
+      await menuPanel(page).getByRole("link", { name: label }).click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(label);
+    }
+  });
+
   test("the current page is marked in the panel", async ({ page }) => {
     await page.goto("/projects");
     await menuButton(page).click();

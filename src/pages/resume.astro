@@ -1,0 +1,31 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import { RESUME_PDF } from "@/lib/site";
+---
+
+<Layout
+  title="Résumé · Kyle Chu"
+  description="View or download Kyle Chu’s one-page software engineering résumé."
+>
+  <div class="flex flex-wrap items-center justify-between gap-6">
+    <h1 class="text-headline font-serif">Résumé</h1>
+    <div class="flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={RESUME_PDF} download>Download PDF</a>
+      <ExternalLink class="btn btn-secondary" href={RESUME_PDF}
+        >Open PDF</ExternalLink
+      >
+    </div>
+  </div>
+  <object
+    data={RESUME_PDF + "#view=FitH&toolbar=0"}
+    type="application/pdf"
+    aria-label="Kyle Chu’s résumé"
+    class="border-line rounded-card mt-8 block aspect-[17/22] w-full border"
+  >
+    <p class="p-6">
+      Your browser cannot preview this PDF. Use the buttons above to open or
+      download it.
+    </p>
+  </object>
+</Layout>

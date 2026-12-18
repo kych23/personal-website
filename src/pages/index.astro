@@ -1,7 +1,6 @@
 ---
 import { Picture } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
-import ExternalLink from "@/components/ExternalLink.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import { RESUME_PATH } from "@/lib/site";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -94,9 +93,7 @@ const featured = await getFeaturedProjects();
 
       <div class="flex flex-wrap gap-3">
         <a href="/projects" class="btn btn-primary">View work</a>
-        <ExternalLink href={RESUME_PATH} class="btn btn-secondary"
-          >Résumé</ExternalLink
-        >
+        <a href={RESUME_PATH} class="btn btn-secondary">Résumé</a>
       </div>
     </div>
   </section>

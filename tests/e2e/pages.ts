@@ -9,6 +9,7 @@ export const PAGES = [
   "/projects/lora",
   "/about",
   "/contact",
+  "/resume",
 ];
 
 export const DESKTOP = { width: 1366, height: 768 };

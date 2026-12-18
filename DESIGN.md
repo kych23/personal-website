@@ -222,7 +222,7 @@ All three fonts are free on Google Fonts. Sizes follow a major third (1.25×) fr
 - **Grid:** 12 columns with a 24 px gap. Featured cards are 2 across on desktop and 1 on phones.
 - **Spacing:** a 4, 8, 12, 16, 24, 32, 48, 64, 96 px scale. Sections are 96 px apart on desktop and 64 px on phones.
 - **Images:** inside the content column at medium size; nothing full-bleed.
-- **Header:** sticky on desktop and phones (about 64 px tall on desktop, 56 px on phones), with the page background and a 1 px bottom border. Anchor jumps are offset so headings are not hidden under it. The name sits left in Noto Serif Display. On the right: nav (Experience, Projects, About, Contact), Résumé (opens the PDF, marked with an arrow) and a labeled theme button. The current page is underlined 2 px in forest.
+- **Header:** sticky on desktop and phones (about 64 px tall on desktop, 56 px on phones), with the page background and a 1 px bottom border. Anchor jumps are offset so headings are not hidden under it. The name sits left in Noto Serif Display. On the right: nav (Experience, Projects, About, Contact), Résumé (same-tab link to /resume) and a labeled theme button. The current page is underlined 2 px in forest.
 - **Phone header:** a text "Menu" button opens a full-width panel with every page, Résumé and the theme switch. It closes with Escape.
 - **Footer:** on every page, with LinkedIn, Email and GitHub links labeled by name and centered (the full addresses live on Contact). Below them, in muted meta text, “Last updated: Month Year” at bottom left (the build date, New York time) and © 2026 Kyle Chu at bottom right.
 
@@ -303,6 +303,14 @@ Forest text with a plus icon. The plus becomes a minus when open, and the toggle
 
 Two segments in a 1 px bordered group. The selected segment is filled forest.
 
+### About gallery
+
+The gallery adapts [React Bits Depth Carousel](https://reactbits.dev/components/depth-carousel) with GSAP. Limit each drag or horizontal scroll gesture to one slide. Leave vertical scrolling and pinch zoom to the browser.
+
+Show the active photo at its original aspect ratio. Up to three previews recede to the right with 1,000 px of perspective, a 22° tilt and 175 px between depth levels. Each step adds 1 px of blur and reduces brightness by 14%. The horizontal step is 10% of the gallery width, tightening to 7% below 600 px. The stack loops in both directions, with the first photos previewed behind the last item.
+
+Use 620 ms ease-out movement on release and instant changes for reduced motion. The 44 px arrows and position counter sit beside the caption on desktop and above it on phones so caption length never moves the controls. The gallery waits for user input. Video playback stops on navigation or a switch to Map.
+
 ### Map pin
 
 An open forest ring with a 28 px click area. Selected: filled and larger. Focus: an outer ring.
@@ -326,3 +334,7 @@ An open forest ring with a 28 px click area. Selected: filled and larger. Focus:
 - **Don't** place anything full-bleed, or let headlines grow past the 48.8 px display size.
 - **Don't** copy Akul's (or any reference site's) layout, colors or fonts one-for-one.
 - **Don't** add disabled buttons, or more than one primary button per view.
+
+### Contact and résumé
+
+Place the Contact invitation 16 px below the heading and the links 32 px below the invitation. On the résumé page, pair the heading with Download PDF and Open PDF. Let the actions wrap below the heading on phones. The embedded document keeps its US Letter proportions. Keep both actions outside the viewer for browsers without inline PDF support.

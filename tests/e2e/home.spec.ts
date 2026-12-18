@@ -104,7 +104,7 @@ test.describe("on desktop", () => {
     );
     await expect(main.getByRole("link", { name: /^Résumé/ })).toHaveAttribute(
       "href",
-      "/Kyle_Chu_Resume.pdf",
+      "/resume",
     );
   });
 
