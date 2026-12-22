@@ -34,7 +34,8 @@ const VIDEOS_OUT = join(ROOT, "public/videos");
 const PUBLIC = join(ROOT, "public");
 
 /** `from` is under media-originals/, `to` under src/assets/photos/. `crop`
- *  keeps part of the upright photo, as fractions of its width and height. */
+ *  keeps part of the upright photo, as fractions of its width and height.
+ *  `hide` blurs boxes past reading, as fractions of the finished photo. */
 const PHOTOS = [
   // Home hero and About intro
   { from: "headshots/headshot1.png", to: "headshots/headshot.jpg" },
@@ -100,6 +101,11 @@ const PHOTOS = [
     from: "miscellaneous/lora_presentation.jpg",
     to: "projects/lora-poster.jpg",
     crop: { left: 0.165, top: 0.255, width: 0.648, height: 0.63 },
+    // The two NetIDs in the header, which are also email addresses.
+    hide: [
+      { left: 0.2985, top: 0.079, width: 0.0325, height: 0.022 },
+      { left: 0.427, top: 0.083, width: 0.0305, height: 0.0235 },
+    ],
   },
 ];
 
@@ -139,31 +145,54 @@ function requireFfmpeg() {
   }
 }
 
-/** The crop's pixel box in the upright photo. */
-async function cropBox(image, crop) {
-  const { autoOrient } = await image.metadata();
-  return {
-    left: Math.round(crop.left * autoOrient.width),
-    top: Math.round(crop.top * autoOrient.height),
-    width: Math.round(crop.width * autoOrient.width),
-    height: Math.round(crop.height * autoOrient.height),
-  };
+/** A fractional box in pixels of a photo of the given size. */
+const pixelBox = (box, { width, height }) => ({
+  left: Math.round(box.left * width),
+  top: Math.round(box.top * height),
+  width: Math.round(box.width * width),
+  height: Math.round(box.height * height),
+});
+
+/** Averages each box down to 3 by 1 pixels before smoothing it back up, so
+ *  the text is gone rather than only softened. */
+async function hideBoxes(image, boxes) {
+  const { data, info } = await image
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const patches = await Promise.all(
+    boxes.map(async (box) => {
+      const { left, top, width, height } = pixelBox(box, info);
+      const average = await sharp(data)
+        .extract({ left, top, width, height })
+        .resize(3, 1, { fit: "fill" })
+        .png()
+        .toBuffer();
+      const input = await sharp(average)
+        .resize(width, height, { fit: "fill", kernel: "cubic" })
+        .png()
+        .toBuffer();
+      return { input, left, top };
+    }),
+  );
+  return sharp(data).composite(patches);
 }
 
-async function importPhoto({ from, to, crop }) {
+async function importPhoto({ from, to, crop, hide }) {
   const out = join(PHOTOS_OUT, to);
   mkdirSync(dirname(out), { recursive: true });
   // sharp drops all metadata unless asked to keep it; rotate() first applies
   // the EXIF orientation so the photo stays upright without it.
   const image = sharp(original(from)).rotate();
-  if (crop) image.extract(await cropBox(image, crop));
-  await image
-    .resize(PHOTO_LONG_EDGE, PHOTO_LONG_EDGE, {
-      fit: "inside",
-      withoutEnlargement: true,
-    })
-    .jpeg({ quality: 82, mozjpeg: true })
-    .toFile(out);
+  if (crop) {
+    const { autoOrient } = await image.metadata();
+    image.extract(pixelBox(crop, autoOrient));
+  }
+  image.resize(PHOTO_LONG_EDGE, PHOTO_LONG_EDGE, {
+    fit: "inside",
+    withoutEnlargement: true,
+  });
+  const finished = hide ? await hideBoxes(image, hide) : image;
+  await finished.jpeg({ quality: 82, mozjpeg: true }).toFile(out);
   return [out];
 }
 
