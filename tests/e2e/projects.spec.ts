@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { DESKTOP } from "./pages";
+import { DESKTOP, DEVICES } from "./pages";
 
 const OTHER = [
   "Syllaparse",
@@ -118,4 +118,54 @@ test("every link on the page has a distinct, descriptive name", async ({
 
 test("CUDorms is not shown", async ({ page }) => {
   await expect(page.locator("main")).not.toContainText("CUDorms");
+});
+
+for (const [device, viewport] of DEVICES) {
+  for (const path of ["/", "/projects"]) {
+    test(`featured cards on ${path} open their breakdown from anywhere (${device})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      for (const slug of ["statline", "lora"]) {
+        const card = () =>
+          page
+            .locator("article.card-lift")
+            .filter({ has: page.locator(`a[href="/projects/${slug}"]`) });
+        // The meta line, the title, the outcome and the empty corner.
+        await page.goto(path);
+        const corner = (await card().boundingBox())!;
+        const spots = [
+          card().locator("h3"),
+          card().locator("p").first(),
+          card().locator("p").last(),
+        ];
+        for (const spot of spots) {
+          await page.goto(path);
+          await spot.scrollIntoViewIfNeeded();
+          const { x, y } = (await spot.boundingBox())!;
+          await page.mouse.click(x + 5, y + 5);
+          await expect(page).toHaveURL(new RegExp(`/projects/${slug}/?$`));
+        }
+        await page.goto(path);
+        await card().click({
+          position: { x: corner.width - 6, y: corner.height - 6 },
+        });
+        await expect(page).toHaveURL(new RegExp(`/projects/${slug}/?$`));
+      }
+    });
+  }
+}
+
+test("the GitHub link on a card still opens the repository", async ({
+  page,
+}) => {
+  await page
+    .context()
+    .route("https://github.com/**", (route) => route.fulfill({ body: "repo" }));
+  const link = featured(page).getByRole("link", {
+    name: /^GitHub ?: Statline/,
+  });
+  const [popup] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+  await expect(popup).toHaveURL("https://github.com/kych23/statline");
+  await expect(page).toHaveURL(/\/projects\/?$/);
 });

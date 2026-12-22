@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { DESKTOP, PHONE } from "./pages";
+import { DESKTOP, DEVICES, PHONE } from "./pages";
 
 const URL = "/projects/lora";
 const SECTIONS = ["Problem", "What I built", "Decision and tradeoff", "Result"];
@@ -49,10 +49,7 @@ test.describe("on a desktop", () => {
       "href",
       "https://github.com/kych23/LoRA_Re-implementation",
     );
-    await expect(facts.getByRole("link", { name: /^Poster/ })).toHaveAttribute(
-      "href",
-      /\.(webp|jpg)$/,
-    );
+    await expect(facts.getByRole("link", { name: /^Poster/ })).toHaveCount(0);
   });
 
   test("a sticky contents list sits left of the reading column", async ({
@@ -248,6 +245,26 @@ test.describe("on a phone", () => {
     }
   });
 });
+
+for (const [device, viewport] of DEVICES) {
+  test(`the project poster is shown on the page (${device})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(URL);
+    const poster = page.locator("[data-poster]");
+    const image = poster.getByRole("img", { name: /poster/i });
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    const box = (await image.boundingBox())!;
+    const column = (await page.locator("[data-reading]").boundingBox())!;
+    expect(Math.abs(box.width - column.width)).toBeLessThanOrEqual(1);
+    expect(box.width / box.height).toBeCloseTo(4 / 3, 1);
+    await expect(poster.locator("figcaption")).not.toBeEmpty();
+  });
+}
 
 test("no figure label spills out of its drawing on a phone", async ({
   page,

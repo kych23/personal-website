@@ -32,8 +32,15 @@ const projects = defineCollection({
             role: z.string().min(1),
             when: z.string().min(1),
             stack: z.array(z.string().min(1)).min(1),
-            poster: image().optional(),
-            /** More links for the facts row, after Source and Poster. */
+            /** Shown under the facts row. */
+            poster: z
+              .object({
+                src: image(),
+                alt: z.string().min(1),
+                caption: z.string().min(1),
+              })
+              .optional(),
+            /** More links for the facts row, after GitHub. */
             links: z
               .array(
                 z.object({

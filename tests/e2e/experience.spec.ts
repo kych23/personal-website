@@ -46,7 +46,7 @@ test.describe("on a desktop", () => {
     await expect(figures).toHaveCount(2);
     await expect(figures.nth(0)).toHaveText(/70%\s*less manual review/);
     await expect(figures.nth(1)).toHaveText(
-      /91%\s*recall at a 0% false positive rate/,
+      /91%\s*of employee sessions recognized, with no false matches/,
     );
     const value = figures.first().locator("[data-figure-value]");
     await expect(value).toHaveCSS("font-family", /Noto Serif Display/);
@@ -61,7 +61,7 @@ test.describe("on a desktop", () => {
     ["pi-delta-psi", ["200% more views", "$4,000 raised", "85% more traffic"]],
     [
       "igem",
-      ["Gold medal", "460 teams competing", "Nominee Best Presentation"],
+      ["Gold medal", "460 teams competing", "Nominee for Best Presentation"],
     ],
   ] as const) {
     test(`the ${id} result shows its confirmed figures`, async ({ page }) => {
@@ -70,6 +70,10 @@ test.describe("on a desktop", () => {
       await expect(entry.locator("[data-outcome]")).toHaveCount(0);
     });
   }
+
+  test("the iGEM entry names the Grand Jamboree", async ({ page }) => {
+    await expect(role(page, "igem")).toContainText("iGEM Grand Jamboree");
+  });
 
   test("a role without published figures shows an outcome sentence", async ({
     page,

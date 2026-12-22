@@ -1,5 +1,5 @@
 ---
-import { getImage } from "astro:assets";
+import { Picture } from "astro:assets";
 import { render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import ExternalLink from "@/components/ExternalLink.astro";
@@ -29,9 +29,7 @@ const { project, previous, next } = Astro.props;
 const { title, source, caseStudy } = project.data;
 const { Content, headings } = await render(project);
 const sections = headings.filter(({ depth }) => depth === 2);
-const poster = caseStudy.poster
-  ? await getImage({ src: caseStudy.poster, format: "jpg" })
-  : undefined;
+const { poster } = caseStudy;
 
 const termClass =
   "text-tag text-muted font-mono uppercase tracking-wide sm:pt-1";
@@ -82,13 +80,6 @@ const termClass =
         <dd class="flex flex-wrap gap-x-5 gap-y-1">
           <ExternalLink href={source} class="link">GitHub</ExternalLink>
           {
-            poster && (
-              <ExternalLink href={poster.src} class="link">
-                Poster
-              </ExternalLink>
-            )
-          }
-          {
             caseStudy.links.map(({ label, href }) => (
               <ExternalLink href={href} class="link">
                 {label}
@@ -97,6 +88,24 @@ const termClass =
           }
         </dd>
       </dl>
+
+      {
+        poster && (
+          <figure data-poster class="mt-10">
+            <Picture
+              src={poster.src}
+              alt={poster.alt}
+              widths={[400, 640, 960, 1280]}
+              sizes="(min-width: 728px) 640px, 88vw"
+              formats={["avif", "webp"]}
+              class="rounded-card h-auto w-full"
+            />
+            <figcaption class="text-meta text-muted mt-3">
+              {poster.caption}
+            </figcaption>
+          </figure>
+        )
+      }
 
       <div class="case-study mt-10">
         <Content />

@@ -12,9 +12,10 @@ const { title, outcome, stack, year, source, artifact } = project.data;
 ---
 
 <!-- Artifact-preview card: figure, meta line, title, outcome, two named
-     links. Without a finished artifact the figure area is left out. -->
+     links. Without a finished artifact the figure area is left out. The
+     breakdown link stretches over the whole card; GitHub sits above it. -->
 <article
-  class="card-lift rounded-card border-line bg-page flex flex-col border"
+  class="card-lift rounded-card border-line bg-page relative flex flex-col border"
 >
   {
     artifact && (
@@ -30,10 +31,12 @@ const { title, outcome, stack, year, source, artifact } = project.data;
     <h3 class="text-title font-serif">{title}</h3>
     <p class="text-muted">{outcome}</p>
     <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
-      <a href={caseStudyPath(project)} class="link"
+      <a
+        href={caseStudyPath(project)}
+        class="link after:absolute after:inset-0 after:content-['']"
         >Project Breakdown<span class="sr-only">: {title}</span></a
       >
-      <ExternalLink href={source} class="link"
+      <ExternalLink href={source} class="link relative z-10"
         >GitHub<span class="sr-only">: {title}</span></ExternalLink
       >
     </div>

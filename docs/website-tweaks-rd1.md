@@ -220,6 +220,11 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Round two P0 / LoRA · Role credits the entire implementation; removed the repeated presenting line · PRD and feedback log
    2026-12-21 · Round two P0 / Projects · Corrected the Syllaparse stack; it stays in Other projects · PRD feedback log
    2026-12-21 · Round two / Résumé · Pointed the site at the renamed PDF · PRD and feedback log
+   2026-12-21 · Round two / Experience · AWS 91% in plain words; iGEM Grand Jamboree and Nominee for Best Presentation · PRD and feedback log
+   2026-12-21 · Round two / LoRA · Poster photo shown on the page instead of linked · DESIGN.md + PRD and feedback log
+   2026-12-21 · Round two / Home and Projects · The whole featured card opens its breakdown · DESIGN.md + PRD feedback log
+   2026-12-21 · Round two P1 #8 / Contact and About · Cut the invitation and the directions · PRD and feedback log
+   2026-12-21 · Round two P1 #6 / Résumé · CS 4670 stack and domain now match the site · PRD feedback log
 
 ### Recruiter review · December 18, 2026
 

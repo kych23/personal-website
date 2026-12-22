@@ -45,12 +45,15 @@ test("the embedded résumé can be opened separately or downloaded", async ({
   expect(await file.failure()).toBeNull();
 });
 
-test("contact invitation and course tools match the approved copy", async ({
+test("Contact and About skip filler, and course tools match the résumé", async ({
   page,
 }) => {
   await page.goto("/contact");
-  await expect(page.locator("main h1 + p")).toHaveText(
-    "Feel free to reach out and connect with me on any platform!",
+  await expect(page.locator("main h1 + ul")).toBeVisible();
+  await expect(page.locator("main > p")).toHaveCount(0);
+  await page.goto("/about");
+  await expect(page.locator("[data-intro] p").last()).toHaveText(
+    "Outside of work, I love spending time with friends and pursuing new hobbies.",
   );
   await page.goto("/experience");
   const role = page.locator("#cs-4670-ta");
