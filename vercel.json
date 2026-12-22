@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/Kyle_Chu_Resume.pdf",
+      "destination": "/Kyle_Chu_SoftwareEngineer_2027_Resume.pdf",
+      "permanent": false
+    }
+  ]
+}

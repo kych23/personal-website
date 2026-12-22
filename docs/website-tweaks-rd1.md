@@ -243,6 +243,7 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Round two P2 #17 / About · Map cropped tighter, with more room above Seattle · PRD About spec and feedback log
    2026-12-21 · Round two checks / About and Résumé · Tab leaves a map popover for the next pin; Lighthouse CI covers /resume · No design change
    2026-12-21 · Copy / Home and Projects · LoRA card line reworded (Kyle) · PRD draft and feedback log
+   2026-12-21 · Launch / Résumé · The old résumé link (/Kyle_Chu_Resume.pdf) redirects to the new PDF · PRD feedback log
 
 ### Recruiter review · December 18, 2026
 
