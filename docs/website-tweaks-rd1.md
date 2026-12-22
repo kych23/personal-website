@@ -240,6 +240,7 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Round two P1 #12 / All pages · Link preview image on every page; Statline and LoRA images redrawn without unexplained acronyms · PRD Open Graph row and feedback log
    2026-12-21 · Round two P2 #13 / Home · Headshot compressed less, so it is crisp on 2× screens · PRD feedback log
    2026-12-21 · Round two P2 #16 / Statline and LoRA · Previous and Next appear once, as the label above the title · PRD layout spec and feedback log
+   2026-12-21 · Round two P2 #17 / About · Map cropped tighter, with more room above Seattle · PRD About spec and feedback log
 
 ### Recruiter review · December 18, 2026
 

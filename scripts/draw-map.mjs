@@ -14,9 +14,10 @@ const SOURCE = "media-originals/map";
 const PLACES = "src/content/places";
 const OUTPUT = "src/data/map.json";
 const WIDTH = 960;
-// The lower 48, widened north far enough to take in Toronto and the
-// Canadian side of Niagara Falls.
-const BOUNDS = { west: -126, east: -66, south: 24, north: 50.5 };
+// Framed around the five places, not the whole country: far enough north to
+// take in Toronto and leave room above Seattle, while the tips of Texas and
+// Florida run off the bottom instead of showing mostly Mexico and the Gulf.
+const BOUNDS = { west: -126, east: -66, south: 27.5, north: 51.5 };
 const COUNTRIES = new Set(["USA", "CAN", "MEX"]);
 
 const read = async (name) =>

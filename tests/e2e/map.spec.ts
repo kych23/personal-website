@@ -42,6 +42,19 @@ test.describe("on a desktop", () => {
     expect(requests.filter((url) => !url.startsWith(origin))).toEqual([]);
   });
 
+  test("the frame leaves room above Seattle and trims the south", async ({
+    page,
+  }) => {
+    const frame = (await map(page).boundingBox())!;
+    const seattle = (await pin(page, "Seattle")
+      .locator("[data-dot]")
+      .boundingBox())!;
+    const room = seattle.y - frame.y;
+    expect(room / frame.height).toBeGreaterThan(0.14);
+    // 960×518 before the crop.
+    expect(frame.height / frame.width).toBeLessThan(0.52);
+  });
+
   test("five pins with spoken names and a click area larger than the dot", async ({
     page,
   }) => {
