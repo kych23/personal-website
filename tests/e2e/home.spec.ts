@@ -29,6 +29,30 @@ test.describe("on desktop", () => {
     ).toHaveCount(1);
   });
 
+  test("headshot is sharp on a high-resolution screen", async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: DESKTOP,
+      deviceScaleFactor: 2,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+    // The file the browser picked, not naturalWidth, which srcset scales.
+    const file = await headshot(page).evaluate(
+      async (img: HTMLImageElement) => {
+        await img.decode();
+        const blob = await (await fetch(img.currentSrc)).blob();
+        return {
+          width: (await createImageBitmap(blob)).width,
+          size: blob.size,
+        };
+      },
+    );
+    expect(file.width).toBeGreaterThanOrEqual(192 * 2);
+    // Default compression (3 KB) smeared the hair and skin.
+    expect(file.size).toBeGreaterThan(6_000);
+    await context.close();
+  });
+
   test("portrait stays in full color without transitions", async ({ page }) => {
     const filter = () =>
       headshot(page).evaluate((img) => getComputedStyle(img).filter);
