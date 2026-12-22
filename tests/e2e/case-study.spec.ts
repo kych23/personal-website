@@ -191,6 +191,13 @@ test.describe("on a desktop", () => {
     expect(text).toContain("QNLI for 10 instead of 25");
   });
 
+  test("the previous link says Previous once", async ({ page }) => {
+    const link = page
+      .getByRole("navigation", { name: "More project breakdowns" })
+      .getByRole("link", { name: "Previous Statline", exact: true });
+    await expect(link).toHaveText("Previous ← Statline");
+  });
+
   test("previous and next follow the Projects order", async ({
     page,
     request,
@@ -211,9 +218,7 @@ test.describe("on a desktop", () => {
       const more = page.getByRole("navigation", {
         name: "More project breakdowns",
       });
-      const previous = more.getByRole("link", {
-        name: /^← Previous|^Previous/,
-      });
+      const previous = more.getByRole("link", { name: /^Previous/ });
       const next = more.getByRole("link", { name: /^Next/ });
       if (i === 0) await expect(previous).toHaveCount(0);
       else await expect(previous).toHaveAttribute("href", studies[i - 1]);

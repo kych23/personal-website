@@ -136,9 +136,12 @@ test.describe("on a desktop", () => {
       name: "More project breakdowns",
     });
     await expect(more.getByRole("link", { name: /Previous/ })).toHaveCount(0);
-    await expect(
-      more.getByRole("link", { name: /Next: LoRA, reimplemented/ }),
-    ).toHaveAttribute("href", "/projects/lora");
+    const next = more.getByRole("link", {
+      name: "Next LoRA, reimplemented",
+      exact: true,
+    });
+    await expect(next).toHaveAttribute("href", "/projects/lora");
+    await expect(next).toHaveText("Next LoRA, reimplemented →");
   });
 
   test("title, description and Open Graph image", async ({ page, request }) => {

@@ -119,14 +119,11 @@ const termClass =
           >
             {previous && (
               <a href={caseStudyPath(previous)} class="group block">
-                <span
-                  aria-hidden="true"
-                  class="text-tag text-muted block font-mono uppercase"
-                >
+                <span class="text-tag text-muted block font-mono uppercase">
                   Previous
                 </span>
                 <span class="link mt-1 inline-block">
-                  <span aria-hidden="true">← </span>Previous:{" "}
+                  <span aria-hidden="true">← </span>
                   {previous.data.title}
                 </span>
               </a>
@@ -136,14 +133,11 @@ const termClass =
                 href={caseStudyPath(next)}
                 class="group block sm:col-start-2 sm:text-right"
               >
-                <span
-                  aria-hidden="true"
-                  class="text-tag text-muted block font-mono uppercase"
-                >
+                <span class="text-tag text-muted block font-mono uppercase">
                   Next
                 </span>
                 <span class="link mt-1 inline-block">
-                  Next: {next.data.title}
+                  {next.data.title}
                   <span aria-hidden="true"> →</span>
                 </span>
               </a>
