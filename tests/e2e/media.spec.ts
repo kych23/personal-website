@@ -112,6 +112,40 @@ for (const path of PAGES) {
   });
 }
 
+for (const path of PAGES) {
+  test(`${path} has a complete link preview`, async ({ page, request }) => {
+    await page.goto(path);
+    const content = (selector: string) =>
+      page.locator(selector).getAttribute("content");
+    const title = await page.title();
+    const description = await content('meta[name="description"]');
+    expect(title).toContain("Kyle Chu");
+    expect(description).toBeTruthy();
+    expect(await content('meta[property="og:title"]')).toBe(title);
+    expect(await content('meta[property="og:description"]')).toBe(description);
+    expect(await content('meta[name="twitter:card"]')).toBe(
+      "summary_large_image",
+    );
+
+    // Breakdowns bring their own image; every other page shares one.
+    const slug = path.match(/^\/projects\/(.+)$/)?.[1] ?? "site";
+    const image = `${SITE}/og/${slug}.png`;
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      image,
+    );
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+      "content",
+      image,
+    );
+
+    const response = await request.get(new URL(image).pathname);
+    expect(response.status()).toBe(200);
+    const { width, height } = await sharp(await response.body()).metadata();
+    expect([width, height]).toEqual([1200, 630]);
+  });
+}
+
 test("robots, sitemaps and page metadata agree on the public domain", async ({
   page,
   request,

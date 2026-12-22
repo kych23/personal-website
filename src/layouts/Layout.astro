@@ -14,7 +14,7 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 interface Props {
   title?: string;
   description?: string;
-  /** A site path to this page's Open Graph image, e.g. /og/lora.png. */
+  /** A site path to this page's 1200×630 link preview, e.g. /og/lora.png. */
   image?: string;
   /** False stops Chrome offering to translate the page. */
   offerTranslation?: boolean;
@@ -23,7 +23,7 @@ interface Props {
 const {
   title = "Kyle Chu · Backend and Applied AI",
   description = "Kyle Chu is a Cornell computer science student looking for new-grad backend and applied AI roles. Projects, experience and résumé.",
-  image,
+  image = "/og/site.png",
   offerTranslation = true,
 } = Astro.props;
 
@@ -31,7 +31,7 @@ if (!Astro.site)
   throw new Error("Set site in astro.config.mjs for absolute SEO URLs");
 const siteUrl = Astro.site.origin;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const imageUrl = image && new URL(image, siteUrl).href;
+const imageUrl = new URL(image, siteUrl).href;
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -82,23 +82,14 @@ const personSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <!-- Case studies bring their own image; #15 adds the site-wide one. -->
     <meta property="og:url" content={canonicalUrl} />
-    {
-      imageUrl && (
-        <>
-          <meta property="og:image" content={imageUrl} />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-        </>
-      )
-    }
+    <!-- Every image is drawn at this size by scripts/og-image.mjs. -->
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-    <meta
-      name="twitter:card"
-      content={imageUrl ? "summary_large_image" : "summary"}
-    />
-    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <link rel="canonical" href={canonicalUrl} />

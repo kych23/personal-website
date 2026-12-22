@@ -237,6 +237,7 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Round two P2 #15 / Statline · Decision is now calibrated ranges; results table closed by default; Limitations in the contents list (LoRA too) · PRD draft, layout spec and feedback log
    2026-12-21 · Round two P2 #18 / About · Beli link stays (Kyle) · PRD feedback log
    2026-12-21 · Round two P1 #11 / Experience · GPA 3.72 after the dates in the Education row · PRD fact ledger, draft and feedback log
+   2026-12-21 · Round two P1 #12 / All pages · Link preview image on every page; Statline and LoRA images redrawn without unexplained acronyms · PRD Open Graph row and feedback log
 
 ### Recruiter review · December 18, 2026
 
