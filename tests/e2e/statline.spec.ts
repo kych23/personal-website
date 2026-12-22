@@ -22,6 +22,16 @@ test.describe("on a desktop", () => {
     await page.goto(URL);
   });
 
+  test("PPR is explained where it first appears", async ({ page }) => {
+    const text = (await page.locator(".case-study").innerText()).replace(
+      /\s+/g,
+      " ",
+    );
+    const definition = "PPR (point per reception: each catch adds a point)";
+    expect(text).toContain(definition);
+    expect(text.indexOf("PPR")).toBe(text.indexOf(definition));
+  });
+
   test("the decision is the OAuth token boundary", async ({ page }) => {
     await expect(
       page.getByRole("heading", { level: 2, name: "Decision and tradeoff" }),
@@ -114,7 +124,7 @@ test.describe("on a desktop", () => {
     await expect(page).toHaveTitle("Statline · Kyle Chu");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      "Fantasy football projection models made available to Claude over MCP, with 6.9% lower error than simple baselines.",
+      "Fantasy football projections inside Claude, through a connector (MCP), with 6.9% lower error than the best simple baseline.",
     );
     const og = (await page
       .locator('meta[property="og:image"]')

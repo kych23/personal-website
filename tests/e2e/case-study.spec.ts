@@ -21,6 +21,18 @@ test.describe("on a desktop", () => {
     await expect(page.locator(".case-study")).not.toContainText("presented");
   });
 
+  test("the benchmark and its three tasks are explained before the results", async ({
+    page,
+  }) => {
+    // The outcome line comes before the definitions, so it names no task.
+    await expect(page.locator("[data-outcome]")).not.toContainText(
+      /SST-2|QNLI|RTE/,
+    );
+    await expect(page.locator(".case-study")).toContainText(
+      "three tasks from GLUE, a standard set of language-understanding tests: SST-2 (is a movie review positive or negative?), QNLI (does a sentence answer a question?) and RTE (does one sentence follow from another?)",
+    );
+  });
+
   test("title, outcome and a mono facts row open the page", async ({
     page,
   }) => {
@@ -211,7 +223,7 @@ test.describe("on a desktop", () => {
     await expect(page).toHaveTitle("LoRA, reimplemented · Kyle Chu");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      "A from-scratch PyTorch reimplementation of LoRA.",
+      "A from-scratch PyTorch reimplementation of LoRA, a way to fine-tune large models cheaply.",
     );
     const og = await page
       .locator('meta[property="og:image"]')

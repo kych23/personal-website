@@ -231,6 +231,7 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Round two #19 / Résumé · Stopped Chrome’s translate popup · PRD feedback log
    2026-12-21 · Round two P1 #6 / Statline · Reran the backtest: 3.006, so 3.01 stays · PRD fact ledger and feedback log
    2026-12-21 · Round two P1 #6 / Experience · Added CS 4320 Database Systems and the CS 4670 figures; updated the résumé PDF · PRD fact ledger and feedback log
+   2026-12-21 · Round two P1 #7 / Projects · Explained MCP, LoRA, PPR and the GLUE tasks on the cards, descriptions and breakdowns · PRD feedback log and drafts
 
 ### Recruiter review · December 18, 2026
 

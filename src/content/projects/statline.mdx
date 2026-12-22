@@ -1,7 +1,7 @@
 ---
 title: Statline
 outcome: Fantasy football projections inside Claude, with 6.9% lower error than the best simple baseline across four held-out seasons.
-stack: [Python, LightGBM, MCP]
+stack: [Python, LightGBM, Claude connector (MCP)]
 year: 2026
 source: https://github.com/kych23/statline
 featured: 1
@@ -22,7 +22,7 @@ caseStudy:
   links:
     - label: Try it in Claude (setup steps on GitHub; requires a Claude account)
       href: https://github.com/kych23/statline#try-it
-  description: Fantasy football projection models made available to Claude over MCP, with 6.9% lower error than simple baselines.
+  description: Fantasy football projections inside Claude, through a connector (MCP), with 6.9% lower error than the best simple baseline.
 ---
 
 import PointPlot from "@/components/case-study/PointPlot.astro";
@@ -38,7 +38,7 @@ Most fantasy projections give one number per player, which hides how uncertain t
 
 - A Model Context Protocol (MCP) server that adds fantasy tools to Claude: player projections and comparisons, rankings by position, and full mock drafts from any draft seat.
 - An optional Yahoo league connection: Statline signs users in with Yahoo (read-only), keeps their tokens encrypted on the server, and adds tools for their roster, standings and free agents.
-- The projection model: for every QB, RB, WR and TE, a 10th, 50th and 90th percentile of rest-of-season PPR points per game, from one LightGBM model per percentile, trained on NFL weekly data since 2016. Each range is widened per position on held-out seasons so that about 80% of outcomes land inside it.
+- The projection model: for every QB, RB, WR and TE, a 10th, 50th and 90th percentile of rest-of-season fantasy points per game in PPR (point per reception: each catch adds a point) scoring, from one LightGBM model per percentile, trained on NFL weekly data since 2016. Each range is widened per position on held-out seasons so that about 80% of outcomes land inside it.
 - A weekly pipeline that rebuilds projections after Monday Night Football, checks them, deploys to Cloud Run and rolls back automatically if the health check fails.
 - How I worked: I led the design and the rules (every feature uses only games played before the prediction; every backtest walks forward) and directed AI coding agents to write the implementation. Every change passes the test suite, linting and type checks in CI.
 

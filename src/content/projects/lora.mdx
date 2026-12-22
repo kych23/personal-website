@@ -1,12 +1,12 @@
 ---
 title: LoRA, reimplemented
-outcome: Rebuilt low-rank adaptation from the paper; matched it within a point on two of three tasks while training 0.24% of the parameters.
+outcome: Rebuilt LoRA, a way to fine-tune large models cheaply, from the paper; matched it within a point on two of three tasks while training 0.24% of the parameters.
 stack: [PyTorch, Hugging Face]
 year: 2026
 source: https://github.com/kych23/LoRA_Re-implementation
 featured: 2
 caseStudy:
-  outcome: A from-scratch PyTorch reimplementation of LoRA that trains 0.24% of RoBERTa-base’s parameters and lands within a point of the paper on SST-2 and QNLI.
+  outcome: A from-scratch PyTorch reimplementation of LoRA that trains 0.24% of RoBERTa-base’s parameters and lands within a point of the paper on two of three tasks.
   role: Team project (Cornell CS 4782); I wrote the entire implementation and presented it
   when: Spring 2026
   stack: [PyTorch, Hugging Face Transformers, RoBERTa-base, GLUE]
@@ -14,7 +14,7 @@ caseStudy:
     src: ../../assets/photos/projects/lora-poster.jpg
     alt: "The printed project poster. Its columns cover background, methodology, training changes, a results table with memory and training-time charts, and conclusions."
     caption: The project poster for Cornell CS 4782.
-  description: A from-scratch PyTorch reimplementation of LoRA.
+  description: A from-scratch PyTorch reimplementation of LoRA, a way to fine-tune large models cheaply.
 ---
 
 import DotPlot from "@/components/case-study/DotPlot.astro";
@@ -24,7 +24,7 @@ import Stat from "@/components/case-study/Stat.astro";
 
 ## Problem
 
-Fine-tuning every weight of a large language model is expensive: each task needs its own full copy of the model and a lot of GPU memory. LoRA (Hu et al., 2021) claims you can freeze the model and train only small low-rank matrices added to the attention layers, with no loss in accuracy. Our goal was to rebuild the method from the paper alone and test that claim on three GLUE tasks.
+Fine-tuning every weight of a large language model is expensive: each task needs its own full copy of the model and a lot of GPU memory. LoRA (Hu et al., 2021) claims you can freeze the model and train only small low-rank matrices added to the attention layers, with no loss in accuracy. Our goal was to rebuild the method from the paper alone and test that claim on three tasks from GLUE, a standard set of language-understanding tests: SST-2 (is a movie review positive or negative?), QNLI (does a sentence answer a question?) and RTE (does one sentence follow from another?).
 
 ## What I built
 

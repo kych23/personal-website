@@ -44,6 +44,14 @@ test("featured cards come first: Statline, then LoRA", async ({ page }) => {
   expect(otherBox.y).toBeGreaterThan(lastCard.y + lastCard.height);
 });
 
+test("the featured cards explain their acronyms", async ({ page }) => {
+  const cards = featured(page).locator("article");
+  await expect(cards.nth(0)).toContainText("Claude connector (MCP)");
+  await expect(cards.nth(1)).toContainText(
+    "LoRA, a way to fine-tune large models cheaply",
+  );
+});
+
 test("other projects list in order, each with an outcome and mono stack", async ({
   page,
 }) => {
