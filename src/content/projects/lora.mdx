@@ -18,7 +18,7 @@ chart:
     - { label: QNLI, baseline: 93.3, result: 92.8 }
     - { label: RTE, baseline: 86.6, result: 80.1 }
 caseStudy:
-  outcome: A from-scratch PyTorch reimplementation of LoRA that trains 0.24% of RoBERTa-base’s parameters and lands within a point of the paper on two of three tasks.
+  outcome: I rebuilt LoRA from scratch in PyTorch. It trains 0.24% of RoBERTa-base’s parameters and lands within a point of the paper on two of three tasks.
   role: Team project (Cornell CS 4782); I wrote the entire implementation and presented it
   when: Spring 2026
   stack: [PyTorch, Hugging Face Transformers, RoBERTa-base, GLUE]
@@ -36,19 +36,19 @@ import Stat from "@/components/case-study/Stat.astro";
 
 ## Problem
 
-Fine-tuning every weight of a large language model is expensive: each task needs its own full copy of the model and a lot of GPU memory. LoRA (Hu et al., 2021) claims you can freeze the model and train only small low-rank matrices added to the attention layers, with no loss in accuracy. Our goal was to rebuild the method from the paper alone and test that claim on three tasks from GLUE, a standard set of language-understanding tests: SST-2 (is a movie review positive or negative?), QNLI (does a sentence answer a question?) and RTE (does one sentence follow from another?).
+If you fine-tune every weight of a large language model, you need a full copy of the model for each task and a lot of GPU memory. Hu et al. (2021) proposed LoRA as a cheaper way: freeze the model and train small low-rank matrices added to its attention layers. They claimed you lose no accuracy. We set out to rebuild the method from the paper alone and test that claim on three tasks from GLUE, a standard set of language-understanding tests: SST-2 (is a movie review positive or negative?), QNLI (does a sentence answer a question?) and RTE (does one sentence follow from another?).
 
 ## What I built
 
-- A LoRA layer from scratch: it wraps each frozen attention projection and adds a trainable rank-8 update, scaled by alpha over rank, so the base model is untouched.
-- Injection into the query and value projections of all 12 RoBERTa-base attention blocks, with every base weight frozen and only the adapters and classifier head trained.
-- A matching full fine-tuning baseline, and an experiment runner that logs validation accuracy, trainable parameters, time per epoch and peak GPU memory for every run, with fixed seeds.
-- Sanity checks that confirm the adapters start as a no-op and that only the intended weights receive gradients.
-- Plots for accuracy, parameter counts, memory and training curves.
+- A LoRA layer, written from scratch. It wraps a frozen attention projection and adds a trainable rank-8 update, scaled by alpha over rank.
+- Adapters on the query and value projections in all 12 RoBERTa-base attention blocks. I froze the base weights and trained the adapters and the classifier head.
+- A full fine-tuning baseline to compare against, and an experiment runner with fixed seeds that logs validation accuracy, trainable parameters, time per epoch and peak GPU memory.
+- Checks that the adapters change nothing before training starts and that gradients reach only the weights I meant to train.
+- Plots of accuracy, parameter counts, memory and training curves.
 
 ## Decision and tradeoff
 
-The paper initializes one adapter matrix with a random Gaussian. Taken literally (standard deviation 1), that blew up the gradients: the first update to the other matrix came out about 14 times too large and the model stopped learning. I switched to Kaiming-uniform initialization, PyTorch’s default for linear layers, which kept training stable. The tradeoff is a deliberate departure from the paper’s wording, which I documented in the code, in exchange for runs that actually converge.
+The paper initializes one adapter matrix with a random Gaussian. With a standard deviation of 1, the gradients blew up: the first update to the other matrix came out about 14 times too large and the model stopped learning. I switched to Kaiming-uniform initialization, PyTorch’s default for linear layers, and training stayed stable. That departs from the paper’s wording, so I documented the change in the code.
 
 ## Result
 
@@ -73,14 +73,14 @@ Validation accuracy (%), LoRA at rank 8 vs the paper’s LoRA:
 <Stat
   value="294,912"
   label="adapter parameters trained with LoRA, 0.24% of the 124,647,170 a full fine-tune trains"
-  note="Adapters only: the classifier head trains in both runs and is left out of both counts, as in the paper."
+  note="The LoRA count leaves out the classifier head, as the paper does. The full fine-tune count includes it."
 />
 
-LoRA also used about a third less peak GPU memory (4.2 GB vs 6.6 GB on SST-2). On all three tasks my LoRA came within 0.1 point of or beat my own full fine-tune, which supports the paper’s core claim even where the absolute numbers fall short.
+LoRA also used about a third less GPU memory at its peak (4.2 GB vs 6.6 GB on SST-2). My LoRA beat my own full fine-tune on SST-2 and RTE and finished 0.1 point behind it on QNLI. That supports the paper’s core claim, though my scores fall short of the paper’s.
 
 ## Limitations
 
-- One seed per run; the paper reports the median of five seeds, so small gaps may be noise.
-- SST-2 trained for 10 epochs instead of the paper’s 60, and QNLI for 10 instead of 25, to cut training time. RTE ran the paper’s full 80.
-- RTE is 6.5 points below the paper. The paper started RTE from its best checkpoint on MNLI, a much larger dataset for a similar task; we started from scratch to stay within our compute budget. That is the most likely cause of the gap, but we did not test it.
-- Only rank 8 was tested; the paper’s rank sweep was not reproduced.
+- I ran one seed per setup. The paper reports the median of five seeds, so small gaps may be noise.
+- To cut training time, I trained SST-2 for 10 epochs instead of the paper’s 60, and QNLI for 10 instead of 25. RTE ran for the paper’s full 80.
+- RTE is 6.5 points below the paper. The authors started RTE from their best checkpoint on MNLI, a much larger dataset for a similar task. We skipped that step to stay within our compute budget. It’s the most likely cause of the gap, but we didn’t test it.
+- I tested only rank 8 and didn’t reproduce the paper’s rank sweep.

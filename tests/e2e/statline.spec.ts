@@ -44,8 +44,8 @@ test.describe("on a desktop", () => {
     await expect(main(page)).toContainText(
       "from 73% for quarterbacks to 82% for tight ends",
     );
-    await expect(main(page)).toContainText("from 76% to 81%");
-    await expect(main(page)).toContainText("The tradeoff is");
+    await expect(main(page)).toContainText("between 76% and 81%");
+    await expect(main(page)).toContainText("a less decisive answer in return");
     await expect(main(page)).not.toContainText("OAuth proxy");
   });
 
@@ -105,7 +105,9 @@ test.describe("on a desktop", () => {
     await expect(page.locator("[data-stat]", { hasText: "80%" })).toContainText(
       /10th.+90th/,
     );
-    await expect(main(page)).toContainText("6.9% lower than the best baseline");
+    await expect(main(page)).toContainText(
+      "6.9% lower than the best baseline’s",
+    );
     await expect(main(page)).toContainText("from 2022 to 2025");
   });
 
@@ -114,7 +116,7 @@ test.describe("on a desktop", () => {
       page.getByRole("heading", { level: 2, name: "Limitations" }),
     ).toBeVisible();
     await expect(main(page)).toContainText(
-      "No preseason projections for rookies",
+      "Rookies get no preseason projections",
     );
     await expect(main(page)).toContainText("quarterbacks (76% coverage)");
   });

@@ -1,6 +1,6 @@
 ---
 title: Video Game Reviews Analysis
-outcome: What separates negative Steam reviews that still recommend a game from those that don’t, across 371K reviews.
+outcome: An analysis of 371K Steam reviews that compares negative reviews that still recommend a game with those that don’t.
 stack: [Python, spaCy, scikit-learn]
 source: https://github.com/kych23/r6-reviews-sentiment-analysis
 listed: 2

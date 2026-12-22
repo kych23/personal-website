@@ -173,21 +173,22 @@ test.describe("on a desktop", () => {
     const params = page.locator("[data-stat]", { hasText: "294,912" });
     await expect(params).toContainText("294,912");
     await expect(params).toContainText("0.24%");
-    await expect(params).toContainText(/classifier head/i);
+    // 124,647,170 is all of RobertaForSequenceClassification, head included.
+    await expect(params).toContainText("The full fine-tune count includes it.");
     // Not inside the accuracy figure.
     await expect(figure(page).locator("[data-stat]")).toHaveCount(0);
   });
 
   test("the copy follows the fact ledger", async ({ page }) => {
     const text = await page.locator("main").innerText();
-    expect(text).toContain("within 0.1 point of or beat");
+    expect(text).toContain("0.1 point behind it on QNLI");
     expect(text).not.toMatch(/matched or beat/i);
     // The poster on this page names the cause of the RTE gap; so must the text.
     expect(text).toContain("MNLI");
     expect(text).not.toMatch(/unexplained/i);
     // The paper reports a median, and we trained two tasks for fewer epochs.
     expect(text).toContain("median of five seeds");
-    expect(text).toContain("SST-2 trained for 10 epochs instead of");
+    expect(text).toContain("trained SST-2 for 10 epochs instead of");
     expect(text).toContain("QNLI for 10 instead of 25");
   });
 
