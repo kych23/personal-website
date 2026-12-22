@@ -48,7 +48,7 @@ test("the featured cards explain their acronyms", async ({ page }) => {
   const cards = featured(page).locator("article");
   await expect(cards.nth(0)).toContainText("Claude connector (MCP)");
   await expect(cards.nth(1)).toContainText(
-    "LoRA, a way to fine-tune large models cheaply",
+    "LoRA (a cheap way to fine-tune large models)",
   );
 });
 
