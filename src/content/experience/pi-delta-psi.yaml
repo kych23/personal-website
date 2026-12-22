@@ -2,7 +2,8 @@ company: Pi Delta Psi, Cornell
 logo: ../../assets/logos/pdp.webp
 title: Frontend Developer
 start: "2024-03"
-# Fact ledger: dates To check (the archived résumé ends Aug 2025).
+# End date confirmed by Kyle 2026-12-21.
+end: "2025-12"
 location: Ithaca, NY
 problem: The chapter had no central place to share news with members and alumni.
 built: A React and TypeScript site on Vercel, then SEO and performance work.
