@@ -65,6 +65,12 @@ test("only Syllaparse is tagged, as Prototype · Team", async ({ page }) => {
   );
 });
 
+test("Syllaparse lists the stack its repo uses", async ({ page }) => {
+  await expect(other(page, "Syllaparse").locator("[data-stack]")).toHaveText(
+    "Next.js · FastAPI · PostgreSQL · GPT-5 mini",
+  );
+});
+
 test("team projects say so; the solo one doesn't", async ({ page }) => {
   await expect(other(page, "Syllaparse").locator("[data-team]")).toContainText(
     "Team of 2",

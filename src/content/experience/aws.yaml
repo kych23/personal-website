@@ -1,4 +1,5 @@
-# Cleared 2026-12-17: team, role, stack, general description, 70% and 88%.
+# Cleared 2026-12-17: team, role, stack, general description, 70%.
+# 91% recall at a 0% false positive rate: confirmed 2026-12-21.
 # Not public: session counts, latency, store counts.
 company: Amazon Web Services
 logo: ../../assets/logos/aws.webp
@@ -12,8 +13,8 @@ figures:
   - value: 70%
     label: less manual review
     verified: true
-  - value: 88%
-    label: of employee sessions caught with zero false matches
+  - value: 91%
+    label: recall at a 0% false positive rate
     verified: true
 outcome: Fewer unidentified sessions reach manual review, because the store’s own employees are matched automatically.
 stack: [Kotlin, Python, SQS, SNS, S3, DynamoDB]

@@ -46,22 +46,37 @@ test.describe("on a desktop", () => {
     await expect(figures).toHaveCount(2);
     await expect(figures.nth(0)).toHaveText(/70%\s*less manual review/);
     await expect(figures.nth(1)).toHaveText(
-      /88%\s*of employee sessions caught with zero false matches/,
+      /91%\s*recall at a 0% false positive rate/,
     );
     const value = figures.first().locator("[data-figure-value]");
     await expect(value).toHaveCSS("font-family", /Noto Serif Display/);
     await expect(value).toHaveCSS("color", "rgb(44, 92, 56)");
   });
 
-  test("a role whose figures are unverified shows an outcome sentence", async ({
+  for (const [id, figures] of [
+    [
+      "nonlinear",
+      ["70% less manual parsing", "63% fewer document errors", "15+ firms"],
+    ],
+    ["pi-delta-psi", ["200% more views", "$4,000 raised", "85% more traffic"]],
+    [
+      "igem",
+      ["Gold medal", "460 teams competing", "Nominee Best Presentation"],
+    ],
+  ] as const) {
+    test(`the ${id} result shows its confirmed figures`, async ({ page }) => {
+      const entry = role(page, id);
+      await expect(entry.locator("[data-figure]")).toHaveText([...figures]);
+      await expect(entry.locator("[data-outcome]")).toHaveCount(0);
+    });
+  }
+
+  test("a role without published figures shows an outcome sentence", async ({
     page,
   }) => {
-    // None of these roles has a Verified fact-ledger row yet.
-    for (const id of ["cs-4670-ta", "nonlinear", "pi-delta-psi", "igem"]) {
-      const entry = role(page, id);
-      await expect(entry.locator("[data-figure]")).toHaveCount(0);
-      await expect(entry.locator("[data-outcome]")).not.toBeEmpty();
-    }
+    const entry = role(page, "cs-4670-ta");
+    await expect(entry.locator("[data-figure]")).toHaveCount(0);
+    await expect(entry.locator("[data-outcome]")).not.toBeEmpty();
   });
 
   test("dates and location sit in mono to the left of each role", async ({
@@ -163,29 +178,27 @@ for (const [device, viewport] of DEVICES) {
   });
 }
 
-// Fact ledger: figures not yet Verified, and AWS details that were never
-// cleared, must not reach any page.
+// Fact ledger: figures not published, retired AWS wording, and AWS details
+// that were never cleared for page copy must not reach any page.
 const NOT_PUBLIC = [
   "170+",
   "20 person",
-  "63%",
-  "15+ firms",
-  "200%",
-  "$4,000",
-  "85%",
-  "Gold medal",
-  "460 teams",
+  "88%",
   "290,000",
-  "10-minute",
+  "350,000",
+  /\b(3|10)[- ]minute/,
   "450 stores",
 ];
 
 for (const path of PAGES) {
-  test(`${path} publishes no unverified figure`, async ({ page }) => {
+  test(`${path} publishes no withheld or retired figure`, async ({ page }) => {
     await page.goto(path);
     // A figure's value and label are separate blocks; read them as one line.
     const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
-    for (const figure of NOT_PUBLIC) expect(text).not.toContain(figure);
+    for (const figure of NOT_PUBLIC) {
+      if (typeof figure === "string") expect(text).not.toContain(figure);
+      else expect(text).not.toMatch(figure);
+    }
   });
 }
 

@@ -216,6 +216,10 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-18 · Experience · Corrected the CS 4670 TA description and stack · PRD and feedback log
    2026-12-18 · Résumé · Home and site navigation open an embedded résumé with separate download and open actions · DESIGN.md + PRD and feedback log
    2026-12-18 · Recruiter review · Three of four independent Claude Opus sessions completed all seven tasks in Chrome · PRD and feedback log
+   2026-12-21 · Round two P0 / Experience · AWS result is 91% recall at a 0% false positive rate; restored Nonlinear, Pi Delta Psi and iGEM figures · PRD fact ledger and feedback log
+   2026-12-21 · Round two P0 / LoRA · Role credits the entire implementation; removed the repeated presenting line · PRD and feedback log
+   2026-12-21 · Round two P0 / Projects · Corrected the Syllaparse stack; it stays in Other projects · PRD feedback log
+   2026-12-21 · Round two / Résumé · Pointed the site at the renamed PDF · PRD and feedback log
 
 ### Recruiter review · December 18, 2026
 

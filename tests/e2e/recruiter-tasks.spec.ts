@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import { DEVICES, PAGES, tabTo } from "./pages";
 
+// Written out here, not imported, so a wrong path in the site fails the test.
+const RESUME_FILE = "Kyle_Chu_SoftwareEngineer_2027_Resume.pdf";
+
 // PRD Tasks 2 and 3, and Task 7: the same two tasks on a phone and with the
 // keyboard only.
 const resumeLink = (page: Page) =>
@@ -19,7 +22,7 @@ async function expectResumeOpens(page: Page, activate: () => Promise<void>) {
   await expect(page).toHaveURL(/\/resume\/?$/);
   await expect(page.locator('object[type="application/pdf"]')).toHaveAttribute(
     "data",
-    /^\/Kyle_Chu_Resume\.pdf/,
+    new RegExp(`^/${RESUME_FILE}`),
   );
 }
 
@@ -27,7 +30,7 @@ test("the embedded résumé can be opened separately or downloaded", async ({
   page,
 }) => {
   await page.goto("/resume");
-  const pdf = "/Kyle_Chu_Resume.pdf";
+  const pdf = `/${RESUME_FILE}`;
   const open = page.getByRole("link", { name: /Open PDF/ });
   await expect(open).toHaveAttribute("href", pdf);
   await expect(open).toHaveAttribute("target", "_blank");
@@ -38,7 +41,7 @@ test("the embedded résumé can be opened separately or downloaded", async ({
     page.waitForEvent("download"),
     page.getByRole("link", { name: "Download PDF" }).click(),
   ]);
-  expect(file.suggestedFilename()).toBe("Kyle_Chu_Resume.pdf");
+  expect(file.suggestedFilename()).toBe(RESUME_FILE);
   expect(await file.failure()).toBeNull();
 });
 
@@ -72,7 +75,7 @@ for (const [device, viewport] of DEVICES) {
         page.waitForEvent("download"),
         page.keyboard.press("Enter"),
       ]);
-      expect(file.suggestedFilename()).toBe("Kyle_Chu_Resume.pdf");
+      expect(file.suggestedFilename()).toBe(RESUME_FILE);
       expect(await file.failure()).toBeNull();
     });
 

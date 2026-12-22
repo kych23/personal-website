@@ -6,13 +6,16 @@ end: "2025-05"
 location: Ithaca, NY
 problem: Oncurex, the team’s 2024 project for the iGEM Jamboree, needed a website and outreach that made the science approachable.
 built: The Oncurex website, designed in Figma, and an interactive STEM education game in p5.js.
-# Fact ledger: To check (the team's iGEM 2024 results page).
+# Confirmed by Kyle 2026-12-21.
 figures:
-  - value: Gold medal
-    label: iGEM 2024
-    verified: false
+  - value: Gold
+    label: medal
+    verified: true
   - value: "460"
     label: teams competing
-    verified: false
+    verified: true
+  - value: Nominee
+    label: Best Presentation
+    verified: true
 outcome: Gave the team a website and a game that explain Oncurex to people outside biology.
 stack: [Figma, JavaScript, p5.js]

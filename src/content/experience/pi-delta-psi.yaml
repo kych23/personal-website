@@ -6,16 +6,16 @@ start: "2024-03"
 location: Ithaca, NY
 problem: The chapter had no central place to share news with members and alumni.
 built: A React and TypeScript site on Vercel, then SEO and performance work.
-# Fact ledger: To check (baselines for the percentages; amount raised).
+# Confirmed by Kyle 2026-12-21.
 figures:
   - value: 200%
     label: more views
-    verified: false
+    verified: true
   - value: $4,000
     label: raised
-    verified: false
+    verified: true
   - value: 85%
     label: more traffic
-    verified: false
+    verified: true
 outcome: Gave the chapter one place to share news with members and alumni.
 stack: [React, TypeScript, Next.js, Vercel]

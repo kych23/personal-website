@@ -7,8 +7,7 @@ source: https://github.com/kych23/LoRA_Re-implementation
 featured: 2
 caseStudy:
   outcome: A from-scratch PyTorch reimplementation of LoRA that trains 0.24% of RoBERTa-base’s parameters and lands within a point of the paper on SST-2 and QNLI.
-  # Placeholder until Kyle lists his part and his teammates' (issue #9).
-  role: Team project (Cornell CS 4782); I presented the results
+  role: Team project (Cornell CS 4782); I wrote the entire implementation and presented it
   when: Spring 2026
   stack: [PyTorch, Hugging Face Transformers, RoBERTa-base, GLUE]
   poster: ../../assets/photos/projects/lora-poster.jpg
@@ -30,7 +29,7 @@ Fine-tuning every weight of a large language model is expensive: each task needs
 - Injection into the query and value projections of all 12 RoBERTa-base attention blocks, with every base weight frozen and only the adapters and classifier head trained.
 - A matching full fine-tuning baseline, and an experiment runner that logs validation accuracy, trainable parameters, time per epoch and peak GPU memory for every run, with fixed seeds.
 - Sanity checks that confirm the adapters start as a no-op and that only the intended weights receive gradients.
-- Plots for accuracy, parameter counts, memory and training curves; I presented the results.
+- Plots for accuracy, parameter counts, memory and training curves.
 
 ## Decision and tradeoff
 

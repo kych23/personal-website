@@ -15,6 +15,12 @@ test.describe("on a desktop", () => {
     await page.goto(URL);
   });
 
+  test("the role line is the only place that says who presented", async ({
+    page,
+  }) => {
+    await expect(page.locator(".case-study")).not.toContainText("presented");
+  });
+
   test("title, outcome and a mono facts row open the page", async ({
     page,
   }) => {
@@ -32,6 +38,9 @@ test.describe("on a desktop", () => {
       "Stack",
       "Links",
     ]);
+    await expect(facts.locator("dd").first()).toHaveText(
+      "Team project (Cornell CS 4782); I wrote the entire implementation and presented it",
+    );
     await expect(facts.locator("dt").first()).toHaveCSS(
       "font-family",
       /JetBrains Mono/,

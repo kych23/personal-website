@@ -22,7 +22,7 @@ Success is the seven recruiter tasks in `docs/v2-redesign-PRD.md` (Audience and 
 | 1. First screen for 10 seconds: what job, and when could they start?                  | Names backend or applied AI and a 2027 start                         | Self-check       |
 | 2. Get a one-page summary to attach to an email                                       | Opens or downloads the PDF in under 10 seconds, from any page        | Playwright in CI |
 | 3. How would you reach them for a phone screen?                                       | Finds the email or LinkedIn link in under 10 seconds                 | Playwright in CI |
-| 4. What did they work on at Amazon? One result                                        | Describes the work and names 70% or 88% without opening a reflection | Self-check       |
+| 4. What did they work on at Amazon? One result                                        | Describes the work and names 70% or 91% without opening a reflection | Self-check       |
 | 5. ML project checked against published research: how much of the model did it train? | Says 0.24% (adapter parameters), or about 295,000 of 125 million     | Self-check       |
 | 6. One thing they do for fun                                                          | Names a hobby within 30 seconds                                      | Self-check       |
 | 7. Tasks 2 and 3 on a phone, then keyboard only                                       | Same pass bars                                                       | Playwright in CI |
@@ -45,9 +45,9 @@ The Playwright tests run at 1366 px and 390 px widths and with the keyboard only
 - Pages: Home, Experience, Projects (with case studies for Statline and LoRA), About (map, gallery, hobby cards), Contact. The résumé and contact links appear on every page.
 - Stack: Astro with Tailwind v4; React islands only for interactive About widgets. Deployed on Vercel. v2.0 launches Feb 1, 2027.
 - Every published fact must be marked Verified in the PRD's fact ledger.
-- Employer-internal details stay private: no diagrams of employer systems; AWS is limited to the team, role, stack, general description, 70% and 88% figures.
+- Employer-internal details stay private: no diagrams of employer systems; AWS is limited to the team, role, stack, general description, 70% and 91% figures.
 - Not in v2.0: blog, Syllaparse case study, reflections and videos (added when ready).
-- Undecided: custom domain name; the exact AWS 88% metric wording (pending Kyle's confirmation); Nonlinear, Pi Delta Psi and GPA figures (pending verification).
+- Undecided: the Pi Delta Psi end date and the published GPA.
 
 ## Brand Commitments
 
@@ -60,7 +60,7 @@ The Playwright tests run at 1366 px and 390 px widths and with the keyboard only
 
 - Statline backtest (kych23/statline, rerun 2026-12-17): 2.56 vs 2.75 average error (6.9% lower than the best baseline), 80% interval coverage, 2022–2025 held-out seasons.
 - LoRA reimplementation (kych23/LoRA_Re-implementation): SST-2, QNLI and RTE vs the paper's Table 2; 294,912 adapter parameters (0.24%).
-- AWS Just Walk Out internship (summer 2026): 70% less manual review; 88% figure cleared, wording being finalized.
+- AWS Just Walk Out internship (summer 2026): 70% less manual review; 91% recall at a 0% false positive rate.
 - Photos and video: web copies in `src/assets/photos/` (headshots, places, hobbies, LoRA poster) and `public/videos/` (Slope Day and golf clips with posters), made by `npm run media` from the gitignored `media-originals/` folder.
 - Do not fabricate: usage numbers, testimonials, Syllaparse accuracy, or any figure not in the PRD's fact ledger.
 
