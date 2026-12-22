@@ -41,6 +41,8 @@ import Stat from "@/components/case-study/Stat.astro";
 
 {/* Numbers: the walk-forward backtest in the kych23/statline README, rerun 2026-12-17. */}
 
+{/* Coverage before calibration: the same backtest without the offsets, run 2026-12-21. */}
+
 ## Problem
 
 Most fantasy projections give one number per player, which hides how uncertain that number is. A start-or-sit call between a steady receiver and a boom-or-bust one needs the range, not just the middle. I wanted projections that show a floor and a ceiling, and I wanted them where I already ask questions: in Claude.
@@ -55,9 +57,11 @@ Most fantasy projections give one number per player, which hides how uncertain t
 
 ## Decision and tradeoff
 
-The league tools need a Yahoo sign-in, and the simplest design would hand Yahoo’s tokens to Claude. Instead, Statline is an OAuth proxy between them: Claude signs in through Statline and receives Statline’s own token, while the Yahoo tokens never leave the server. They are stored encrypted in Firestore and refreshed there, requests are checked against them, and one `delete_my_data` call revokes Statline’s whole token chain at once.
+One projected number would have been simpler to build and to read. I chose a range instead, with a rule it has to meet: about 80% of real outcomes should land inside it.
 
-The tradeoff is that Statline takes on token storage, refresh and key management: rotating the encryption key signs everyone out, and because Statline’s own refresh tokens are single-use, a client that replays an old one has to sign in again. In exchange, the trust boundary is clean: Claude never holds a user’s Yahoo credentials.
+Training a model for each percentile doesn’t guarantee that, so Statline calibrates the ranges. It holds out the two most recent training seasons, measures how far real scores fell outside the range at each position, and moves the range’s edges to match. In the backtest, coverage was already close to 80% on average, but it ran from 73% for quarterbacks to 82% for tight ends. After calibration, it ran from 76% to 81%.
+
+The tradeoff is a less decisive answer. The average range is about 8 points per game wide, so two similar players’ ranges often overlap and a close call stays close. Calibration also assumes a season will look like the two before it, which doesn’t always hold.
 
 ## Result
 
@@ -69,7 +73,8 @@ Each test season from 2022 to 2025 was predicted by a model trained only on earl
   {...frontmatter.chart}
 />
 
-Average error in PPR points per game (lower is better):
+<details>
+<summary>Results table</summary>
 
 <div id="fig-1-data" class="table-scroll">
 
@@ -82,6 +87,8 @@ Average error in PPR points per game (lower is better):
 
 </div>
 
+</details>
+
 <Stat
   value="80%"
   label="of outcomes landed between Statline’s 10th and 90th percentile, the target it was calibrated for"
@@ -90,7 +97,7 @@ Average error in PPR points per game (lower is better):
 
 Statline’s error is 6.9% lower than the best baseline. A test scrambles every future game and checks that no input changes, which guards against leaking the future into the model.
 
-### Limitations
+## Limitations
 
 - No preseason projections for rookies, who have no prior season to learn from.
 - Ranges are less reliable for quarterbacks (76% coverage) and varied by season (74% in 2024).

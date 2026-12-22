@@ -32,17 +32,38 @@ test.describe("on a desktop", () => {
     expect(text.indexOf("PPR")).toBe(text.indexOf(definition));
   });
 
-  test("the decision is the OAuth token boundary", async ({ page }) => {
+  test("the decision is calibrated ranges", async ({ page }) => {
     await expect(
       page.getByRole("heading", { level: 2, name: "Decision and tradeoff" }),
     ).toBeVisible();
-    await expect(main(page)).toContainText("Statline is an OAuth proxy");
     await expect(main(page)).toContainText(
-      "the Yahoo tokens never leave the server",
+      "about 80% of real outcomes should land inside it",
     );
+    // Coverage by position, before and after calibration: a rerun of the
+    // kych23/statline backtest on 2026-12-21.
     await expect(main(page)).toContainText(
-      "Statline takes on token storage, refresh and key management",
+      "from 73% for quarterbacks to 82% for tight ends",
     );
+    await expect(main(page)).toContainText("from 76% to 81%");
+    await expect(main(page)).toContainText("The tradeoff is");
+    await expect(main(page)).not.toContainText("OAuth proxy");
+  });
+
+  test("the results table stays closed until its text version is opened", async ({
+    page,
+  }) => {
+    const table = page.locator("#fig-1-data table");
+    await expect(table).toBeHidden();
+    await figure(page)
+      .getByRole("link", { name: /text version/i })
+      .click();
+    await expect(table).toBeVisible();
+    await expect(table).toBeInViewport();
+  });
+
+  test("the results table also opens from its own label", async ({ page }) => {
+    await page.getByText("Results table", { exact: true }).click();
+    await expect(page.locator("#fig-1-data table")).toBeVisible();
   });
 
   test("FIG. 1 plots each method's error, Statline lowest and in forest", async ({
@@ -90,7 +111,7 @@ test.describe("on a desktop", () => {
 
   test("the README's limitations are shown", async ({ page }) => {
     await expect(
-      page.getByRole("heading", { level: 3, name: "Limitations" }),
+      page.getByRole("heading", { level: 2, name: "Limitations" }),
     ).toBeVisible();
     await expect(main(page)).toContainText(
       "No preseason projections for rookies",

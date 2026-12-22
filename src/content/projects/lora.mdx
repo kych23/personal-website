@@ -78,7 +78,7 @@ Validation accuracy (%), LoRA at rank 8 vs the paper’s LoRA:
 
 LoRA also used about a third less peak GPU memory (4.2 GB vs 6.6 GB on SST-2). On all three tasks my LoRA came within 0.1 point of or beat my own full fine-tune, which supports the paper’s core claim even where the absolute numbers fall short.
 
-### Limitations
+## Limitations
 
 - One seed per run; the paper reports the median of five seeds, so small gaps may be noise.
 - SST-2 trained for 10 epochs instead of the paper’s 60, and QNLI for 10 instead of 25, to cut training time. RTE ran the paper’s full 80.

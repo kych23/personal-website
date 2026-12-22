@@ -2,7 +2,13 @@ import { test, expect, type Page } from "@playwright/test";
 import { DESKTOP, DEVICES, PHONE } from "./pages";
 
 const URL = "/projects/lora";
-const SECTIONS = ["Problem", "What I built", "Decision and tradeoff", "Result"];
+const SECTIONS = [
+  "Problem",
+  "What I built",
+  "Decision and tradeoff",
+  "Result",
+  "Limitations",
+];
 const FOREST = "rgb(44, 92, 56)";
 
 const contents = (page: Page) =>
