@@ -16,12 +16,15 @@ interface Props {
   description?: string;
   /** A site path to this page's Open Graph image, e.g. /og/lora.png. */
   image?: string;
+  /** False stops Chrome offering to translate the page. */
+  offerTranslation?: boolean;
 }
 
 const {
   title = "Kyle Chu · Backend and Applied AI",
   description = "Kyle Chu is a Cornell computer science student looking for new-grad backend and applied AI roles. Projects, experience and résumé.",
   image,
+  offerTranslation = true,
 } = Astro.props;
 
 if (!Astro.site)
@@ -67,6 +70,7 @@ const personSchema = {
     </script>
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    {!offerTranslation && <meta name="google" content="notranslate" />}
     <meta name="generator" content={Astro.generator} />
     <meta
       name="google-site-verification"

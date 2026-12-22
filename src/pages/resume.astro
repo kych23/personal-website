@@ -2,11 +2,14 @@
 import Layout from "@/layouts/Layout.astro";
 import ExternalLink from "@/components/ExternalLink.astro";
 import { RESUME_PDF } from "@/lib/site";
+
+// With so little text here, the accents in “Résumé” make Chrome guess French.
 ---
 
 <Layout
   title="Résumé · Kyle Chu"
   description="View or download Kyle Chu’s one-page software engineering résumé."
+  offerTranslation={false}
 >
   <div class="flex flex-wrap items-center justify-between gap-6">
     <h1 class="text-headline font-serif">Résumé</h1>

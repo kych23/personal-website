@@ -189,3 +189,15 @@ test.describe("clicking a control leaves no text caret or selection", () => {
     await expect(paragraph).not.toHaveCSS("caret-color", "rgba(0, 0, 0, 0)");
   });
 });
+
+test("only the résumé page turns off Chrome's translate prompt", async ({
+  page,
+}) => {
+  const optOut = page.locator(
+    'head meta[name="google"][content="notranslate"]',
+  );
+  await page.goto("/resume");
+  await expect(optOut).toHaveCount(1);
+  await page.goto("/experience");
+  await expect(optOut).toHaveCount(0);
+});
