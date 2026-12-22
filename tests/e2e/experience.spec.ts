@@ -46,7 +46,7 @@ test.describe("on a desktop", () => {
     await expect(figures).toHaveCount(2);
     await expect(figures.nth(0)).toHaveText(/70%\s*less manual review/);
     await expect(figures.nth(1)).toHaveText(
-      /91%\s*of employee sessions recognized, with no false matches/,
+      /91%\s*of employee sessions recognized with no false matches/,
     );
     const value = figures.first().locator("[data-figure-value]");
     await expect(value).toHaveCSS("font-family", /Noto Serif Display/);

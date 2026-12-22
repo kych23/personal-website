@@ -14,7 +14,7 @@ figures:
     label: less manual review
     verified: true
   - value: 91%
-    label: of employee sessions recognized, with no false matches
+    label: of employee sessions recognized with no false matches
     verified: true
 outcome: Fewer unidentified sessions reach manual review, because the store’s own employees are matched automatically.
 stack: [Kotlin, Python, SQS, SNS, S3, DynamoDB]
