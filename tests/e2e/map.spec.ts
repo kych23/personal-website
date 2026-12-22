@@ -110,6 +110,29 @@ test.describe("on a desktop", () => {
     await expect(toronto).toBeFocused();
   });
 
+  test("tabbing out of a popover closes it and goes on to the next pin", async ({
+    page,
+  }) => {
+    await pin(page, "Seattle").focus();
+    await page.keyboard.press("Enter");
+    const last = popover(page).getByRole("button", { name: "Next item" });
+    await tabTo(page, last);
+    await page.keyboard.press("Tab");
+    await expect(pin(page, "San Francisco")).toBeFocused();
+    await expect(popover(page)).toHaveCount(0);
+  });
+
+  test("clicking another pin moves the popover and focus to it", async ({
+    page,
+  }) => {
+    await pin(page, "Seattle").click();
+    await expect(popover(page)).toHaveAccessibleName("Seattle, WA");
+    await pin(page, "San Francisco").click();
+    await expect(popover(page)).toHaveCount(1);
+    await expect(popover(page)).toHaveAccessibleName("San Francisco, CA");
+    await expect(popover(page).locator(":focus")).toHaveCount(1);
+  });
+
   test("the popover sits beside the pin and flips near the map edge", async ({
     page,
   }) => {

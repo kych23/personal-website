@@ -84,12 +84,11 @@ export default function PlacesMap({ places, children }: Props) {
   // The pin the open popover hangs from.
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
   const phone = usePhone();
-  const open = places.find((place) => place.id === openId) ?? null;
 
   useEffect(() => setReady(true), []);
 
   const { refs, floatingStyles, context } = useFloating({
-    open: open !== null,
+    open: openId !== null,
     onOpenChange: (next) => {
       if (!next) setOpenId(null);
     },
@@ -193,33 +192,33 @@ export default function PlacesMap({ places, children }: Props) {
                 <span className="text-muted text-meta block">{place.line}</span>
               </span>
             )}
+            {/* Beside its own pin, so Tab leaves the popover for the next pin. */}
+            {selected && (
+              <FloatingPortal>
+                <FloatingFocusManager context={context} modal={phone}>
+                  <div
+                    ref={refs.setFloating}
+                    style={phone ? undefined : floatingStyles}
+                    {...getFloatingProps()}
+                    aria-labelledby={`${place.id}-title`}
+                    className={`bg-page border-line z-30 border transition-[opacity,translate] duration-150 motion-reduce:duration-0 starting:translate-y-1 starting:opacity-0 ${
+                      phone
+                        ? "rounded-t-card fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto p-5"
+                        : "rounded-card w-80 p-4"
+                    }`}
+                  >
+                    <Popover
+                      key={place.id}
+                      place={place}
+                      onClose={() => setOpenId(null)}
+                    />
+                  </div>
+                </FloatingFocusManager>
+              </FloatingPortal>
+            )}
           </div>
         );
       })}
-
-      {open && (
-        <FloatingPortal>
-          <FloatingFocusManager context={context} modal={phone}>
-            <div
-              ref={refs.setFloating}
-              style={phone ? undefined : floatingStyles}
-              {...getFloatingProps()}
-              aria-labelledby={`${open.id}-title`}
-              className={`bg-page border-line z-30 border transition-[opacity,translate] duration-150 motion-reduce:duration-0 starting:translate-y-1 starting:opacity-0 ${
-                phone
-                  ? "rounded-t-card fixed inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto p-5"
-                  : "rounded-card w-80 p-4"
-              }`}
-            >
-              <Popover
-                key={open.id}
-                place={open}
-                onClose={() => setOpenId(null)}
-              />
-            </div>
-          </FloatingFocusManager>
-        </FloatingPortal>
-      )}
     </div>
   );
 }

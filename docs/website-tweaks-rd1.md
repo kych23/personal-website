@@ -241,6 +241,7 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Round two P2 #13 / Home · Headshot compressed less, so it is crisp on 2× screens · PRD feedback log
    2026-12-21 · Round two P2 #16 / Statline and LoRA · Previous and Next appear once, as the label above the title · PRD layout spec and feedback log
    2026-12-21 · Round two P2 #17 / About · Map cropped tighter, with more room above Seattle · PRD About spec and feedback log
+   2026-12-21 · Round two checks / About and Résumé · Tab leaves a map popover for the next pin; Lighthouse CI covers /resume · No design change
 
 ### Recruiter review · December 18, 2026
 
