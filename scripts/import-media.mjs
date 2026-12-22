@@ -33,7 +33,8 @@ const PHOTOS_OUT = join(ROOT, "src/assets/photos");
 const VIDEOS_OUT = join(ROOT, "public/videos");
 const PUBLIC = join(ROOT, "public");
 
-/** `from` is under media-originals/, `to` under src/assets/photos/. */
+/** `from` is under media-originals/, `to` under src/assets/photos/. `crop`
+ *  keeps part of the upright photo, as fractions of its width and height. */
 const PHOTOS = [
   // Home hero and About intro
   { from: "headshots/headshot1.png", to: "headshots/headshot.jpg" },
@@ -98,6 +99,7 @@ const PHOTOS = [
   {
     from: "miscellaneous/lora_presentation.jpg",
     to: "projects/lora-poster.jpg",
+    crop: { left: 0.165, top: 0.255, width: 0.648, height: 0.63 },
   },
 ];
 
@@ -137,13 +139,25 @@ function requireFfmpeg() {
   }
 }
 
-async function importPhoto({ from, to }) {
+/** The crop's pixel box in the upright photo. */
+async function cropBox(image, crop) {
+  const { autoOrient } = await image.metadata();
+  return {
+    left: Math.round(crop.left * autoOrient.width),
+    top: Math.round(crop.top * autoOrient.height),
+    width: Math.round(crop.width * autoOrient.width),
+    height: Math.round(crop.height * autoOrient.height),
+  };
+}
+
+async function importPhoto({ from, to, crop }) {
   const out = join(PHOTOS_OUT, to);
   mkdirSync(dirname(out), { recursive: true });
   // sharp drops all metadata unless asked to keep it; rotate() first applies
   // the EXIF orientation so the photo stays upright without it.
-  await sharp(original(from))
-    .rotate()
+  const image = sharp(original(from)).rotate();
+  if (crop) image.extract(await cropBox(image, crop));
+  await image
     .resize(PHOTO_LONG_EDGE, PHOTO_LONG_EDGE, {
       fit: "inside",
       withoutEnlargement: true,

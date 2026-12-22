@@ -164,6 +164,9 @@ test.describe("on a desktop", () => {
     const text = await page.locator("main").innerText();
     expect(text).toContain("within 0.1 point of or beat");
     expect(text).not.toMatch(/matched or beat/i);
+    // The poster on this page names the cause of the RTE gap; so must the text.
+    expect(text).toContain("MNLI");
+    expect(text).not.toMatch(/unexplained/i);
   });
 
   test("previous and next follow the Projects order", async ({
@@ -261,7 +264,11 @@ for (const [device, viewport] of DEVICES) {
     const box = (await image.boundingBox())!;
     const column = (await page.locator("[data-reading]").boundingBox())!;
     expect(Math.abs(box.width - column.width)).toBeLessThanOrEqual(1);
-    expect(box.width / box.height).toBeCloseTo(4 / 3, 1);
+    // Cropped to the poster, and not stretched.
+    const natural = await image.evaluate(
+      (img: HTMLImageElement) => img.naturalWidth / img.naturalHeight,
+    );
+    expect(box.width / box.height).toBeCloseTo(natural, 1);
     await expect(poster.locator("figcaption")).not.toBeEmpty();
   });
 }

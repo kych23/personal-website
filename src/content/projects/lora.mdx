@@ -12,7 +12,7 @@ caseStudy:
   stack: [PyTorch, Hugging Face Transformers, RoBERTa-base, GLUE]
   poster:
     src: ../../assets/photos/projects/lora-poster.jpg
-    alt: "The printed project poster on a display board. Its columns cover background, methodology, training changes, a results table with memory and training-time charts, and conclusions."
+    alt: "The printed project poster. Its columns cover background, methodology, training changes, a results table with memory and training-time charts, and conclusions."
     caption: The project poster for Cornell CS 4782.
   description: A from-scratch PyTorch reimplementation of LoRA.
 ---
@@ -78,5 +78,5 @@ LoRA also used about a third less peak GPU memory (4.2 GB vs 6.6 GB on SST-2). O
 ### Limitations
 
 - One seed per run; the paper reports means over several seeds, so small gaps may be noise.
-- RTE is 6.5 points below the paper. RTE is a small dataset that is sensitive to training budget and hyperparameters, and we did not run the paper’s full setup; the gap is unexplained.
+- RTE is 6.5 points below the paper. The paper started RTE from its best checkpoint on MNLI, a much larger dataset for a similar task; we started from scratch to stay within our compute budget. That is the most likely cause of the gap, but we did not test it.
 - Only rank 8 was tested; the paper’s rank sweep was not reproduced.
