@@ -63,6 +63,7 @@ test.describe("on a desktop", () => {
       "igem",
       ["Gold medal", "460 teams competing", "Nominee for Best Presentation"],
     ],
+    ["cs-4670-ta", ["170+ students", "20-person course staff"]],
   ] as const) {
     test(`the ${id} result shows its confirmed figures`, async ({ page }) => {
       const entry = role(page, id);
@@ -73,14 +74,6 @@ test.describe("on a desktop", () => {
 
   test("the iGEM entry names the Grand Jamboree", async ({ page }) => {
     await expect(role(page, "igem")).toContainText("iGEM Grand Jamboree");
-  });
-
-  test("a role without published figures shows an outcome sentence", async ({
-    page,
-  }) => {
-    const entry = role(page, "cs-4670-ta");
-    await expect(entry.locator("[data-figure]")).toHaveCount(0);
-    await expect(entry.locator("[data-outcome]")).not.toBeEmpty();
   });
 
   test("dates and location sit in mono to the left of each role", async ({
@@ -128,7 +121,7 @@ test.describe("on a desktop", () => {
       "Foundations",
       "Data and design",
     ]);
-    await expect(groups.locator("li")).toHaveCount(16);
+    await expect(groups.locator("li")).toHaveCount(17);
     await expect(groups.locator("[data-course-group-label]").first()).toHaveCSS(
       "font-family",
       /JetBrains Mono/,
@@ -185,8 +178,6 @@ for (const [device, viewport] of DEVICES) {
 // Fact ledger: figures not published, retired AWS wording, and AWS details
 // that were never cleared for page copy must not reach any page.
 const NOT_PUBLIC = [
-  "170+",
-  "20 person",
   "88%",
   "290,000",
   "350,000",
@@ -245,7 +236,7 @@ for (const [device, viewport] of DEVICES) {
       page,
     }) => {
       const triggers = page.locator("[data-course]");
-      await expect(triggers).toHaveCount(16);
+      await expect(triggers).toHaveCount(17);
       for (const button of await triggers.all()) {
         await button.press("Enter");
         const dialog = page.getByRole("dialog");
@@ -261,6 +252,14 @@ for (const [device, viewport] of DEVICES) {
         await page.keyboard.press("Escape");
         await expect(button).toBeFocused();
       }
+    });
+
+    test("Database Systems opens its course details", async ({ page }) => {
+      await page.getByRole("button", { name: "Database Systems" }).click();
+      const dialog = page.getByRole("dialog", {
+        name: "CS 4320 Introduction to Database Systems",
+      });
+      await expect(dialog).toContainText("transaction management");
     });
 
     test("course details close by button and backdrop", async ({ page }) => {

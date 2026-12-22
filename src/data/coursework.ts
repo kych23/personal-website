@@ -31,6 +31,13 @@ export const coursework: { group: string; courses: Course[] }[] = [
           "This course introduces the basic architectural and design principles of computer networking including the design of communication protocols, congestion control, routing and switching, Internet, data center networks and wireless networks.",
       },
       {
+        label: "Database Systems",
+        number: "CS 4320",
+        title: "Introduction to Database Systems",
+        description:
+          "Introduction to modern database and data storage systems. Concepts covered include data models, query languages, database designs, storage structures, access methods, query processing and optimization, transaction management, and recovery in both relational and nonrelational data storage systems.",
+      },
+      {
         label: "Distributed Computing Principles",
         number: "CS 5414",
         title: "Distributed Computing Principles",
