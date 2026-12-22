@@ -77,6 +77,7 @@ LoRA also used about a third less peak GPU memory (4.2 GB vs 6.6 GB on SST-2). O
 
 ### Limitations
 
-- One seed per run; the paper reports means over several seeds, so small gaps may be noise.
+- One seed per run; the paper reports the median of five seeds, so small gaps may be noise.
+- SST-2 trained for 10 epochs instead of the paper’s 60, and QNLI for 10 instead of 25, to cut training time. RTE ran the paper’s full 80.
 - RTE is 6.5 points below the paper. The paper started RTE from its best checkpoint on MNLI, a much larger dataset for a similar task; we started from scratch to stay within our compute budget. That is the most likely cause of the gap, but we did not test it.
 - Only rank 8 was tested; the paper’s rank sweep was not reproduced.

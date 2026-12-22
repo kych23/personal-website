@@ -226,6 +226,7 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Round two P1 #8 / Contact and About · Cut the invitation and the directions · PRD and feedback log
    2026-12-21 · Round two P1 #6 / Résumé · CS 4670 stack and domain now match the site · PRD feedback log
    2026-12-21 · Round two / LoRA · Cropped the poster photo and explained the RTE gap (no MNLI warm start) · PRD and feedback log
+   2026-12-21 · Round two / LoRA · Moved the poster to the end; corrected the seeds line and added the shorter training · DESIGN.md + PRD and feedback log
 
 ### Recruiter review · December 18, 2026
 

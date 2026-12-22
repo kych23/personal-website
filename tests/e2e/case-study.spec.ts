@@ -167,6 +167,10 @@ test.describe("on a desktop", () => {
     // The poster on this page names the cause of the RTE gap; so must the text.
     expect(text).toContain("MNLI");
     expect(text).not.toMatch(/unexplained/i);
+    // The paper reports a median, and we trained two tasks for fewer epochs.
+    expect(text).toContain("median of five seeds");
+    expect(text).toContain("SST-2 trained for 10 epochs instead of");
+    expect(text).toContain("QNLI for 10 instead of 25");
   });
 
   test("previous and next follow the Projects order", async ({
@@ -250,7 +254,7 @@ test.describe("on a phone", () => {
 });
 
 for (const [device, viewport] of DEVICES) {
-  test(`the project poster is shown on the page (${device})`, async ({
+  test(`the project poster closes the breakdown (${device})`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -270,6 +274,9 @@ for (const [device, viewport] of DEVICES) {
     );
     expect(box.width / box.height).toBeCloseTo(natural, 1);
     await expect(poster.locator("figcaption")).not.toBeEmpty();
+    // It follows the whole write-up.
+    const writeUp = (await page.locator(".case-study").boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(writeUp.y + writeUp.height);
   });
 }
 

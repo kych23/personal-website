@@ -281,7 +281,7 @@ A 1 px border, 8 px corners and no shadow, on the page background. Featured arti
 
 ### Project poster
 
-A breakdown can show one poster photo under its facts row, at the full width of the reading column, with 8 px corners and a muted meta-size caption 12 px below.
+A breakdown can show one poster photo after the write-up, above the previous and next links, at the full width of the reading column, with 8 px corners and a muted meta-size caption 12 px below.
 
 ### Project navigation
 
