@@ -372,8 +372,8 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one primary action per view (View work).",
-      "html": "<button class=\"ds-btn-primary\">View work</button>",
+      "description": "The one primary action per view (View Projects).",
+      "html": "<button class=\"ds-btn-primary\">View Projects</button>",
       "css": ".ds-btn-primary{background:#2C5C38;color:#FFFFFF;font:500 14px/1.4 'IBM Plex Sans', system-ui, sans-serif;padding:9px 16px;border:1px solid #2C5C38;border-radius:6px;cursor:pointer;transition:background-color 150ms ease,transform 100ms ease}.ds-btn-primary:hover{background:#234B2E;border-color:#234B2E}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #2C5C38;outline-offset:2px}"
     },
     {

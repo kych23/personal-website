@@ -2,7 +2,8 @@
 import { Picture } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
-import { RESUME_PATH } from "@/lib/site";
+import ExternalLink from "@/components/ExternalLink.astro";
+import { CONTACT_LINKS, RESUME_PATH } from "@/lib/site";
 import { getFeaturedProjects } from "@/lib/projects";
 import { formatDates, getExperience } from "@/lib/experience";
 import headshot from "@/assets/photos/headshots/headshot.jpg";
@@ -24,6 +25,8 @@ let position = 0;
 
 // Updated by hand each semester; the date shows when it goes stale.
 const nowStamp = "DEC 2026";
+
+const profiles = CONTACT_LINKS.filter(({ external }) => external);
 
 // A short preview of the newest roles; the Experience page carries the rest.
 const experiencePreview = (await getExperience()).slice(0, 3);
@@ -93,8 +96,15 @@ const featured = await getFeaturedProjects();
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <a href="/projects" class="btn btn-primary">View work</a>
+        <a href="/projects" class="btn btn-primary">View Projects</a>
         <a href={RESUME_PATH} class="btn btn-secondary">Résumé</a>
+        {
+          profiles.map(({ label, href }) => (
+            <ExternalLink class="btn btn-secondary" href={href}>
+              {label}
+            </ExternalLink>
+          ))
+        }
       </div>
     </div>
   </section>
