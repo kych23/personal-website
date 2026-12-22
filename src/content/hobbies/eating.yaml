@@ -1,0 +1,10 @@
+name: Eating
+line: Always hunting for the next great meal
+icon: fork-knife
+order: 6
+paragraph: Korean, Japanese and Thai are my favorite cuisines, and the cheese-topped kalbijjim at Daeho is my favorite dish anywhere. Add me on Beli at @kych2204.
+photos:
+  - src: ../../assets/photos/hobbies/food/daeho-kalbijjim.jpg
+    alt: A sizzling platter of braised short ribs covered in torched melted cheese, with a bowl of purple rice behind it.
+  - src: ../../assets/photos/hobbies/food/sashimi.jpg
+    alt: A sashimi platter of salmon, tuna, octopus and shrimp, garnished with orchids.

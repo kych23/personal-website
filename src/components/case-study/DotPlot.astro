@@ -1,0 +1,41 @@
+---
+// FIG. N: a dot plot for small gaps. One row per item: the baseline as an
+// open gray ring, the result as a filled forest dot, values labeled beside
+// their marks and each gap in a column at the right. No legend: the series
+// are named on the plot. Its text version is the element with id
+// `fig-N-data`, a table placed by the page.
+import DotPlotSvg, { type Row } from "./DotPlotSvg.astro";
+
+interface Props {
+  number: number;
+  caption: string;
+  axisLabel: string;
+  domain: [number, number];
+  ticks: number[];
+  baselineName: string;
+  resultName: string;
+  rows: Row[];
+}
+
+const { number, caption, ...plot } = Astro.props;
+const captionId = `fig-${number}-caption`;
+---
+
+<figure class="my-10">
+  <div class="hidden sm:block">
+    <DotPlotSvg {...plot} width={600} describedBy={captionId} />
+  </div>
+  <div class="sm:hidden">
+    <DotPlotSvg
+      {...plot}
+      ticks={plot.ticks.filter((_, i) => i % 2 === 0)}
+      width={340}
+      describedBy={captionId}
+    />
+  </div>
+  <figcaption id={captionId} class="text-meta text-muted mt-3">
+    <span class="text-ink font-mono">FIG. {number}</span>
+    {caption}
+    <a href={`#fig-${number}-data`} class="link">Text version</a>
+  </figcaption>
+</figure>

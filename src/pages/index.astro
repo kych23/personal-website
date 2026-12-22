@@ -1,22 +1,130 @@
 ---
+import { Picture } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
-import GlassHeader from "@/components/GlassHeader";
-import HeroSection from "@/components/HeroSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import SkillsSection from "@/components/SkillsSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import EducationSection from "@/components/EducationSection";
-import Footer from "@/components/Footer";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { RESUME_PATH } from "@/lib/site";
+import { getFeaturedProjects } from "@/lib/projects";
+import { formatDates, getExperience } from "@/lib/experience";
+import headshot from "@/assets/photos/headshots/headshot.jpg";
+import "@fontsource/noto-serif-display/latin-700.css";
+import "@fontsource/noto-serif-display/latin-500-italic.css";
+
+const statement = [
+  { text: "I’m" },
+  { text: "Kyle Chu,", style: "whitespace-nowrap font-bold" },
+  {
+    text: "a computer science student at Cornell interested in building reliable",
+  },
+  { text: "backend systems", style: "text-accent italic" },
+  { text: "and" },
+  { text: "AI products/platforms.", style: "text-accent italic" },
+];
+const sentence = statement.map(({ text }) => text).join(" ");
+let position = 0;
+
+// Updated by hand each semester; the date shows when it goes stale.
+const nowStamp = "DEC 2026";
+
+// A short preview of the newest roles; the Experience page carries the rest.
+const experiencePreview = (await getExperience()).slice(0, 3);
+const featured = await getFeaturedProjects();
 ---
 
 <Layout>
-  <GlassHeader client:load />
-  <main class="min-h-screen pt-16">
-    <HeroSection client:load />
-    <EducationSection client:visible />
-    <ExperienceSection client:visible />
-    <SkillsSection client:visible />
-    <ProjectsSection client:visible />
-  </main>
-  <Footer client:load />
+  <section
+    data-hero
+    class="-mt-8 flex flex-col gap-6 md:mt-0 md:flex-row md:items-start md:gap-10"
+  >
+    <div class="rounded-card size-32 shrink-0 overflow-hidden md:size-48">
+      <Picture
+        src={headshot}
+        alt="Kyle Chu, smiling, in a navy blazer and white shirt"
+        width={192}
+        height={192}
+        layout="fixed"
+        sizes="(min-width: 768px) 192px, 128px"
+        fit="cover"
+        position="top"
+        formats={["avif", "webp"]}
+        quality="high"
+        loading="eager"
+        fetchpriority="high"
+        class="size-full object-cover"
+      />
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-6 md:flex-1 md:gap-8">
+      <h1
+        aria-label={sentence}
+        class="text-section font-serif leading-[1.35] text-balance"
+      >
+        {
+          statement.map(({ text, style }) => (
+            <span aria-hidden="true" class={style}>
+              {text.split(" ").map((word) => (
+                <>
+                  <span
+                    data-word
+                    class="blur-word"
+                    style={{ "--i": position++ }}
+                  >
+                    {word}
+                  </span>{" "}
+                </>
+              ))}
+            </span>
+          ))
+        }
+      </h1>
+
+      <div
+        data-now
+        class="rounded-card border-accent/20 bg-accent/5 flex flex-col gap-1 border px-5 py-4"
+      >
+        <p class="text-tag text-accent flex items-center gap-2 font-mono">
+          <span aria-hidden="true" class="bg-accent size-2 rounded-full"></span>
+          NOW · {nowStamp}
+        </p>
+        <p>
+          Graduating from Cornell in May 2027 and looking for <span
+            class="whitespace-nowrap">new-grad</span
+          > roles in backend engineering and applied AI.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a href="/projects" class="btn btn-primary">View work</a>
+        <a href={RESUME_PATH} class="btn btn-secondary">Résumé</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="selected-work" class="mt-24">
+    <h2 id="selected-work" class="text-section font-serif">Selected work</h2>
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="experience-preview" class="mt-24">
+    <h2 id="experience-preview" class="text-section font-serif">Experience</h2>
+    <ul class="divide-line border-line mt-8 divide-y border-y">
+      {
+        experiencePreview.map(({ data }) => (
+          <li class="flex flex-col gap-1 py-4 md:flex-row md:items-baseline md:justify-between md:gap-6">
+            <p>
+              <span class="font-medium">{data.company}</span>
+              <span class="text-muted"> · {data.title}</span>
+            </p>
+            <p class="text-meta text-muted shrink-0 font-mono">
+              {formatDates(data)}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <a href="/experience" class="link mt-6 inline-block"
+      >All experience <span aria-hidden="true">→</span></a
+    >
+  </section>
 </Layout>

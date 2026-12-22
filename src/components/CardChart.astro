@@ -1,0 +1,33 @@
+---
+// A project's results chart, small, at the top of its card. Two drawings of
+// the same chart: the card's own width picks one, so the text stays readable
+// in half a desktop row and on a phone.
+import DotPlotSvg from "./case-study/DotPlotSvg.astro";
+import PointPlotSvg from "./case-study/PointPlotSvg.astro";
+import type { Project } from "@/lib/projects";
+
+interface Props {
+  chart: NonNullable<Project["data"]["chart"]>;
+}
+
+const { chart } = Astro.props;
+const compactTicks = chart.ticks.filter((_, i) => i % 2 === 0);
+const layouts = [
+  { width: 418, ticks: chart.ticks, class: "hidden @min-[400px]:block" },
+  { width: 294, ticks: compactTicks, class: "@min-[400px]:hidden" },
+];
+---
+
+<div class="@container [&_svg]:block">
+  {
+    layouts.map(({ width, ticks, class: className }) => (
+      <div class={className}>
+        {chart.kind === "methods" ? (
+          <PointPlotSvg {...chart} width={width} ticks={ticks} />
+        ) : (
+          <DotPlotSvg {...chart} width={width} ticks={ticks} />
+        )}
+      </div>
+    ))
+  }
+</div>

@@ -1,0 +1,12 @@
+name: Cooking
+line: Cooking simple meals and expanding my recipes
+icon: egg-fried
+order: 5
+paragraph: My regular rotation is steak, pasta, and basic rice bowls and noodle dishes. I keep it simple and add a new recipe whenever I can. Too many times I’ve bought an ingredient for a new dish and never used it again, so I try to keep my daily recipes easy yet tasty.
+photos:
+  - src: ../../assets/photos/hobbies/food/gnocchi.jpg
+    alt: Two bowls of gnocchi beside a tray of frosted dessert and two cans of soda.
+  - src: ../../assets/photos/hobbies/food/gochujang-pasta.jpg
+    alt: A pan of orange gochujang cream pasta.
+  - src: ../../assets/photos/hobbies/food/pizza.jpg
+    alt: A homemade pepperoni pizza on a baking sheet.

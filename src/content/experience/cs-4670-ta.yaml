@@ -1,0 +1,18 @@
+company: Cornell University
+logo: ../../assets/logos/bowerscis.webp
+title: TA, CS 4670 Computer Vision
+start: "2026-01"
+end: "2026-05"
+location: Ithaca, NY
+problem: Students needed hands-on help with a course spanning convolutional networks to vision-language models.
+built: Office hours, assignments and grading guides, developed with the course staff using Python, NumPy, OpenCV, and SciPy.
+# Confirmed by Kyle 2026-12-21.
+figures:
+  - value: 170+
+    label: students
+    verified: true
+  - value: 20-person
+    label: course staff
+    verified: true
+outcome: Helped a full semester of students through the course, from their first convolution to vision-language models.
+stack: [Python, NumPy, OpenCV, SciPy]

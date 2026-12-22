@@ -1,0 +1,144 @@
+---
+import NavLink from "./NavLink.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { isCurrentPage, NAV_ITEMS, RESUME_PATH } from "@/lib/site";
+import moon from "bootstrap-icons/icons/moon.svg?raw";
+import sun from "bootstrap-icons/icons/sun.svg?raw";
+
+const resumeCurrent = isCurrentPage(Astro.url.pathname, RESUME_PATH);
+---
+
+<header
+  class="border-line bg-page sticky top-0 z-10 h-(--header-height) border-b"
+>
+  <div class="page-column flex h-full items-center justify-between gap-6">
+    <a href="/" class="text-title text-ink font-serif no-underline">Kyle Chu</a>
+    <div class="flex items-center gap-6">
+      <nav aria-label="Main" class="text-nav flex items-center gap-6">
+        <ul class="hidden items-center gap-6 md:flex">
+          {
+            NAV_ITEMS.map(({ label, href }) => (
+              <li>
+                <NavLink href={href}>{label}</NavLink>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={RESUME_PATH}
+          aria-current={resumeCurrent ? "page" : undefined}
+          class="text-accent font-medium no-underline hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px]"
+          >Résumé</a
+        >
+      </nav>
+      <div class="hidden md:flex"><ThemeToggle /></div>
+      <button
+        type="button"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="site-menu"
+        class="rounded-button border-line text-button text-ink hover:border-ink cursor-pointer border px-3 py-1 md:hidden"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Phone menu: a full-width panel under the bar, after the Menu button in
+       the DOM so Tab moves straight into it. Hidden from 768px up. -->
+  <nav
+    id="site-menu"
+    aria-label="Menu"
+    hidden
+    class="bg-page border-line absolute inset-x-0 top-full border-b md:hidden"
+  >
+    <ul class="page-column flex flex-col py-2">
+      {
+        NAV_ITEMS.map(({ label, href }) => (
+          <li>
+            <NavLink href={href} class="block py-3">
+              {label}
+            </NavLink>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href={RESUME_PATH}
+          aria-current={resumeCurrent ? "page" : undefined}
+          class="text-accent block py-3 font-medium no-underline hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px]"
+          >Résumé</a
+        >
+      </li>
+      <li class="border-line mt-2 border-t pt-2">
+        <button
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          class="text-ink flex w-full cursor-pointer items-center justify-between py-3 [&_svg]:size-4"
+        >
+          Dark theme
+          <span aria-hidden="true" class="text-muted flex items-center gap-2">
+            <span class="text-meta font-mono dark:hidden">Off</span>
+            <span class="text-meta hidden font-mono dark:inline">On</span>
+            <span class="block dark:hidden" set:html={moon} />
+            <span class="hidden dark:block" set:html={sun} />
+          </span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const button =
+    document.querySelector<HTMLButtonElement>("[data-menu-button]");
+  const panel = document.getElementById("site-menu");
+
+  if (button && panel) {
+    const isOpen = () => !panel.hidden;
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    };
+
+    button.addEventListener("click", () => setOpen(!isOpen()));
+
+    // Escape closes from anywhere and hands focus back to the button.
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // Tabbing out of the panel closes it, so focus never lands on content
+    // the panel is covering.
+    panel.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && !panel.contains(next) && next !== button) {
+        setOpen(false);
+      }
+    });
+
+    // A click outside the bar and panel closes the menu.
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (
+        isOpen() &&
+        target instanceof Node &&
+        !panel.contains(target) &&
+        !button.contains(target)
+      ) {
+        setOpen(false);
+      }
+    });
+
+    // The panel is hidden from 768px up; keep aria-expanded truthful.
+    window
+      .matchMedia("(min-width: 768px)")
+      .addEventListener("change", (event) => {
+        if (event.matches) setOpen(false);
+      });
+  }
+</script>

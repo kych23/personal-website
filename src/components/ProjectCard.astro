@@ -1,0 +1,48 @@
+---
+import CardChart from "./CardChart.astro";
+import ExternalLink from "./ExternalLink.astro";
+import { caseStudyPath, type FeaturedProject } from "@/lib/projects";
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { project } = Astro.props;
+const { title, outcome, stack, year, source, chart } = project.data;
+---
+
+<!-- Artifact-preview card: results chart, meta line, title, outcome, two
+     named links. Without a chart the figure area is left out. The breakdown
+     link stretches over the whole card; GitHub sits above it. The chart and
+     the text share row heights with the next card, so the titles line up. -->
+<article
+  class="card-lift rounded-card border-line bg-page relative row-span-2 grid grid-rows-subgrid gap-0 border"
+>
+  {
+    chart && (
+      <div
+        data-card-chart
+        class="bg-surface rounded-t-card border-line grid content-center border-b p-6"
+      >
+        <CardChart chart={chart} />
+      </div>
+    )
+  }
+  <div class:list={["flex flex-col gap-3 p-6", !chart && "row-span-2"]}>
+    <p class="text-tag text-muted font-mono uppercase">
+      {[...stack, year].join(" · ")}
+    </p>
+    <h3 class="text-title font-serif">{title}</h3>
+    <p class="text-muted">{outcome}</p>
+    <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
+      <a
+        href={caseStudyPath(project)}
+        class="link after:absolute after:inset-0 after:content-['']"
+        >Project Breakdown<span class="sr-only">: {title}</span></a
+      >
+      <ExternalLink href={source} class="link relative z-10"
+        >GitHub<span class="sr-only">: {title}</span></ExternalLink
+      >
+    </div>
+  </div>
+</article>

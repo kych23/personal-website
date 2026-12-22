@@ -1,0 +1,22 @@
+company: Pi Delta Psi, Cornell
+logo: ../../assets/logos/pdp.webp
+title: Frontend Developer
+start: "2024-03"
+# End date confirmed by Kyle 2026-12-21.
+end: "2025-12"
+location: Ithaca, NY
+problem: The chapter had no central place to share news with members and alumni.
+built: A React and TypeScript site on Vercel, then SEO and performance work.
+# Confirmed by Kyle 2026-12-21.
+figures:
+  - value: 200%
+    label: more views
+    verified: true
+  - value: $4,000
+    label: raised
+    verified: true
+  - value: 85%
+    label: more traffic
+    verified: true
+outcome: Gave the chapter one place to share news with members and alumni.
+stack: [React, TypeScript, Next.js, Vercel]

@@ -1,39 +1,49 @@
 ---
+// Noto Serif Display at Medium 500: Regular 400 read a little too thin.
+import "@fontsource/noto-serif-display/latin-500.css";
+// Variable Plex Sans: body text sits at 450, between Regular and Medium.
+import "@fontsource-variable/ibm-plex-sans/wght.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
 import "../styles/global.css";
-import "@fontsource/inter/300.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
-import Analytics from '@vercel/analytics/astro';
-import SpeedInsights from '@vercel/speed-insights/astro';
-import { personalInfo } from "@/lib/data";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 interface Props {
   title?: string;
   description?: string;
+  /** A site path to this page's 1200×630 link preview, e.g. /og/lora.png. */
+  image?: string;
+  /** False stops Chrome offering to translate the page. */
+  offerTranslation?: boolean;
 }
 
 const {
-  title = "Kyle Chu • Software Engineer",
-  description = "CS @ Cornell — AWS, full-stack, and ML/AI engineering.",
+  title = "Kyle Chu · Backend and Applied AI",
+  description = "Kyle Chu is a Cornell computer science student looking for new-grad backend and applied AI roles. Projects, experience and résumé.",
+  image = "/og/site.png",
+  offerTranslation = true,
 } = Astro.props;
 
-const siteUrl = "https://kyle-chu.vercel.app";
-const ogImage = `${siteUrl}/og-banner.png`;
+if (!Astro.site)
+  throw new Error("Set site in astro.config.mjs for absolute SEO URLs");
+const siteUrl = Astro.site.origin;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const imageUrl = new URL(image, siteUrl).href;
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: personalInfo.name,
+  name: "Kyle Chu",
   url: siteUrl,
   jobTitle: "Software Engineer",
-  email: `mailto:${personalInfo.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: personalInfo.location,
-  },
-  sameAs: [personalInfo.github, personalInfo.linkedin],
+  email: "mailto:kyleghchu@gmail.com",
+  sameAs: [
+    "https://github.com/kych23",
+    "https://www.linkedin.com/in/kych2204/",
+  ],
 };
 ---
 
@@ -42,87 +52,65 @@ const personSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!--
+      Runs before first paint, so a dark device or a stored override never
+      shows a light frame. Mirrors initTheme() in src/lib/theme.ts.
+    -->
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+      let stored = null;
+      try {
+        stored = localStorage.getItem(key);
+      } catch {}
+      document.documentElement.dataset.theme =
+        stored === "light" || stored === "dark"
+          ? stored
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    </script>
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    {!offerTranslation && <meta name="google" content="notranslate" />}
     <meta name="generator" content={Astro.generator} />
-    <meta name="google-site-verification" content="hIrCikG7Uj0CE-AEpjb4eHXmZvZL-sUdJCnoSWIrwg4" />
+    <meta
+      name="google-site-verification"
+      content="hIrCikG7Uj0CE-AEpjb4eHXmZvZL-sUdJCnoSWIrwg4"
+    />
     <meta name="description" content={description} />
     <title>{title}</title>
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="2400" />
-    <meta property="og:image:height" content="1260" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <!-- Every image is drawn at this size by scripts/og-image.mjs. -->
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-    <link rel="canonical" href={siteUrl} />
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
+    <link rel="canonical" href={canonicalUrl} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personSchema)}
+      is:inline
+    />
   </head>
-  <body
-    class="min-h-screen bg-background font-sans antialiased selection:bg-purple-500/20 selection:text-purple-500"
-  >
-    <div
-      class="fixed inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
+  <body class="flex min-h-screen flex-col antialiased">
+    <a
+      href="#main"
+      class="focus:bg-page sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:px-3 focus:py-2"
+      >Skip to content</a
     >
-    </div>
-    <slot />
+    <SiteHeader />
+    <main id="main" tabindex="-1" class="page-column flex-1 pt-16 outline-none">
+      <slot />
+    </main>
+    <SiteFooter />
     <Analytics />
     <SpeedInsights />
   </body>
 </html>
-
-<script is:inline>
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  };
-  const isDark = getThemePreference() === "dark";
-  document.documentElement.classList[isDark ? "add" : "remove"]("dark");
-
-  if (typeof localStorage !== "undefined") {
-    const observer = new MutationObserver(() => {
-      const isDark = document.documentElement.classList.contains("dark");
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-  }
-</script>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    scroll-behavior: smooth;
-  }
-
-  :root {
-    --transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  body {
-    transition:
-      background-color var(--transition-standard),
-      color var(--transition-standard);
-  }
-
-  /* Optimize font loading to prevent CLS */
-  .font-sans {
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-display: swap;
-  }
-</style>

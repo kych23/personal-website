@@ -1,0 +1,39 @@
+---
+// FIG. N: a dot plot with one mark per row, for comparing a result against
+// several baselines on one scale. The result is a filled forest dot, the
+// baselines open gray rings, each value labeled beside its mark. No legend:
+// the rows are named. Drawn wide for desktops and compact for phones. Its
+// text version is the element with id `fig-N-data`, placed by the page.
+import PointPlotSvg, { type Row } from "./PointPlotSvg.astro";
+
+interface Props {
+  number: number;
+  caption: string;
+  axisLabel: string;
+  domain: [number, number];
+  ticks: number[];
+  rows: Row[];
+}
+
+const { number, caption, ...plot } = Astro.props;
+const captionId = `fig-${number}-caption`;
+---
+
+<figure class="my-10">
+  <div class="hidden sm:block">
+    <PointPlotSvg {...plot} width={600} describedBy={captionId} />
+  </div>
+  <div class="sm:hidden">
+    <PointPlotSvg
+      {...plot}
+      ticks={plot.ticks.filter((_, i) => i % 2 === 0)}
+      width={340}
+      describedBy={captionId}
+    />
+  </div>
+  <figcaption id={captionId} class="text-meta text-muted mt-3">
+    <span class="text-ink font-mono">FIG. {number}</span>
+    {caption}
+    <a href={`#fig-${number}-data`} class="link">Text version</a>
+  </figcaption>
+</figure>

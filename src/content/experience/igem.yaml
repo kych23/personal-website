@@ -1,0 +1,21 @@
+company: Cornell iGEM
+logo: ../../assets/logos/igem.webp
+title: Frontend Developer
+start: "2023-10"
+end: "2025-05"
+location: Ithaca, NY
+problem: Oncurex, the team’s 2024 project for the iGEM Grand Jamboree, needed a website and outreach that made the science approachable.
+built: The Oncurex website, designed in Figma, and an interactive STEM education game in p5.js.
+# Confirmed by Kyle 2026-12-21.
+figures:
+  - value: Gold
+    label: medal
+    verified: true
+  - value: "460"
+    label: teams competing
+    verified: true
+  - value: Nominee
+    label: for Best Presentation
+    verified: true
+outcome: Gave the team a website and a game that explain Oncurex to people outside biology.
+stack: [Figma, JavaScript, p5.js]

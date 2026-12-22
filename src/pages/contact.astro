@@ -1,0 +1,48 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import { CONTACT_LINKS, type ContactLink } from "@/lib/site";
+import envelope from "bootstrap-icons/icons/envelope.svg?raw";
+import github from "bootstrap-icons/icons/github.svg?raw";
+import linkedin from "bootstrap-icons/icons/linkedin.svg?raw";
+
+const ICONS: Record<ContactLink["icon"], string> = {
+  envelope,
+  github,
+  linkedin,
+};
+---
+
+<Layout
+  title="Contact · Kyle Chu"
+  description="Reach Kyle Chu by email, LinkedIn, or GitHub."
+>
+  <h1 class="text-headline font-serif">Contact</h1>
+  <ul class="mt-8 flex flex-col gap-6">
+    {
+      CONTACT_LINKS.map(({ label, display, href, external, icon }) => (
+        <li class="flex items-center gap-4">
+          <span
+            aria-hidden="true"
+            class="rounded-button border-line text-accent flex size-10 shrink-0 items-center justify-center border [&>svg]:size-5"
+            set:html={ICONS[icon]}
+          />
+          <div class="flex flex-col">
+            <span class="text-meta text-muted font-mono">{label}</span>
+            {external ? (
+              <ExternalLink href={href} class="link">
+                <span class="sr-only">{label}: </span>
+                {display}
+              </ExternalLink>
+            ) : (
+              <a href={href} class="link">
+                <span class="sr-only">{label}: </span>
+                {display}
+              </a>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

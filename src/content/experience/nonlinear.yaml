@@ -1,0 +1,21 @@
+company: Nonlinear
+logo: ../../assets/logos/nonlinear.webp
+title: Software Engineering Intern
+start: "2025-06"
+end: "2025-08"
+location: Remote
+problem: Architecture and construction firms spent hours pulling data out of documents and checking submittals by hand.
+built: A node-based AI workflow builder, OCR extraction pipelines and automated PDF comparison tools.
+# Confirmed by Kyle 2026-12-21; wording follows the résumé.
+figures:
+  - value: 70%
+    label: less manual parsing
+    verified: true
+  - value: 63%
+    label: fewer document errors
+    verified: true
+  - value: 15+
+    label: firms
+    verified: true
+outcome: Shipped document extraction and PDF comparison tools built for architecture and construction firms.
+stack: [FastAPI, React, LangChain, PostgreSQL, AWS Textract, Next.js]

@@ -1,0 +1,10 @@
+name: Building PCs and keyboards
+line: A custom gaming PC on dual monitors, plus a growing custom keyboard hobby
+icon: pc-display
+order: 1
+paragraph: I built my gaming PC around a Ryzen 7 5800X and a Radeon RX 9060 XT with a liquid AIO cooler. For my keyboards, I love tactile switches, and my next build is the Rainy75 v2.
+photos:
+  - src: ../../assets/photos/hobbies/gaming-pc.jpg
+    alt: The inside of a gaming PC lit in blue and pink, with an XFX Radeon graphics card and a liquid cooler.
+  - src: ../../assets/photos/hobbies/keyboard.jpg
+    alt: A compact mechanical keyboard with cream and charcoal keycaps and a coiled black cable.

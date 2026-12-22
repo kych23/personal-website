@@ -1,0 +1,8 @@
+name: Sports
+line: Watching, playing, and managing my team in a fantasy football league
+icon: dribbble
+order: 4
+paragraph: I’m a New York sports fan, mainly the Knicks, Mets and Giants. I also play when I can, and every fall I manage a team in a 12-team fantasy football league. I also had a huge bowling phase in high school, where I averaged around 160 playing casually with my friends. In the winter, I love snowboarding and have traveled across the nation to many ski resorts. One day I want to ski internationally in Europe or Japan.
+photos:
+  - src: ../../assets/photos/hobbies/snowboarding.jpg
+    alt: A snowy ski run looking out over pine trees to a lake and mountains under a blue sky.

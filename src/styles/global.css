@@ -1,184 +1,353 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
+/* Design tokens: docs/v2-redesign-PRD.md "Visual system" and DESIGN.md.
+   Colors are CSS variables so the dark theme can swap them in one place. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  color-scheme: light;
+  --page: #f9f8f6;
+  --surface: #eae7e1;
+  --line: #ddd9d1;
+  --ink: #18181b;
+  --muted: #66625b;
+  --accent: #2c5c38;
+  --accent-hover: #234b2e;
+  --accent-wash: #dce2db;
+  --on-accent: #ffffff;
+
+  --header-height: 56px;
+  --page-gutter: clamp(20px, 6vw, 96px);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+@media (min-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+}
+
+/* Warm charcoal, its own palette rather than an inverted light mode.
+   The inline script in Layout.astro sets data-theme before first paint. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #1a1917;
+  --surface: #25231f;
+  --line: #3a3732;
+  --ink: #ededeb;
+  --muted: #a8a49c;
+  --accent: #8dc096;
+  --accent-hover: #a6d0ae;
+  --accent-wash: #2a3029;
+  --on-accent: #1a1917;
+}
+
+/* `dark:` utilities follow the site's theme, not only the device setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* Drop Tailwind's defaults so only the Forest palette, the three fonts,
+     the scale below and no shadows are available. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  --font-serif: "Noto Serif Display", Georgia, serif;
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Major third (1.25) from a 16px body; eases to about 1.2 on a 390px phone.
+     Serif sizes never drop below 24px. */
+  --text-tag: 0.75rem; /* 12px, JetBrains Mono tags */
+  --text-meta: 0.8rem; /* step -1, 12.8px */
+  --text-button: 0.875rem; /* 14px buttons and small controls */
+  --text-button--font-weight: 500;
+  --text-nav: 1rem; /* 16px header nav, level with body text */
+  --text-body: 1rem; /* step 0 */
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.2rem, 1.18rem + 0.082vw, 1.25rem); /* step 1 */
+  --text-title: clamp(1.5rem, 1.475rem + 0.1025vw, 1.5625rem); /* step 2 */
+  --text-section: clamp(1.728rem, 1.638rem + 0.3691vw, 1.9531rem); /* step 3 */
+  --text-headline: clamp(
+    2.0736rem,
+    1.9266rem + 0.603vw,
+    2.4414rem
+  ); /* step 4 */
+  --text-display: clamp(
+    2.4883rem,
+    2.2632rem + 0.9237vw,
+    3.0518rem
+  ); /* step 5 */
+
+  --radius-tag: 4px;
+  --radius-button: 6px;
+  --radius-card: 8px;
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-wash: var(--accent-wash);
+  --color-on-accent: var(--on-accent);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    /* Anchor jumps land below the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + 16px);
   }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* A touch heavier than Regular: 400 read thin on warm paper. Mono only
+       ships 400, which is what 450 resolves to for it. */
+    font-weight: 450;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Headings: Noto Serif Display Medium, the only serif weight loaded. */
+  .font-serif {
+    font-weight: 500;
+  }
+
+  /* Controls are not text. A click on one must not drop Chrome's blinking
+     caret (caret browsing, F7) into its words or start a selection. Prose
+     stays selectable, and keeps its caret for people who browse with it. */
+  button,
+  .btn,
+  [role="button"],
+  header a,
+  .card-lift,
+  [data-card]:not([data-open]) {
+    -webkit-user-select: none;
+    user-select: none;
+    caret-color: transparent;
+  }
+
+  /* One focus ring for every interactive element, keyboard focus only. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-@layer utilities {
-  /* Custom pulse animations with different speeds */
-  @keyframes pulse-slow {
-    0%, 100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.5;
-    }
+/* Centered 960px content column with whitespace on both sides. */
+@utility page-column {
+  width: 100%;
+  max-width: calc(960px + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Forest link, underlined 1px with a 3px offset; 2px on hover. */
+@utility link {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
   }
-  
-  @keyframes pulse-medium {
-    0%, 100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.7;
-    }
+}
+
+/* Buttons: Plex Sans Medium 14px, 9 x 16px padding, 6px corners. Pressed
+   moves down 1px. Use with btn-primary or btn-secondary. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid;
+  border-radius: var(--radius-button);
+  font-size: var(--text-button);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+
+  &:active {
+    transform: translateY(1px);
   }
-  
-  @keyframes pulse-fast {
-    0%, 100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.3;
-    }
+}
+
+/* Forest fill; one per view. */
+@utility btn-primary {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+
+  &:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+  }
+}
+
+/* 1px border with text-colored label; the border turns text color on hover. */
+@utility btn-secondary {
+  border-color: var(--color-line);
+  color: var(--color-ink);
+
+  &:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+/* Blur Text: words go from blurred to sharp in sequence, CSS only. Each word
+   sets --i, its position in the sentence. */
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(8px);
+  }
+}
+
+@utility blur-word {
+  display: inline-block;
+  animation: blur-in 0.6s ease-out both;
+  animation-delay: calc(var(--i) * 50ms);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Cards lift 2px and their border turns forest on hover or focus inside. */
+@utility card-lift {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
   }
 
-  /* Utility classes for different pulse speeds */
-  .animate-pulse-slow {
-    animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
   }
-  
-  .animate-pulse-medium {
-    animation: pulse-medium 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Neutral tag: JetBrains Mono 12px, muted on Surface, 4px corners. Static. */
+@utility tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-tag);
+  line-height: 1.5;
+}
+
+/* Map / Gallery switch, styled like DESIGN.md's Text / Video switch: two
+   segments in a 1px bordered group, the selected one filled forest. */
+@utility view-tab {
+  padding: 4px 14px;
+  border-radius: 4px;
+  color: var(--color-muted);
+  font-size: var(--text-button);
+  font-weight: 500;
+
+  &:hover {
+    color: var(--color-ink);
   }
-  
-  .animate-pulse-fast {
-    animation: pulse-fast 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  &[aria-selected="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
-  
-  /* Custom duration versions */
-  .animate-pulse-1s {
-    animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-  
-  .animate-pulse-2s {
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-  
-  .animate-pulse-3s {
-    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-  
-  .animate-pulse-4s {
-    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-  
-  .animate-pulse-5s {
-    animation: pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Accent tag: JetBrains Mono 12px, forest on the accent wash. Static. */
+@utility tag-accent {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background-color: var(--color-accent-wash);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-tag);
+  line-height: 1.5;
+}
+
+/* Case study body: the Markdown sections inside the 640px reading column.
+   In the components layer so utilities on elements inside still win. */
+@layer components {
+  .case-study {
+    & h2 {
+      margin-top: 3rem;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: var(--text-section);
+      line-height: 1.2;
+    }
+    & h3 {
+      margin-top: 2rem;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: var(--text-title);
+    }
+    & > p,
+    & > ul {
+      margin-top: 1rem;
+    }
+    & ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    & li + li {
+      margin-top: 0.5rem;
+    }
+    /* A figure's text version, when the page keeps it closed. */
+    & summary {
+      width: fit-content;
+      color: var(--color-muted);
+      font-size: var(--text-meta);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--color-ink);
+      }
+    }
+    & .table-scroll {
+      margin-top: 1.5rem;
+      overflow-x: auto;
+    }
+    & table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-meta);
+    }
+    & th,
+    & td {
+      padding: 8px 12px 8px 0;
+      border-bottom: 1px solid var(--color-line);
+      text-align: left;
+      vertical-align: top;
+    }
+    & th {
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+      font-weight: 400;
+    }
+    /* Plain Markdown links get the site's link style. */
+    & a:not([class]) {
+      color: var(--color-accent);
+      text-decoration-line: underline;
+      text-underline-offset: 3px;
+    }
   }
 }

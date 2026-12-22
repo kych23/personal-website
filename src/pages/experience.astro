@@ -1,0 +1,181 @@
+---
+import CourseList from "@/components/CourseList.astro";
+import cornell from "@/assets/logos/cornell.webp";
+import Layout from "@/layouts/Layout.astro";
+import { formatDates, getExperience, resultFor } from "@/lib/experience";
+
+const roles = await getExperience();
+
+const SKILLS = [
+  {
+    group: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "Kotlin", "SQL"],
+  },
+  {
+    group: "Backend and data",
+    items: [
+      "FastAPI",
+      "PostgreSQL",
+      "DynamoDB",
+      "AWS (SQS, SNS, S3, Textract)",
+      "Docker",
+      "Google Cloud Run",
+    ],
+  },
+  { group: "ML", items: ["PyTorch", "LightGBM", "Hugging Face", "LangChain"] },
+  { group: "Frontend", items: ["React", "Next.js", "Astro", "Tailwind"] },
+];
+
+const termClass = "text-tag text-muted font-mono uppercase tracking-wide";
+---
+
+<Layout
+  title="Experience · Kyle Chu"
+  description="Kyle Chu’s software engineering experience, including AWS and Nonlinear."
+>
+  <h1 class="text-headline font-serif">Experience</h1>
+
+  <!-- Timeline rail: dates on the left, one dot per role on a vertical
+       rule, the role on the right. On phones the dates sit above each role
+       and the rail is dropped. -->
+  <ol class="mt-12">
+    {
+      roles.map((role, index) => {
+        const { company, title, location, problem, built, stack } = role.data;
+        const result = resultFor(role.data);
+        const isNewest = index === 0;
+        const isLast = index === roles.length - 1;
+        return (
+          <li
+            id={role.id}
+            data-role
+            class="grid grid-cols-1 gap-y-2 pb-12 md:grid-cols-[10rem_2rem_1fr] md:gap-x-4 md:pb-16"
+          >
+            <p
+              data-when
+              class="text-meta text-muted font-mono md:pt-1.5 md:text-right"
+            >
+              <span class="block">{formatDates(role.data)}</span>
+              <span class="block uppercase">{location}</span>
+            </p>
+
+            {/* The rule's -bottom-16 spans the li's md:pb-16 to reach the next dot. */}
+            <div aria-hidden="true" class="relative hidden md:block">
+              {!isLast && (
+                <span class="bg-line absolute top-4 -bottom-16 left-1/2 w-px -translate-x-1/2" />
+              )}
+              <span
+                data-dot
+                class:list={[
+                  "absolute top-2.5 left-1/2 size-3 -translate-x-1/2 rounded-full border-2",
+                  isNewest ? "border-accent bg-accent" : "border-muted bg-page",
+                ]}
+              />
+            </div>
+
+            <article class="max-w-[640px]">
+              <div class="flex items-center gap-3 md:gap-4">
+                <img
+                  src={role.data.logo.src}
+                  width="64"
+                  height="64"
+                  class="rounded-button size-13 shrink-0 md:size-16"
+                  alt=""
+                />
+                <div>
+                  <h2 class="text-title font-serif">{company}</h2>
+                  <p class="text-muted mt-1">{title}</p>
+                </div>
+              </div>
+
+              <dl class="mt-6 grid gap-y-4 sm:grid-cols-[8rem_1fr] sm:gap-x-4">
+                <dt class:list={[termClass, "sm:pt-1"]}>The problem</dt>
+                <dd>{problem}</dd>
+                <dt class:list={[termClass, "sm:pt-1"]}>What I built</dt>
+                <dd>{built}</dd>
+                <dt class:list={[termClass, "sm:pt-1"]}>Result</dt>
+                <dd>
+                  {result.kind === "figures" ? (
+                    <ul role="list" class="flex flex-wrap gap-x-8 gap-y-4">
+                      {result.figures.map(({ value, label }) => (
+                        <li data-figure class="max-w-[14rem]">
+                          <span
+                            data-figure-value
+                            class="text-section text-accent block font-serif leading-tight"
+                          >
+                            {value}
+                          </span>{" "}
+                          <span class="text-meta text-muted block">
+                            {label}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p data-outcome>{result.text}</p>
+                  )}
+                </dd>
+              </dl>
+
+              <ul
+                role="list"
+                aria-label="Stack"
+                class="mt-6 flex flex-wrap gap-2"
+              >
+                {stack.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  <section aria-labelledby="education" class="border-line mt-4 border-t pt-12">
+    <h2 id="education" class="text-title font-serif">Education</h2>
+    <div class="mt-3 flex items-center gap-3 md:gap-4">
+      <img
+        src={cornell.src}
+        width="64"
+        height="64"
+        alt=""
+        class="size-13 shrink-0 rounded-full bg-white md:size-16"
+      />
+      <div>
+        <p>
+          <span class="font-medium">Cornell University</span>
+          <span class="text-muted">
+            · B.S. Computer Science, minor in Artificial Intelligence</span
+          >
+        </p>
+        <p class="text-meta text-muted mt-1 font-mono">
+          AUG 2023–MAY 2027 · GPA 3.72
+        </p>
+      </div>
+    </div>
+    <h3 class="mt-8 font-medium">Relevant coursework</h3>
+    <CourseList />
+  </section>
+
+  <section aria-labelledby="skills" class="mt-12">
+    <h2 id="skills" class="text-title font-serif">Skills</h2>
+    <dl class="mt-4 grid gap-y-3 sm:grid-cols-[8rem_1fr] sm:gap-x-4">
+      {
+        SKILLS.map(({ group, items }) => (
+          <>
+            <dt class:list={[termClass, "sm:pt-1"]}>{group}</dt>
+            <dd>
+              <ul role="list" class="flex flex-wrap gap-2">
+                {items.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+</Layout>

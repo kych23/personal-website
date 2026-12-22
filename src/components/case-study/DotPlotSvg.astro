@@ -1,0 +1,182 @@
+---
+// The drawing inside DotPlot, laid out for one width, so text stays a
+// readable size on phones and cards without scrolling sideways.
+
+export interface Row {
+  label: string;
+  baseline: number;
+  result: number;
+}
+
+interface Props {
+  rows: Row[];
+  domain: [number, number];
+  ticks: number[];
+  axisLabel: string;
+  baselineName: string;
+  resultName: string;
+  /** The drawing's width in px; text is 12px at this size. */
+  width: number;
+  /** The id of the caption that describes the drawing, if it has one. */
+  describedBy?: string;
+}
+
+const {
+  rows,
+  domain: [min, max],
+  ticks,
+  axisLabel,
+  baselineName,
+  resultName,
+  width: WIDTH,
+  describedBy,
+} = Astro.props;
+
+const LEFT = 56; // row labels
+const GAP_COLUMN = 48; // each row's gap, at the right
+const RIGHT = 16 + GAP_COLUMN;
+const TOP = 36; // room for the series names
+const ROW = 48;
+const plotBottom = TOP + rows.length * ROW;
+const HEIGHT = plotBottom + 48; // ticks and axis title
+
+const x = (value: number) =>
+  LEFT + ((value - min) / (max - min)) * (WIDTH - LEFT - RIGHT);
+const y = (index: number) => TOP + index * ROW + ROW / 2;
+const format = (value: number) => value.toFixed(1);
+const gap = (row: Row) => {
+  const difference = row.result - row.baseline;
+  return `${difference < 0 ? "−" : "+"}${format(Math.abs(difference))}`;
+};
+
+// Name the series where the marks are furthest apart, so the names never collide.
+const spread = (row: Row) => Math.abs(row.result - row.baseline);
+const namedRow = rows.reduce(
+  (best, row, index) => (spread(row) > spread(rows[best]) ? index : best),
+  0,
+);
+
+const summary = rows
+  .map(
+    (r) =>
+      `${r.label}: ${baselineName.toLowerCase()} ${format(r.baseline)}, ${resultName.toLowerCase()} ${format(r.result)}`,
+  )
+  .join("; ");
+---
+
+<svg
+  viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+  width={WIDTH}
+  role="img"
+  aria-label={`${axisLabel}. ${summary}.`}
+  aria-describedby={describedBy}
+  class="text-tag h-auto max-w-full font-mono"
+>
+  {
+    ticks.map((tick) => (
+      <g>
+        <line
+          x1={x(tick)}
+          x2={x(tick)}
+          y1={TOP}
+          y2={plotBottom}
+          class="stroke-line"
+        />
+        <text
+          x={x(tick)}
+          y={plotBottom + 18}
+          text-anchor="middle"
+          class="fill-muted"
+        >
+          {tick}
+        </text>
+      </g>
+    ))
+  }
+  <text
+    x={(LEFT + WIDTH - RIGHT) / 2}
+    y={plotBottom + 40}
+    text-anchor="middle"
+    class="fill-muted"
+  >
+    {axisLabel}
+  </text>
+  <text x={WIDTH} y={TOP - 14} text-anchor="end" class="fill-muted">Gap</text>
+
+  {
+    rows.map((row, index) => {
+      const cy = y(index);
+      const low = Math.min(row.baseline, row.result);
+      const high = Math.max(row.baseline, row.result);
+      // The lower value is labeled left of its mark, the higher right of it,
+      // so labels never sit on the connecting line.
+      const label = (value: number) =>
+        value === low && low !== high
+          ? { x: x(value) - 10, anchor: "end" }
+          : { x: x(value) + 10, anchor: "start" };
+      const baseLabel = label(row.baseline);
+      const resultLabel = label(row.result);
+      return (
+        <g>
+          <text x={0} y={cy + 4} class="fill-ink">
+            {row.label}
+          </text>
+          <line x1={x(low)} x2={x(high)} y1={cy} y2={cy} class="stroke-muted" />
+          <circle
+            data-mark="baseline"
+            cx={x(row.baseline)}
+            cy={cy}
+            r="5"
+            class="stroke-muted fill-none stroke-[1.5]"
+          />
+          <circle
+            data-mark="result"
+            cx={x(row.result)}
+            cy={cy}
+            r="5.5"
+            class="fill-accent"
+          />
+          <text
+            x={baseLabel.x}
+            y={cy + 4}
+            text-anchor={baseLabel.anchor}
+            class="fill-muted"
+          >
+            {format(row.baseline)}
+          </text>
+          <text
+            x={resultLabel.x}
+            y={cy + 4}
+            text-anchor={resultLabel.anchor}
+            class="fill-accent"
+          >
+            {format(row.result)}
+          </text>
+          <text x={WIDTH} y={cy + 4} text-anchor="end" class="fill-muted">
+            {gap(row)}
+          </text>
+          {index === namedRow && (
+            <>
+              <text
+                x={x(row.baseline)}
+                y={cy - 14}
+                text-anchor="middle"
+                class="fill-muted"
+              >
+                {baselineName}
+              </text>
+              <text
+                x={x(row.result)}
+                y={cy - 14}
+                text-anchor="middle"
+                class="fill-accent"
+              >
+                {resultName}
+              </text>
+            </>
+          )}
+        </g>
+      );
+    })
+  }
+</svg>

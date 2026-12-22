@@ -1,0 +1,12 @@
+name: Golf
+line: My newest passion, and I’m always looking to improve
+icon: flag-fill
+order: 3
+paragraph: I picked up golf in fall 2026 and am still refining the mechanics of my swing, starting with the basics. On the few courses I’ve played, I’m around a 30 handicap (according to 18Birdies). My next goals are to build a consistent swing and hit the course more often.
+photos:
+  - src: ../../assets/photos/hobbies/golf-bag.jpg
+    alt: A golf bag full of Callaway Edge clubs and a White Hot putter, standing in a hallway.
+video:
+  src: /videos/golf.mp4
+  poster: /videos/golf-poster.jpg
+  description: Kyle in a white cap and shirt swinging an iron off a grassy fairway, with pine trees and a pond behind him.

@@ -1,0 +1,18 @@
+name: San Francisco, CA
+line: Exploring the city.
+# Longitude, latitude, at city level. Rerun `npm run map` after a change.
+coordinates: [-122.42, 37.77]
+order: 2
+media:
+  - kind: photo
+    src: ../../assets/photos/places/san-francisco/alcatraz.jpg
+    alt: Alcatraz Island and its lighthouse seen across choppy green water.
+    caption: Exploring Alcatraz Island
+  - kind: photo
+    src: ../../assets/photos/places/san-francisco/skyline.jpg
+    alt: The Bay Bridge and the city lit up at night across the water, rocks in the foreground.
+    caption: The San Francisco skyline at night
+  - kind: photo
+    src: ../../assets/photos/places/san-francisco/painted-ladies.jpg
+    alt: A row of pastel Victorian houses behind a park under a clear blue sky.
+    caption: Seeing the Painted Ladies
