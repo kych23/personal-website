@@ -120,16 +120,27 @@ test.describe("on desktop", () => {
     await expect(card).toContainText("looking for new-grad roles");
   });
 
-  test("View work and Résumé buttons", async ({ page }) => {
+  test("View Projects, Résumé, LinkedIn and GitHub buttons", async ({
+    page,
+  }) => {
     const main = page.getByRole("main");
-    await expect(main.getByRole("link", { name: "View work" })).toHaveAttribute(
-      "href",
-      "/projects",
-    );
+    await expect(
+      main.getByRole("link", { name: "View Projects" }),
+    ).toHaveAttribute("href", "/projects");
     await expect(main.getByRole("link", { name: /^Résumé/ })).toHaveAttribute(
       "href",
       "/resume",
     );
+    for (const [name, href] of [
+      ["LinkedIn", "https://www.linkedin.com/in/kych2204/"],
+      ["GitHub", "https://github.com/kych23"],
+    ]) {
+      const link = hero(page).getByRole("link", {
+        name: `${name} (opens in a new tab)`,
+      });
+      await expect(link).toHaveAttribute("href", href);
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
   });
 
   test("Statline and LoRA cards sit 2 across, each with its results chart", async ({
