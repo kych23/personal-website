@@ -111,6 +111,9 @@ test.describe("on a desktop", () => {
   test("education, coursework and skills close the page", async ({ page }) => {
     const education = page.getByRole("region", { name: "Education" });
     await expect(education).toContainText("Cornell University");
+    await expect(
+      education.getByText("AUG 2023–MAY 2027 · GPA 3.72", { exact: true }),
+    ).toBeVisible();
     const groups = education.locator("[data-course-group]");
     const labels = await groups
       .locator("[data-course-group-label]")

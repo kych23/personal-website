@@ -47,7 +47,7 @@ The Playwright tests run at 1366 px and 390 px widths and with the keyboard only
 - Every published fact must be marked Verified in the PRD's fact ledger.
 - Employer-internal details stay private: no diagrams of employer systems; AWS is limited to the team, role, stack, general description, 70% and 91% figures.
 - Not in v2.0: blog, Syllaparse case study, reflections and videos (added when ready).
-- Undecided: the Pi Delta Psi end date and the published GPA.
+- Undecided: the Pi Delta Psi end date.
 
 ## Brand Commitments
 
