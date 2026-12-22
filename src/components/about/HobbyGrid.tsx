@@ -122,7 +122,7 @@ export default function HobbyGrid({ cards }: Props) {
                 borderRadius: "var(--radius-card)",
                 ...(slots ? area(slots[index]) : {}),
               }}
-              className="border-line bg-page hover:border-accent focus-within:border-accent relative border p-5 transition-[border-color,translate] duration-150 motion-safe:not-data-open:focus-within:-translate-y-0.5 motion-safe:not-data-open:hover:-translate-y-0.5"
+              className="group border-line bg-page hover:border-accent focus-within:border-accent relative border p-5 transition-[border-color,translate] duration-150 motion-safe:not-data-open:focus-within:-translate-y-0.5 motion-safe:not-data-open:hover:-translate-y-0.5"
             >
               <motion.div layout="position">
                 <div
@@ -152,6 +152,20 @@ export default function HobbyGrid({ cards }: Props) {
                   {card.line}
                 </p>
               </motion.div>
+
+              {/* The coursework tags' "+". Clicks pass through to the button
+                  that covers the card; layout keeps it unstretched while the
+                  card shrinks back. */}
+              {!isOpen && (
+                <motion.span
+                  layout
+                  data-cue
+                  aria-hidden="true"
+                  className="tag-accent group-hover:bg-accent group-hover:text-on-accent group-focus-within:bg-accent group-focus-within:text-on-accent text-body pointer-events-none absolute top-6 right-5 flex size-8 items-center justify-center p-0"
+                >
+                  +
+                </motion.span>
+              )}
 
               {/* On the card itself, not in an animated block, so it keeps
                   its corner while the card slides. */}

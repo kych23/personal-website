@@ -154,6 +154,32 @@ test.describe("on a desktop", () => {
     await expect(card(page, "Gaming")).not.toContainText("top 3% in Overwatch");
   });
 
+  test("a closed card shows a + that opens it; an open card shows none", async ({
+    page,
+  }) => {
+    for (const name of HOBBIES) {
+      const cue = card(page, name).locator("[data-cue]");
+      await expect(cue).toHaveText("+");
+      await expect(cue).toBeVisible();
+      // The button already says it expands, so the mark stays silent.
+      await expect(cue).toHaveAttribute("aria-hidden", "true");
+    }
+    // Clicking the mark itself must reach the card's button.
+    const box = (await card(page, "Golf").locator("[data-cue]").boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    expect(
+      await page.evaluate(
+        ([x, y]) => getComputedStyle(document.elementFromPoint(x, y)!).cursor,
+        [x, y],
+      ),
+    ).toBe("pointer");
+    await page.mouse.click(x, y);
+    await expect(toggle(page, "Golf")).toHaveAttribute("aria-expanded", "true");
+    await expect(card(page, "Golf").locator("[data-cue]")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(card(page, "Golf").locator("[data-cue]")).toBeVisible();
+  });
+
   test("a hovered card turns its border forest", async ({ page }) => {
     await card(page, "Gaming").hover();
     await expect(card(page, "Gaming")).toHaveCSS(

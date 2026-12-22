@@ -246,6 +246,8 @@ Every interactive element shares one focus ring: a 2 px forest outline with a 2 
 
 Controls are not text. Buttons, header links, featured cards and closed hobby cards cannot be selected and draw no text caret, so a click never leaves Chrome's blinking caret in their words. Prose stays selectable and keeps its caret.
 
+A "+" means "opens more here". Coursework tags and closed hobby cards both show it in forest on the accent wash, filling forest on hover. On a hobby card it is a 32 px square in the top right corner, level with the icon tile, and Close takes its place when the card opens.
+
 ### Buttons
 
 - **Primary:** forest fill, Plex Sans Medium 14 px, 9 × 16 px padding, 6 px corners; one per view. Hover: fill #234B2E (light) or #A6D0AE (dark). Pressed: moves down 1 px. There are no disabled buttons.
