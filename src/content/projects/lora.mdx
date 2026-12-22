@@ -5,6 +5,18 @@ stack: [PyTorch, Hugging Face]
 year: 2026
 source: https://github.com/kych23/LoRA_Re-implementation
 featured: 2
+# The repo's results files (one seed, 42) and Table 2 of Hu et al. (2021).
+chart:
+  kind: pairs
+  axisLabel: Validation accuracy (%)
+  domain: [78, 96]
+  ticks: [80, 85, 90, 95]
+  baselineName: Paper
+  resultName: Mine
+  rows:
+    - { label: SST-2, baseline: 95.1, result: 94.4 }
+    - { label: QNLI, baseline: 93.3, result: 92.8 }
+    - { label: RTE, baseline: 86.6, result: 80.1 }
 caseStudy:
   outcome: A from-scratch PyTorch reimplementation of LoRA that trains 0.24% of RoBERTa-base’s parameters and lands within a point of the paper on two of three tasks.
   role: Team project (Cornell CS 4782); I wrote the entire implementation and presented it
@@ -43,16 +55,7 @@ The paper initializes one adapter matrix with a random Gaussian. Taken literally
 <DotPlot
   number={1}
   caption="Validation accuracy by task, paper LoRA vs my reimplementation, RoBERTa-base, rank 8."
-  axisLabel="Validation accuracy (%)"
-  domain={[78, 96]}
-  ticks={[80, 85, 90, 95]}
-  baselineName="Paper"
-  resultName="Mine"
-  rows={[
-    { label: "SST-2", baseline: 95.1, result: 94.4 },
-    { label: "QNLI", baseline: 93.3, result: 92.8 },
-    { label: "RTE", baseline: 86.6, result: 80.1 },
-  ]}
+  {...frontmatter.chart}
 />
 
 Validation accuracy (%), LoRA at rank 8 vs the paper’s LoRA:

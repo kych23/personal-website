@@ -139,10 +139,11 @@ for (const [device, viewport] of DEVICES) {
           page
             .locator("article.card-lift")
             .filter({ has: page.locator(`a[href="/projects/${slug}"]`) });
-        // The meta line, the title, the outcome and the empty corner.
+        // The chart, the meta line, the title, the outcome and the empty corner.
         await page.goto(path);
         const corner = (await card().boundingBox())!;
         const spots = [
+          card().getByRole("img"),
           card().locator("h3"),
           card().locator("p").first(),
           card().locator("p").last(),
@@ -163,6 +164,54 @@ for (const [device, viewport] of DEVICES) {
     });
   }
 }
+
+for (const [device, viewport] of DEVICES) {
+  test(`each featured card opens with its results chart (${device})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    const cards = featured(page).locator("article");
+    const charts = [
+      { name: /^Average error/, results: ["2.56"], baselines: 3 },
+      { name: /^Validation accuracy/, results: ["94.4", "80.1"], baselines: 3 },
+    ];
+    for (const [index, { name, results, baselines }] of charts.entries()) {
+      const card = cards.nth(index);
+      const chart = card.getByRole("img", { name });
+      await expect(chart).toHaveCount(1);
+      await expect(chart.locator("[data-mark=baseline]")).toHaveCount(
+        baselines,
+      );
+      for (const value of results) await expect(chart).toContainText(value);
+
+      // Above the text, inside the card, and drawn at a readable size.
+      const [box, title, cardBox] = await Promise.all([
+        chart.boundingBox(),
+        card.getByRole("heading").boundingBox(),
+        card.boundingBox(),
+      ]);
+      expect(box!.y + box!.height).toBeLessThan(title!.y);
+      expect(box!.x).toBeGreaterThanOrEqual(cardBox!.x);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        cardBox!.x + cardBox!.width,
+      );
+      const scale = await chart.evaluate(
+        (svg: SVGSVGElement) =>
+          svg.getBoundingClientRect().width / svg.viewBox.baseVal.width,
+      );
+      expect(scale).toBeGreaterThan(0.9);
+    }
+  });
+}
+
+test("the featured card titles line up", async ({ page }) => {
+  const titles = featured(page).locator("article h3");
+  const [a, b] = await Promise.all([
+    titles.nth(0).boundingBox(),
+    titles.nth(1).boundingBox(),
+  ]);
+  expect(Math.abs(a!.y - b!.y)).toBeLessThanOrEqual(1);
+});
 
 test("the GitHub link on a card still opens the repository", async ({
   page,

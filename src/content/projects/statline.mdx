@@ -5,6 +5,17 @@ stack: [Python, LightGBM, Claude connector (MCP)]
 year: 2026
 source: https://github.com/kych23/statline
 featured: 1
+# The walk-forward backtest in the kych23/statline README, rerun 2026-12-17.
+chart:
+  kind: methods
+  axisLabel: Average error, PPR points per game
+  domain: [2.4, 3.3]
+  ticks: [2.4, 2.6, 2.8, 3.0, 3.2]
+  rows:
+    - { label: Season-to-date average, value: 3.01 }
+    - { label: Prior-season average, value: 3.17 }
+    - { label: Blend (best baseline), value: 2.75 }
+    - { label: Statline, value: 2.56, result: true }
 caseStudy:
   outcome: Calibrated fantasy football projections, served to Claude as a connector, that beat simple baselines by 6.9% on four held-out seasons.
   role: Solo. I designed the architecture, data-leakage rules and walk-forward evaluation, and directed AI coding agents on the implementation
@@ -55,15 +66,7 @@ Each test season from 2022 to 2025 was predicted by a model trained only on earl
 <PointPlot
   number={1}
   caption="Average rest-of-season error by method, 2022–2025 seasons, weeks 0–14. Lower is better."
-  axisLabel="Average error, PPR points per game"
-  domain={[2.4, 3.3]}
-  ticks={[2.4, 2.6, 2.8, 3.0, 3.2]}
-  rows={[
-    { label: "Season-to-date average", value: 3.01 },
-    { label: "Prior-season average", value: 3.17 },
-    { label: "Blend (best baseline)", value: 2.75 },
-    { label: "Statline", value: 2.56, result: true },
-  ]}
+  {...frontmatter.chart}
 />
 
 Average error in PPR points per game (lower is better):

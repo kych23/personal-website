@@ -1,6 +1,69 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+/** What every results chart has: a value axis that all its values fit on. */
+const axis = {
+  axisLabel: z.string().min(1),
+  domain: z.tuple([z.number(), z.number()]),
+  ticks: z.array(z.number()).min(2),
+};
+
+// A featured project's results chart: FIG. 1 of its breakdown, also drawn
+// small on its card. Both read these numbers, so they can't disagree.
+const chart = z
+  .discriminatedUnion("kind", [
+    /** One mark per method; the row marked `result` is Kyle's. */
+    z.object({
+      kind: z.literal("methods"),
+      ...axis,
+      rows: z
+        .array(
+          z.object({
+            label: z.string().min(1),
+            value: z.number(),
+            result: z.boolean().default(false),
+          }),
+        )
+        .refine((rows) => rows.filter(({ result }) => result).length === 1, {
+          message: "Mark exactly one row as the result",
+        }),
+    }),
+    /** A baseline and a result per row, with the gap between them. */
+    z.object({
+      kind: z.literal("pairs"),
+      ...axis,
+      baselineName: z.string().min(1),
+      resultName: z.string().min(1),
+      rows: z
+        .array(
+          z.object({
+            label: z.string().min(1),
+            baseline: z.number(),
+            result: z.number(),
+          }),
+        )
+        .min(1),
+    }),
+  ])
+  .superRefine((data, context) => {
+    const [min, max] = data.domain;
+    const values =
+      data.kind === "methods"
+        ? data.rows.map(({ value }) => value)
+        : data.rows.flatMap(({ baseline, result }) => [baseline, result]);
+    if (min >= max) {
+      context.addIssue({ code: "custom", message: "The domain is empty" });
+    }
+    for (const value of [...data.ticks, ...values]) {
+      if (value < min || value > max) {
+        context.addIssue({
+          code: "custom",
+          message: `${value} is outside the domain [${min}, ${max}]`,
+        });
+      }
+    }
+  });
+
 // One Markdown file per project. The front matter drives the project cards;
 // the body becomes the case study.
 const projects = defineCollection({
@@ -53,8 +116,8 @@ const projects = defineCollection({
             description: z.string().min(1).max(160),
           })
           .optional(),
-        /** The case study's figure, shown small on the card once it exists. */
-        artifact: z.object({ src: image(), alt: z.string().min(1) }).optional(),
+        /** Shown on the card and as FIG. 1 of the breakdown. */
+        chart: chart.optional(),
       })
       .refine(
         ({ featured, listed }) =>

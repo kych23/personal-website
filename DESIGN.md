@@ -279,7 +279,7 @@ Skills reuse static neutral stack tags. Course buttons use the accent wash, a pl
 
 ### Cards
 
-A 1 px border, 8 px corners and no shadow, on the page background. Featured artifact-preview cards place their figure on the Surface color. Hover or focus: the card lifts 2 px and its border turns forest. The whole featured card opens its project breakdown; the GitHub link sits above that area.
+A 1 px border, 8 px corners and no shadow, on the page background. Featured artifact-preview cards open with the project’s results chart, drawn small on the Surface color with its text at 12 px; side by side, their chart areas share one height so the titles line up. Hover or focus: the card lifts 2 px and its border turns forest. The whole featured card opens its project breakdown; the GitHub link sits above that area.
 
 ### Project poster
 

@@ -1,0 +1,122 @@
+---
+// The drawing inside PointPlot, laid out for one width, so text stays a
+// readable size on phones and cards without scrolling sideways.
+
+export interface Row {
+  label: string;
+  value: number;
+  /** The row that is Kyle's result; every other row is a baseline. */
+  result?: boolean;
+}
+
+interface Props {
+  rows: Row[];
+  domain: [number, number];
+  ticks: number[];
+  axisLabel: string;
+  /** The drawing's width in px; text is 12px at this size. */
+  width: number;
+  /** The id of the caption that describes the drawing, if it has one. */
+  describedBy?: string;
+}
+
+const {
+  rows,
+  domain: [min, max],
+  ticks,
+  axisLabel,
+  width: WIDTH,
+  describedBy,
+} = Astro.props;
+
+// The label column fits the longest row label: JetBrains Mono at 12px is
+// about 7.3px a character, plus a gap before the plot.
+const LEFT = Math.ceil(Math.max(...rows.map((r) => r.label.length)) * 7.3) + 16;
+const RIGHT = 48; // room for a value label right of the last tick
+const TOP = 8;
+const ROW = 36;
+const plotBottom = TOP + rows.length * ROW;
+const HEIGHT = plotBottom + 48; // ticks and axis title
+
+const x = (value: number) =>
+  LEFT + ((value - min) / (max - min)) * (WIDTH - LEFT - RIGHT);
+const y = (index: number) => TOP + index * ROW + ROW / 2;
+const format = (value: number) => value.toFixed(2);
+const summary = rows.map((r) => `${r.label} ${format(r.value)}`).join("; ");
+---
+
+<svg
+  viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+  width={WIDTH}
+  role="img"
+  aria-label={`${axisLabel}. ${summary}.`}
+  aria-describedby={describedBy}
+  class="text-tag h-auto max-w-full font-mono"
+>
+  {
+    ticks.map((tick) => (
+      <g>
+        <line
+          x1={x(tick)}
+          x2={x(tick)}
+          y1={TOP}
+          y2={plotBottom}
+          class="stroke-line"
+        />
+        <text
+          x={x(tick)}
+          y={plotBottom + 18}
+          text-anchor="middle"
+          class="fill-muted"
+        >
+          {tick.toFixed(1)}
+        </text>
+      </g>
+    ))
+  }
+  {/* Right-aligned so a long title never runs off the compact drawing. */}
+  <text x={WIDTH} y={plotBottom + 40} text-anchor="end" class="fill-muted">
+    {axisLabel}
+  </text>
+  {
+    rows.map((row, index) => {
+      const cy = y(index);
+      return (
+        <g data-row>
+          <text
+            data-label
+            x={0}
+            y={cy + 4}
+            class={row.result ? "fill-accent" : "fill-ink"}
+          >
+            {row.label}
+          </text>
+          {row.result ? (
+            <circle
+              data-mark="result"
+              cx={x(row.value)}
+              cy={cy}
+              r="5.5"
+              class="fill-accent"
+            />
+          ) : (
+            <circle
+              data-mark="baseline"
+              cx={x(row.value)}
+              cy={cy}
+              r="5"
+              class="stroke-muted fill-none stroke-[1.5]"
+            />
+          )}
+          <text
+            x={x(row.value) + 10}
+            y={cy + 4}
+            class={row.result ? "fill-accent" : "fill-muted"}
+          >
+            {format(row.value)}
+          </text>
+        </g>
+      );
+    })
+  }
+</svg>

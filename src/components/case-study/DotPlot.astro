@@ -18,18 +18,6 @@ interface Props {
 }
 
 const { number, caption, ...plot } = Astro.props;
-const [min, max] = plot.domain;
-
-if (min >= max) throw new Error(`DotPlot domain [${min}, ${max}] is empty`);
-for (const value of [
-  ...plot.ticks,
-  ...plot.rows.flatMap((r) => [r.baseline, r.result]),
-]) {
-  if (value < min || value > max) {
-    throw new Error(`DotPlot value ${value} is outside [${min}, ${max}]`);
-  }
-}
-
 const captionId = `fig-${number}-caption`;
 ---
 

@@ -233,6 +233,7 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Round two P1 #6 / Experience · Added CS 4320 Database Systems and the CS 4670 figures; updated the résumé PDF · PRD fact ledger and feedback log
    2026-12-21 · Round two P1 #7 / Projects · Explained MCP, LoRA, PPR and the GLUE tasks on the cards, descriptions and breakdowns · PRD feedback log and drafts
    2026-12-21 · Round two P1 #9 / About · Added a “+” to closed hobby cards · DESIGN.md components, PRD About spec and feedback log
+   2026-12-21 · Round two P1 #10 / Home and Projects · Statline and LoRA cards open with their results chart · DESIGN.md components, PRD feedback log
 
 ### Recruiter review · December 18, 2026
 

@@ -4,13 +4,7 @@
 // baselines open gray rings, each value labeled beside its mark. No legend:
 // the rows are named. Drawn wide for desktops and compact for phones. Its
 // text version is the element with id `fig-N-data`, placed by the page.
-
-interface Row {
-  label: string;
-  value: number;
-  /** The row that is Kyle's result; every other row is a baseline. */
-  result?: boolean;
-}
+import PointPlotSvg, { type Row } from "./PointPlotSvg.astro";
 
 interface Props {
   number: number;
@@ -21,143 +15,22 @@ interface Props {
   rows: Row[];
 }
 
-const {
-  number,
-  caption,
-  axisLabel,
-  domain: [min, max],
-  ticks,
-  rows,
-} = Astro.props;
-
-if (min >= max) throw new Error(`PointPlot domain [${min}, ${max}] is empty`);
-for (const value of [...ticks, ...rows.map((r) => r.value)]) {
-  if (value < min || value > max) {
-    throw new Error(`PointPlot value ${value} is outside [${min}, ${max}]`);
-  }
-}
-if (rows.filter((r) => r.result).length !== 1) {
-  throw new Error("PointPlot needs exactly one result row");
-}
-
+const { number, caption, ...plot } = Astro.props;
 const captionId = `fig-${number}-caption`;
-const format = (value: number) => value.toFixed(2);
-const summary = rows.map((r) => `${r.label} ${format(r.value)}`).join("; ");
-
-// The label column fits the longest row label: JetBrains Mono at 12px is
-// about 7.3px a character, plus a gap before the plot.
-const left = Math.ceil(Math.max(...rows.map((r) => r.label.length)) * 7.3) + 16;
-
-// Two layouts of the same drawing; phones get fewer ticks.
-const layouts = [
-  { width: 600, left, ticks, class: "hidden sm:block" },
-  {
-    width: 340,
-    left,
-    ticks: ticks.filter((_, i) => i % 2 === 0),
-    class: "sm:hidden",
-  },
-].map((layout) => {
-  const RIGHT = 48; // room for a value label right of the last tick
-  const TOP = 8;
-  const ROW = 36;
-  const plotBottom = TOP + rows.length * ROW;
-  return {
-    ...layout,
-    top: TOP,
-    plotBottom,
-    height: plotBottom + 48,
-    x: (value: number) =>
-      layout.left +
-      ((value - min) / (max - min)) * (layout.width - layout.left - RIGHT),
-    y: (index: number) => TOP + index * ROW + ROW / 2,
-  };
-});
 ---
 
 <figure class="my-10">
-  {
-    layouts.map((l) => (
-      <div class={l.class}>
-        <svg
-          viewBox={`0 0 ${l.width} ${l.height}`}
-          width={l.width}
-          role="img"
-          aria-label={`${axisLabel}. ${summary}.`}
-          aria-describedby={captionId}
-          class="text-tag h-auto max-w-full font-mono"
-        >
-          {l.ticks.map((tick) => (
-            <g>
-              <line
-                x1={l.x(tick)}
-                x2={l.x(tick)}
-                y1={l.top}
-                y2={l.plotBottom}
-                class="stroke-line"
-              />
-              <text
-                x={l.x(tick)}
-                y={l.plotBottom + 18}
-                text-anchor="middle"
-                class="fill-muted"
-              >
-                {tick.toFixed(1)}
-              </text>
-            </g>
-          ))}
-          {/* Right-aligned so a long title never runs off the compact drawing. */}
-          <text
-            x={l.width}
-            y={l.plotBottom + 40}
-            text-anchor="end"
-            class="fill-muted"
-          >
-            {axisLabel}
-          </text>
-          {rows.map((row, index) => {
-            const cy = l.y(index);
-            return (
-              <g data-row>
-                <text
-                  data-label
-                  x={0}
-                  y={cy + 4}
-                  class={row.result ? "fill-accent" : "fill-ink"}
-                >
-                  {row.label}
-                </text>
-                {row.result ? (
-                  <circle
-                    data-mark="result"
-                    cx={l.x(row.value)}
-                    cy={cy}
-                    r="5.5"
-                    class="fill-accent"
-                  />
-                ) : (
-                  <circle
-                    data-mark="baseline"
-                    cx={l.x(row.value)}
-                    cy={cy}
-                    r="5"
-                    class="stroke-muted fill-none stroke-[1.5]"
-                  />
-                )}
-                <text
-                  x={l.x(row.value) + 10}
-                  y={cy + 4}
-                  class={row.result ? "fill-accent" : "fill-muted"}
-                >
-                  {format(row.value)}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-    ))
-  }
+  <div class="hidden sm:block">
+    <PointPlotSvg {...plot} width={600} describedBy={captionId} />
+  </div>
+  <div class="sm:hidden">
+    <PointPlotSvg
+      {...plot}
+      ticks={plot.ticks.filter((_, i) => i % 2 === 0)}
+      width={340}
+      describedBy={captionId}
+    />
+  </div>
   <figcaption id={captionId} class="text-meta text-muted mt-3">
     <span class="text-ink font-mono">FIG. {number}</span>
     {caption}

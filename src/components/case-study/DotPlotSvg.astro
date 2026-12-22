@@ -1,7 +1,6 @@
 ---
-// The drawing inside DotPlot, laid out for one width. DotPlot renders it
-// wide for desktops and compact for phones, so text stays a readable size
-// without the figure scrolling sideways.
+// The drawing inside DotPlot, laid out for one width, so text stays a
+// readable size on phones and cards without scrolling sideways.
 
 export interface Row {
   label: string;
@@ -18,8 +17,8 @@ interface Props {
   resultName: string;
   /** The drawing's width in px; text is 12px at this size. */
   width: number;
-  /** The id of the caption that describes the drawing. */
-  describedBy: string;
+  /** The id of the caption that describes the drawing, if it has one. */
+  describedBy?: string;
 }
 
 const {

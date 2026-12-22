@@ -108,7 +108,7 @@ test.describe("on desktop", () => {
     );
   });
 
-  test("Statline and LoRA cards sit 2 across, without images until artifacts exist", async ({
+  test("Statline and LoRA cards sit 2 across, each with its results chart", async ({
     page,
   }) => {
     const cards = selectedWork(page).getByRole("article");
@@ -125,7 +125,12 @@ test.describe("on desktop", () => {
     expect(a!.y).toBe(b!.y);
     expect(b!.x).toBeGreaterThan(a!.x + a!.width);
 
-    await expect(cards.getByRole("img")).toHaveCount(0);
+    await expect(cards.nth(0).getByRole("img")).toHaveAccessibleName(
+      /^Average error.*Statline 2\.56/,
+    );
+    await expect(cards.nth(1).getByRole("img")).toHaveAccessibleName(
+      /^Validation accuracy.*SST-2: paper 95\.1, mine 94\.4/,
+    );
     await expect(
       cards.nth(0).getByRole("link", { name: /Project Breakdown/ }),
     ).toHaveAttribute("href", "/projects/statline");

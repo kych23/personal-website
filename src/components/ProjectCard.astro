@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import CardChart from "./CardChart.astro";
 import ExternalLink from "./ExternalLink.astro";
 import { caseStudyPath, type FeaturedProject } from "@/lib/projects";
 
@@ -8,23 +8,27 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, outcome, stack, year, source, artifact } = project.data;
+const { title, outcome, stack, year, source, chart } = project.data;
 ---
 
-<!-- Artifact-preview card: figure, meta line, title, outcome, two named
-     links. Without a finished artifact the figure area is left out. The
-     breakdown link stretches over the whole card; GitHub sits above it. -->
+<!-- Artifact-preview card: results chart, meta line, title, outcome, two
+     named links. Without a chart the figure area is left out. The breakdown
+     link stretches over the whole card; GitHub sits above it. The chart and
+     the text share row heights with the next card, so the titles line up. -->
 <article
-  class="card-lift rounded-card border-line bg-page relative flex flex-col border"
+  class="card-lift rounded-card border-line bg-page relative row-span-2 grid grid-rows-subgrid gap-0 border"
 >
   {
-    artifact && (
-      <div class="bg-surface rounded-t-card border-line border-b p-6">
-        <Image src={artifact.src} alt={artifact.alt} width={432} />
+    chart && (
+      <div
+        data-card-chart
+        class="bg-surface rounded-t-card border-line grid content-center border-b p-6"
+      >
+        <CardChart chart={chart} />
       </div>
     )
   }
-  <div class="flex flex-1 flex-col gap-3 p-6">
+  <div class:list={["flex flex-col gap-3 p-6", !chart && "row-span-2"]}>
     <p class="text-tag text-muted font-mono uppercase">
       {[...stack, year].join(" · ")}
     </p>
