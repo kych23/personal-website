@@ -45,11 +45,11 @@ import Stat from "@/components/case-study/Stat.astro";
 
 ## Problem
 
-Most fantasy projections give you one number per player and hide how uncertain it is. If you’re choosing between a steady receiver and a boom-or-bust one, you need the range. I wanted projections with a floor and a ceiling, and I wanted them in Claude, where I already ask questions.
+Most fantasy projections give you one number per player and don’t say how uncertain it is. When you’re choosing between a steady receiver and a boom-or-bust one, you need to see the range. I wanted projections with a floor and a ceiling, and I wanted them in Claude, where I already ask questions.
 
 ## What I built
 
-- A Model Context Protocol (MCP) server that adds fantasy tools to Claude. You can project and compare players, rank a position or run a full mock draft from any seat.
+- A Model Context Protocol (MCP) server that adds fantasy tools to Claude. You can look up and compare player projections, see rankings by position or run a full mock draft from any seat.
 - An optional Yahoo league connection. You sign in with Yahoo (read-only), the server keeps your tokens encrypted, and Claude gets tools for your roster, standings and free agents.
 - A projection model for quarterbacks, running backs, receivers and tight ends. It predicts the 10th, 50th and 90th percentile of a player’s rest-of-season points per game in PPR (point per reception: each catch adds a point) scoring. Each percentile has its own LightGBM model, trained on NFL weekly data since 2016. Statline then adjusts the ranges for each position, so that about 80% of outcomes land inside them.
 - A weekly pipeline that rebuilds projections after Monday Night Football, checks them and deploys to Cloud Run. If the health check fails, it rolls back.
@@ -57,7 +57,7 @@ Most fantasy projections give you one number per player and hide how uncertain i
 
 ## Decision and tradeoff
 
-One projected number would have been simpler to build and read. I chose a range and gave it a rule to meet: about 80% of real outcomes should land inside it.
+One number would have been simpler to build and read. I went with a range and held it to a rule: about 80% of real outcomes should land inside it.
 
 Training a model for each percentile doesn’t guarantee that, so Statline calibrates the ranges. It holds out the two most recent training seasons, measures how far real scores fell outside the range at each position, and moves the range’s edges to match. Before calibration, backtest coverage averaged close to 80% but ran from 73% for quarterbacks to 82% for tight ends. Calibration narrowed that to between 76% and 81%.
 

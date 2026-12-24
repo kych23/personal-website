@@ -36,19 +36,19 @@ import Stat from "@/components/case-study/Stat.astro";
 
 ## Problem
 
-If you fine-tune every weight of a large language model, you need a full copy of the model for each task and a lot of GPU memory. Hu et al. (2021) proposed LoRA as a cheaper way: freeze the model and train small low-rank matrices added to its attention layers. They claimed you lose no accuracy. We set out to rebuild the method from the paper alone and test that claim on three tasks from GLUE, a standard set of language-understanding tests: SST-2 (is a movie review positive or negative?), QNLI (does a sentence answer a question?) and RTE (does one sentence follow from another?).
+Fine-tuning every weight of a large language model takes a lot of GPU memory, and you end up with a full copy of the model for each task. LoRA (Hu et al., 2021) is a cheaper way: you freeze the model and train small low-rank matrices added to its attention layers. The paper claims you lose no accuracy. We wanted to rebuild the method from the paper alone and see whether that claim held up on three tasks from GLUE, a standard set of language-understanding tests: SST-2 (is a movie review positive or negative?), QNLI (does a sentence answer a question?) and RTE (does one sentence follow from another?).
 
 ## What I built
 
-- A LoRA layer, written from scratch. It wraps a frozen attention projection and adds a trainable rank-8 update, scaled by alpha over rank.
+- The LoRA layer itself, written from scratch. It wraps a frozen attention projection and adds a trainable rank-8 update, scaled by alpha over rank.
 - Adapters on the query and value projections in all 12 RoBERTa-base attention blocks. I froze the base weights and trained the adapters and the classifier head.
-- A full fine-tuning baseline to compare against, and an experiment runner with fixed seeds that logs validation accuracy, trainable parameters, time per epoch and peak GPU memory.
+- A full fine-tune to compare against, plus an experiment runner with fixed seeds that logs validation accuracy, trainable parameters, time per epoch and peak GPU memory.
 - Checks that the adapters change nothing before training starts and that gradients reach only the weights I meant to train.
 - Plots of accuracy, parameter counts, memory and training curves.
 
 ## Decision and tradeoff
 
-The paper initializes one adapter matrix with a random Gaussian. With a standard deviation of 1, the gradients blew up: the first update to the other matrix came out about 14 times too large and the model stopped learning. I switched to Kaiming-uniform initialization, PyTorch’s default for linear layers, and training stayed stable. That departs from the paper’s wording, so I documented the change in the code.
+The paper initializes one adapter matrix with a random Gaussian. With a standard deviation of 1, the gradients blew up: the first update to the other matrix came out about 14 times too large, and the model stopped learning. I switched to Kaiming-uniform initialization, PyTorch’s default for linear layers, and training stayed stable. That isn’t what the paper describes, so I documented the change in the code.
 
 ## Result
 
@@ -82,5 +82,5 @@ LoRA also used about a third less GPU memory at its peak (4.2 GB vs 6.6 GB on SS
 
 - I ran one seed per setup. The paper reports the median of five seeds, so small gaps may be noise.
 - To cut training time, I trained SST-2 for 10 epochs instead of the paper’s 60, and QNLI for 10 instead of 25. RTE ran for the paper’s full 80.
-- RTE is 6.5 points below the paper. The authors started RTE from their best checkpoint on MNLI, a much larger dataset for a similar task. We skipped that step to stay within our compute budget. It’s the most likely cause of the gap, but we didn’t test it.
-- I tested only rank 8 and didn’t reproduce the paper’s rank sweep.
+- RTE is 6.5 points below the paper. The authors started RTE from their best checkpoint on MNLI, a much larger dataset for a similar task. We skipped that step to stay within our compute budget. That’s the most likely cause of the gap, but we didn’t test it.
+- I only tested rank 8 and didn’t reproduce the paper’s rank sweep.
