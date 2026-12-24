@@ -57,7 +57,7 @@ test.describe("on a desktop", () => {
       "Links",
     ]);
     await expect(facts.locator("dd").first()).toHaveText(
-      "Team project (Cornell CS 4782); I wrote the entire implementation and presented it",
+      "I coded the implementation and presented it for a team project (Cornell CS 4782)",
     );
     await expect(facts.locator("dt").first()).toHaveCSS(
       "font-family",

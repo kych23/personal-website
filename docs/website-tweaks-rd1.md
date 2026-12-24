@@ -246,6 +246,7 @@ Add a checkbox in the right section: Where (page and section) · Change (what sh
    2026-12-21 · Launch / Résumé · The old résumé link (/Kyle_Chu_Resume.pdf) redirects to the new PDF · PRD feedback log
    2026-12-22 · Copy / Home · “View work” is now “View Projects”; LinkedIn and GitHub buttons added · PRD Home spec and feedback log
    2026-12-22 · Copy / Projects and breakdowns · Rewritten with the Stop Slop rules, then a humanizer pass; corrected the LoRA parameter-count note · PRD drafts, fact ledger and feedback log
+   2026-12-24 · Copy / LoRA · Role line reworded by Kyle · PRD draft and feedback log
 
 ### Recruiter review · December 18, 2026
 
