@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "humanizer": {
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "d9935cb2a7f7611a6ba3e3b43b530a03aeceb0b35db35794013c02f3586e0b14"
+    }
+  }
+}
