@@ -35,7 +35,7 @@ test.describe("on a desktop", () => {
       /SST-2|QNLI|RTE/,
     );
     await expect(page.locator(".case-study")).toContainText(
-      "three tasks from GLUE, a standard set of language-understanding tests: SST-2 (is a movie review positive or negative?), QNLI (does a sentence answer a question?) and RTE (does one sentence follow from another?)",
+      "three tasks from GLUE, a standard set of language-understanding tests (SST-2 (is a movie review positive or negative?); QNLI (does a sentence answer a question?) and RTE (does one sentence follow from another?))",
     );
   });
 

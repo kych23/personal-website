@@ -42,3 +42,12 @@ playwright-report/
 
 # Full-size photo and video originals; scripts/import-media.mjs writes the web copies
 media-originals/
+
+# Locally installed agent skills
+.agents/
+.claude/skills/
+skills-lock.json
+
+# Private working notes
+docs/handoff.md
+docs/round_two_fixes.md
